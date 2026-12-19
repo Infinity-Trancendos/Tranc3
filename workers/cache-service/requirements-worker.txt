@@ -15,4 +15,4 @@ duckdb==1.5.5
 # or legacy pickle row raises (cache miss) instead of executing code. Verified
 # with an adversarial MODE_PICKLE injection test. Scanners still version-match
 # 5.6.3 (usage-blind), so it stays tracked in .trivyignore.
-diskcache==5.6.3
+diskcache==5.6.4
