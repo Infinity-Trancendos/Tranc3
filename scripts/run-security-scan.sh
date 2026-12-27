@@ -75,7 +75,7 @@ if command -v safety &>/dev/null; then
         EXIT_CODE=1
     fi
 else
-    echo -e "  ${YELLOW}⚠️  Safety not installed. Run: pip install safety${NC}"
+    echo -e "  ${YELLOW}⚠️  Safety not installed. Install requirements-safety.txt in its own venv${NC}"
 fi
 
 # ─── Gitleaks (Secret Detection) ───────────────────────────────────
