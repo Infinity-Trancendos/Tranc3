@@ -307,3 +307,9 @@ perf-gate:
 
 perf-gate-update:
 	python -m src.benchmark.perf_gate --update
+
+.PHONY: sbom
+sbom: ## Regenerate container SBOMs and the CI register (needs submodules)
+	git submodule update --init --recursive
+	python3 scripts/build_container_sboms.py
+	python3 scripts/build_ci_register.py

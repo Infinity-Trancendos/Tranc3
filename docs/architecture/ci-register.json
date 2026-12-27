@@ -6110,6 +6110,7 @@
       "requirements": [
         "package.json",
         "requirements-ai.txt",
+        "requirements-safety.txt",
         "requirements-security.txt",
         "requirements-test.txt",
         "requirements.txt"
