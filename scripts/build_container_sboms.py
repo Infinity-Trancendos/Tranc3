@@ -356,7 +356,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
-    SBOM_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        SBOM_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        print(f"cannot create {SBOM_DIR}: {exc}", file=sys.stderr)
+        return 1
     stale: list[str] = []
     written = 0
     for container in containers:
@@ -366,7 +370,11 @@ def main(argv: list[str] | None = None) -> int:
             if not target.is_file() or target.read_text(encoding="utf-8") != payload:
                 stale.append(container.sbom_ref)
             continue
-        target.write_text(payload, encoding="utf-8")
+        try:
+            target.write_text(payload, encoding="utf-8")
+        except OSError as exc:
+            print(f"cannot write {target}: {exc}", file=sys.stderr)
+            return 1
         written += 1
 
     # An SBOM for a container that no longer exists is worse than a missing
