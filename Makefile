@@ -313,3 +313,7 @@ sbom: ## Regenerate container SBOMs and the CI register (needs submodules)
 	git submodule update --init --recursive
 	python3 scripts/build_container_sboms.py
 	python3 scripts/build_ci_register.py
+
+.PHONY: readmes
+readmes: ## Regenerate folder READMEs from the code and registers
+	python3 scripts/build_folder_readmes.py

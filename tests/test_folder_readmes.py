@@ -1,0 +1,32 @@
+from scripts import build_folder_readmes as readmes
+
+
+def _setup(tmp_path, monkeypatch, files):
+    (tmp_path / "src" / "thing").mkdir(parents=True)
+    for name, text in files.items():
+        (tmp_path / "src" / "thing" / name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(readmes, "ROOT", tmp_path)
+    monkeypatch.setattr(readmes, "tracked_folders", lambda: {"src/thing": sorted(files)})
+    return tmp_path / "src" / "thing" / "README.md"
+
+
+def test_writes_from_the_docstring_then_reports_stale_after_a_change(tmp_path, monkeypatch):
+    target = _setup(tmp_path, monkeypatch, {"__init__.py": '"""Title\n=====\nDoes a thing."""\n'})
+    assert readmes.main([]) == 0
+    text = target.read_text(encoding="utf-8")
+    assert "Does a thing." in text and "=====" not in text
+    assert readmes.main(["--check"]) == 0
+    (target.parent / "__init__.py").write_text('"""Does another."""\n', encoding="utf-8")
+    assert readmes.main(["--check"]) == 1
+
+
+def test_never_overwrites_a_hand_written_readme(tmp_path, monkeypatch):
+    target = _setup(tmp_path, monkeypatch, {"README.md": "mine\n"})
+    assert readmes.main([]) == 0
+    assert target.read_text(encoding="utf-8") == "mine\n"
+
+
+def test_an_unreadable_readme_exits_non_zero(tmp_path, monkeypatch):
+    target = _setup(tmp_path, monkeypatch, {"a.py": "x = 1\n"})
+    target.mkdir()
+    assert readmes.main([]) == 1
