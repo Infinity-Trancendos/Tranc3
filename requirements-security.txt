@@ -3,7 +3,7 @@
 # These tools enforce proactive vulnerability management and compliance
 
 # === Dependency Vulnerability Scanning ===
-# safety: moved to requirements-safety.txt (install in its own environment).
+# safety: removed (not free for commercial use); see archive/2026-12-27-safety-removal.md
 pip-audit==2.10.1     # Audit pip packages against OSV/NVD databases (2.10.0 accepts cyclonedx-python-lib<12)
 bandit==1.9.4         # Security linter — finds common Python security issues
 

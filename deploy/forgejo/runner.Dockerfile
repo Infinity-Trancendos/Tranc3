@@ -111,14 +111,8 @@ RUN curl -fsSL https://fly.io/install.sh -o /tmp/flyctl_install.sh \
 # ruff and mypy stay pinned: they are linters rather than scanners and
 # requirements-security.txt does not carry them.
 #
-# Safety is then removed again, deliberately and explicitly. This image did not
-# ship it before -- the four pins here were pip-audit, bandit, semgrep and the two
-# linters -- and installing the requirements file wholesale brought it in, because
-# that file still pins safety 3.8.1. `.forgejo/workflows/security-scan.yml` line 27
-# says why it should not run here: "Safety removed -- no longer free for commercial
-# use." An image built for this estate's CI must not ship a tool that estate has
-# removed on licensing grounds, and a removal that happens in one workflow while
-# the shared requirements file still installs it is not a removal.
+# Safety is uninstalled as a backstop. `requirements-security.txt` no longer pins
+# it (not free for commercial use), so this only matters if something pulls it in.
 #
 # Uninstalling after the fact rather than filtering the file keeps one pin source
 # -- the drift this whole change exists to end -- and makes the single exclusion
