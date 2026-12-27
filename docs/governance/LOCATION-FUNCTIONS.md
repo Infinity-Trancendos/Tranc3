@@ -164,7 +164,7 @@ legacy database rather than a mock.
 | **The Nexus** | Architectural | AI Communication Gateway & AI, Agent, and Bot / Worker Transfer Hub | Chief Communications Officer | Nexus-Prime |
 | **The HIVE** | Architectural | Data Transport Hub | Head of Data Transport & Swarm Operations | The Queen |
 | **Arcadia** | Commercial / Financial | Post-Login User Frontend, Forum & Email Hub | Chief Community & Front-End Officer | Lilli SC |
-| **Luminous** | Architectural | Core Platform Brain & Orchestration Engine | Chief Technology Officer | Cornelius MacIntyre |
+| **Luminous** | Architectural | Core Platform Brain & Orchestration Engine | Chief Executive Officer | Cornelius MacIntyre |
 | **The Town Hall** | Architectural | Governance & Compliance Center | Chief Governance Officer | Tristuran |
 | **The Studio** | Creativity | Central Hub of the Creativity Center | Chief Creative Officer | Voxx |
 | **Sashas Photo Studio** | Creativity | Photo & Image Generation Center | Head of Photo & Image Generation | Madam Krystal |
@@ -173,7 +173,7 @@ legacy database rather than a mock.
 | **Fabulousa** | Creativity | Styling, UX, UI & Design Center | Chief Design Officer | Baron Von Hilton |
 | **Imaginarium** | Creativity | Omni-Creative Masterpiece Wizard | Chief Creative Orchestration Officer | Voxx |
 | **The Digital Grid** | Development (Code) | Workflow Platform | Head of Workflow Engineering | Tyler Towncroft |
-| **The Lab** | Development (Code) | Code Creation Platform | Chief Engineering Officer | The Dr. (Nikolai O'denhime) + Slime |
+| **The Lab** | Development (Code) | Code Creation Platform | Chief Technology Officer | The Dr. (Nikolai O'denhime) + Slime |
 | **The Workshop** | Development (Code) | Repository Storage (Forgejo) | Head of Source Control & CI/CD | Larry Lowhammer |
 | **The Chaos Party** | Development (Code) | Central Testing Platform (Wonderland Theme) | Head of Quality Assurance & Testing | The Mad Hatter |
 | **The Artifactory** | Commercial / Financial | Central Artifact Repository Library (JFrog style) | Head of Artifact Management | Lunascene |

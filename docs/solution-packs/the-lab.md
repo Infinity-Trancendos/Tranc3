@@ -16,7 +16,7 @@
 | Lead AI | The Dr. (Nikolai O'denhime) (`AID-LAB-01`) | `src/entities/platform.py` |
 | All Lead AIs | The Dr. (Nikolai O'denhime), Slime | `lead_ais` |
 | Base model tier | T2ance | `get_orchestration_tier()` |
-| Job Description | Chief Engineering Officer | `docs/governance/LOCATION-FUNCTIONS.md` |
+| Job Description | Chief Technology Officer | `docs/governance/LOCATION-FUNCTIONS.md` |
 | Pillar | Development (Code) | `Pillar` enum |
 | Reports to Prime(s) | Cornelius MacIntyre | `primes` |
 | Status | ✅ Self-hosted | `CLAUDE.md` service table |

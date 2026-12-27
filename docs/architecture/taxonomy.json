@@ -2488,7 +2488,7 @@
               "kind": "branch",
               "children": [
                 {
-                  "name": "Chief Technology Officer",
+                  "name": "Chief Executive Officer",
                   "kind": "job_description",
                   "source": "src/entities/platform.py::JOB_DESCRIPTIONS",
                   "detail": "designed for Cornelius MacIntyre",
@@ -4427,7 +4427,7 @@
               "kind": "branch",
               "children": [
                 {
-                  "name": "Chief Engineering Officer",
+                  "name": "Chief Technology Officer",
                   "kind": "job_description",
                   "source": "src/entities/platform.py::JOB_DESCRIPTIONS",
                   "detail": "designed for The Dr. (Nikolai O'denhime)",

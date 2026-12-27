@@ -498,3 +498,19 @@ class TestUnknownSeatOnRemoval:
         seat silently reports success having vacated nothing."""
         with pytest.raises(UnknownLocationError):
             registry.remove_ai("The Chaos Party", seat_id="not-a-seat")
+
+
+def test_a_persisted_database_takes_the_new_titles_and_keeps_the_holder(tmp_path):
+    db = tmp_path / "roles.db"
+    registry = RoleRegistry(db)
+    registry._conn.execute(
+        "UPDATE role_assignments SET job_description = 'Chief Engineering Officer', "
+        "assigned_ai = 'A Human' WHERE location = 'The Lab' AND seat_id = 'primary'"
+    )
+    registry._conn.commit()
+    registry.close()
+
+    seat = RoleRegistry(db).get_role("The Lab")
+
+    assert seat.job_description == "Chief Technology Officer"
+    assert seat.assigned_ai == "A Human"
