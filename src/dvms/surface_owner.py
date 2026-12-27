@@ -174,6 +174,7 @@ DECLARED_OWNERS: Dict[str, Tuple[Optional[str], str]] = {
     "requirements.txt": (None, "the FastAPI backend every in-process router shares"),
     "requirements-ai.txt": (None, "shared AI dependencies for the backend"),
     "requirements-security.txt": (None, "shared security tooling for the backend"),
+    "requirements-safety.txt": (None, "safety CLI, isolated from requirements-security.txt"),
     "requirements-test.txt": (None, "shared test dependencies for the backend"),
     "tranc3-bots": (None, "the 12 bot types, used by every Location that spawns one"),
     "tranc3-ts": (None, "shared TypeScript tooling"),
