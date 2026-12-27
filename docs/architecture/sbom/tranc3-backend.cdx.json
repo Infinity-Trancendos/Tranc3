@@ -45,10 +45,6 @@
       },
       {
         "name": "trancendos:manifest",
-        "value": "requirements-safety.txt"
-      },
-      {
-        "name": "trancendos:manifest",
         "value": "requirements-security.txt"
       },
       {
@@ -100,13 +96,6 @@
       "bom-ref": "pkg:pypi/langfuse@4.15.6",
       "purl": "pkg:pypi/langfuse@4.15.6",
       "version": "4.15.6"
-    },
-    {
-      "type": "library",
-      "name": "safety",
-      "bom-ref": "pkg:pypi/safety@3.8.1",
-      "purl": "pkg:pypi/safety@3.8.1",
-      "version": "3.8.1"
     },
     {
       "type": "library",
