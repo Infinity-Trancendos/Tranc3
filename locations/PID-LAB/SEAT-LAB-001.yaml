@@ -1,0 +1,24 @@
+schema_version: 1.0.0
+seat_id: SEAT-LAB-001
+harness_id: HRN-LAB-001-ALPHA
+location_ref:
+  location_id: null
+  name: The Lab
+  pid: PID-LAB
+  pillar: Development (Code)
+jd_ref:
+  jd_id: JD-LAB-001
+  title: Chief Engineering Officer
+  hitl_gate_level: L3
+  max_financial_spend: 0
+assignment:
+  status: vacant
+  confirmed_by_admin: false
+  assigned_at: null
+  candidate_proposed: null
+profile_ref:
+  profile_id: null
+model_ref:
+  model_id: MODEL-UNASSIGNED
+  runtime_provider: ollama_local
+  zero_cost_enforced: true

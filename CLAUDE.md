@@ -214,6 +214,9 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
 - `docs/governance/SWOT-FORENSIC-ASSESSMENT.md` — the current SWOT and forensic assessment,
   measured rather than carried forward, with the eight findings and the repository state. The
   five prior phase assessments stay in `wiki-content/Historical-*` and are indexed from it
+- `docs/governance/ESTATE-FORENSIC-2026-12-27.md` — dated snapshot of branches, PRs and
+  repositories, the vacant Seat files in `locations/` (`scripts/generate_seats.py`) and the
+  per-Location bundle exporter (`scripts/export_location_bundles.py`)
 - `docs/governance/ACTION-BACKLOG.md` — generated sweep of every outstanding item across 44
   registers, routed to Locations and linked to their solution packs
 - `docs/governance/DVMS-COMPETITIVE-ANALYSIS.md` — DVMS measured against comparable platforms

@@ -47,6 +47,11 @@ WORKFLOW_DIRS = (REPO / ".github" / "workflows", REPO / ".forgejo" / "workflows"
 #: makes CI the wrong place to run it — "not needed" is not a reason, and the
 #: length floor below is there to stop one being written.
 UNWIRED_BY_DESIGN: dict[str, str] = {
+    "generate_seats.py": (
+        "A generator, not a gate. What its --check asserts is already asserted by "
+        "tests/test_seat_schemas.py::test_every_location_has_a_seat_file, which the "
+        "Pytest job runs, so a second step would repeat it."
+    ),
     "check_deps.py": (
         "Imports torch, transformers and faiss to prove the optional ML stack is "
         "functional. CI installs none of them — the whole test suite runs in "
