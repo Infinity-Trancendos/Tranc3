@@ -24,7 +24,10 @@ LOCATION_IDS = {
 
 
 def load_schema() -> dict[str, Any]:
-    return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"cannot load the Seat schema at {SCHEMA_PATH}: {exc}") from exc
 
 
 def build_seats() -> dict[Path, dict[str, Any]]:

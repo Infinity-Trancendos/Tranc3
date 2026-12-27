@@ -19,6 +19,20 @@ sys.path.insert(0, str(ROOT))
 from src.seats.registry import build_seats  # noqa: E402
 
 
+def write_seat(path: Path, seat: dict) -> None:
+    """Write via a temporary file, so a failure cannot leave a partial Seat.
+
+    A truncated file would be permanent: an existing Seat is never rewritten.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    try:
+        partial.write_text(yaml.safe_dump(seat, sort_keys=False), encoding="utf-8")
+        partial.replace(path)
+    finally:
+        partial.unlink(missing_ok=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail if a Seat file is missing")
@@ -31,8 +45,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if missing else 0
 
     for path, seat in missing.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(yaml.safe_dump(seat, sort_keys=False), encoding="utf-8")
+        try:
+            write_seat(path, seat)
+        except OSError as exc:
+            print(f"cannot write {path}: {exc}", file=sys.stderr)
+            return 1
     print(f"wrote {len(missing)} Seat files")
     return 0
 

@@ -4,7 +4,9 @@ import jsonschema
 import pytest
 import yaml
 
+from scripts import generate_seats
 from src.entities.platform import PLATFORM_ENTITIES
+from src.seats import registry
 from src.seats.registry import SEATS_DIR, build_seats, load_schema
 from src.seats.zero_cost import ZeroCostViolation, enforce_zero_cost
 
@@ -54,3 +56,19 @@ def test_loopback_is_allowed(endpoint):
 def test_billable_or_unapproved_routes_are_refused(config):
     with pytest.raises(ZeroCostViolation):
         enforce_zero_cost(config)
+
+
+def test_a_failed_write_leaves_no_partial_seat(tmp_path, monkeypatch):
+    def full_disk(_self, _target):
+        raise OSError("no space left on device")
+
+    monkeypatch.setattr(generate_seats.Path, "replace", full_disk)
+    with pytest.raises(OSError):
+        generate_seats.write_seat(tmp_path / "SEAT-X-001.yaml", {"a": 1})
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_an_unreadable_schema_names_the_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(registry, "SCHEMA_PATH", tmp_path / "missing.json")
+    with pytest.raises(RuntimeError, match="missing.json"):
+        load_schema()
