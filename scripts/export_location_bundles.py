@@ -88,11 +88,16 @@ def copy_file(root: Path, path: str, target: Path) -> str | None:
         return None
     if not source.resolve().is_relative_to(root.resolve()) or SECRET_NAME.search(path):
         return None
-    data = source.read_bytes()
-    if SECRET_BODY.search(data):
+    try:
+        data = source.read_bytes()
+        if SECRET_BODY.search(data):
+            return None
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    except OSError as exc:
+        # One unreadable file is reported in the manifest, not fatal to the run.
+        print(f"cannot copy {path}: {exc}", file=sys.stderr)
         return None
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, target)
     return hashlib.sha256(data).hexdigest()
 
 
@@ -122,11 +127,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.out.exists() and any(args.out.iterdir()):
         parser.error(f"{args.out} is not empty; export never overwrites")
 
-    items = [(loc, "Tranc3", ROOT, path) for loc, path in estate_files()]
-    if args.sources:
-        config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-        items += list(source_files(config, args.sources))
-    manifest = export(args.out, items)
+    try:
+        items = [(loc, "Tranc3", ROOT, path) for loc, path in estate_files()]
+        if args.sources:
+            config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+            items += list(source_files(config, args.sources))
+        manifest = export(args.out, items)
+    except (OSError, subprocess.CalledProcessError, yaml.YAMLError) as exc:
+        print(f"export failed, bundle is incomplete: {exc}", file=sys.stderr)
+        return 1
     print(
         f"copied {len(manifest['files'])} files into "
         f"{len({f['pid'] for f in manifest['files']})} Locations; "

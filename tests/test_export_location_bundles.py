@@ -30,6 +30,24 @@ def test_symlink_and_private_key_body_are_refused(tmp_path):
     assert bundles.copy_file(repo, "notes.txt", tmp_path / "out") is None
 
 
+def test_an_unreadable_file_is_refused_not_fatal(tmp_path, monkeypatch):
+    (tmp_path / "app.py").write_text("x")
+
+    def denied(_self):
+        raise PermissionError("denied")
+
+    monkeypatch.setattr(bundles.Path, "read_bytes", denied)
+    assert bundles.copy_file(tmp_path, "app.py", tmp_path / "out") is None
+
+
+def test_a_failed_git_call_exits_non_zero(tmp_path, monkeypatch):
+    def broken():
+        raise bundles.subprocess.CalledProcessError(128, "git")
+
+    monkeypatch.setattr(bundles, "estate_files", broken)
+    assert bundles.main(["--out", str(tmp_path / "out")]) == 1
+
+
 @pytest.mark.parametrize("flags", [{"public": False}, {"first_party": False}])
 def test_private_or_third_party_sources_yield_nothing(tmp_path, flags):
     spec = {"public": True, "first_party": True, "paths": {"": ["The Spark"]}, **flags}
