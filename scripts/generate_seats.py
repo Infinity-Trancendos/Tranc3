@@ -38,7 +38,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="fail if a Seat file is missing")
     args = parser.parse_args(argv)
 
-    missing = {path: seat for path, seat in build_seats().items() if not path.exists()}
+    try:
+        missing = {path: seat for path, seat in build_seats().items() if not path.exists()}
+    except OSError as exc:
+        print(f"cannot inspect existing Seat files: {exc}", file=sys.stderr)
+        return 1
     if args.check:
         for path in missing:
             print(f"missing: {path.relative_to(ROOT)}")

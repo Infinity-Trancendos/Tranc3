@@ -72,3 +72,11 @@ def test_an_unreadable_schema_names_the_file(tmp_path, monkeypatch):
     monkeypatch.setattr(registry, "SCHEMA_PATH", tmp_path / "missing.json")
     with pytest.raises(RuntimeError, match="missing.json"):
         load_schema()
+
+
+def test_an_uninspectable_seat_directory_exits_non_zero(monkeypatch):
+    def denied(_self):
+        raise PermissionError("denied")
+
+    monkeypatch.setattr(generate_seats.Path, "exists", denied)
+    assert generate_seats.main(["--check"]) == 1
