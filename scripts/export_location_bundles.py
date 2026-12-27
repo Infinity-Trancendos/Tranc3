@@ -124,7 +124,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--sources", type=Path, help="directory of cloned source repositories")
     args = parser.parse_args(argv)
-    if args.out.exists() and any(args.out.iterdir()):
+    try:
+        occupied = args.out.exists() and any(args.out.iterdir())
+    except OSError as exc:
+        parser.error(f"cannot use {args.out}: {exc}")
+    if occupied:
         parser.error(f"{args.out} is not empty; export never overwrites")
 
     try:

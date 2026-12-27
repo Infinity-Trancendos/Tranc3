@@ -60,3 +60,10 @@ def test_configured_sources_only_name_real_locations():
     for spec in config["sources"].values():
         for locations in spec["paths"].values():
             assert set(locations) <= set(PLATFORM_ENTITIES)
+
+
+def test_an_out_path_that_is_a_file_is_refused_cleanly(tmp_path):
+    (tmp_path / "out").write_text("x")
+    with pytest.raises(SystemExit) as stop:
+        bundles.main(["--out", str(tmp_path / "out")])
+    assert stop.value.code == 2
