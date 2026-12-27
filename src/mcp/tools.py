@@ -8,12 +8,18 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
 from Dimensionals.error_handlers import safe_error_detail
 
 logger = logging.getLogger(__name__)
+
+# Set by the transport from the authenticated identity, never from tool
+# arguments: a client writes its own arguments, so a flag read from them is a
+# request to be admin rather than evidence of it.
+caller_is_admin: ContextVar[bool] = ContextVar("spark_caller_is_admin", default=False)
 
 # ---------------------------------------------------------------------------
 # Restricted built-ins for execute_code sandbox
@@ -934,7 +940,7 @@ class SparkToolRegistry:
         }
 
     async def _handle_execute_code(self, params: Dict[str, Any]) -> Dict[str, Any]:
-        if not params.get("__admin__"):
+        if not caller_is_admin.get():
             return {
                 "error": "execute_code is restricted to admin callers",
                 "code": -32603,
@@ -945,7 +951,8 @@ class SparkToolRegistry:
         context = params.get("context", {})
 
         namespace: Dict[str, Any] = {"__builtins__": _SAFE_BUILTINS}
-        namespace.update(context)
+        # Dunder keys would let `context` replace the restricted __builtins__.
+        namespace.update({k: v for k, v in context.items() if not str(k).startswith("__")})
 
         stdout_lines: List[str] = []
         stderr_lines: List[str] = []
