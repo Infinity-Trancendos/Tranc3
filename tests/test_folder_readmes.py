@@ -30,3 +30,21 @@ def test_an_unreadable_readme_exits_non_zero(tmp_path, monkeypatch):
     target = _setup(tmp_path, monkeypatch, {"a.py": "x = 1\n"})
     target.mkdir()
     assert readmes.main([]) == 1
+
+
+def test_a_failed_write_exits_non_zero(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, {"a.py": "x = 1\n"})
+
+    def full_disk(_self, *_args, **_kwargs):
+        raise OSError("no space left on device")
+
+    monkeypatch.setattr(readmes.Path, "write_text", full_disk)
+    assert readmes.main([]) == 1
+
+
+def test_a_failed_git_call_exits_non_zero(monkeypatch):
+    def broken():
+        raise readmes.subprocess.CalledProcessError(128, "git")
+
+    monkeypatch.setattr(readmes, "tracked_folders", broken)
+    assert readmes.main([]) == 1
