@@ -33,7 +33,7 @@ SECRET_NAME = re.compile(
 SECRET_BODY = re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----")
 
 
-def tracked(repo: Path) -> list[str]:
+def tracked_files(repo: Path) -> list[str]:
     out = subprocess.run(
         ["git", "-C", str(repo), "ls-files", "-z"], capture_output=True, check=True
     )
@@ -59,7 +59,7 @@ def estate_resolver() -> Callable:
 def estate_files() -> Iterator[tuple[str, str]]:
     """``(location, path)`` for this repository."""
     resolve = estate_resolver()
-    for path in tracked(ROOT):
+    for path in tracked_files(ROOT):
         owner = resolve(path)
         if owner.kind == "location":
             yield owner.location, path
@@ -73,7 +73,7 @@ def source_files(config: dict, checkouts: Path) -> Iterator[tuple[str, str, Path
         checkout = checkouts / repo.lower()
         if not (checkout / ".git").exists():
             continue
-        for path in tracked(checkout):
+        for path in tracked_files(checkout):
             for prefix, locations in spec["paths"].items():
                 if not prefix or path == prefix or path.startswith(prefix + "/"):
                     for location in locations:
