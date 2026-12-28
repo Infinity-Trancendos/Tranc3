@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.sh`). No written purpose yet.
+Scripts to start the service and publish it as its own repository.
 
 ## Ownership
 
@@ -20,7 +20,3 @@ Holds 3 file(s) (3 `.sh`). No written purpose yet.
 | `extract_bots_repo.sh` | scripts/extract_bots_repo.sh — Push tranc3-bots/ as its own GitHub repository. |
 | `push_to_forgejo.sh` | scripts/push_to_forgejo.sh — Push tranc3-bots to The Workshop (Forgejo). |
 | `start.sh` | scripts/start.sh — Start the Tranc3 Bots service |
-
-## Gaps
-
-- No description of what this folder is for.

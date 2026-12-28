@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.py`) and 1 subfolder(s). No written purpose yet.
+Alembic database migration set-up.
 
 ## Subfolders
 
@@ -40,4 +40,3 @@ Holds 1 file(s) (1 `.py`) and 1 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

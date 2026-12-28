@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (3 `.json`, 1 `.gitignore`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+The Void's encrypted secrets vault as a Cloudflare Worker (legacy, due to move to self-hosting).
 
 ## Ownership
 
@@ -31,7 +31,3 @@ Holds 5 file(s) (3 `.json`, 1 `.gitignore`, 1 `.toml`) and 1 subfolder(s). No wr
 | `package.json` | infinity-void |
 | `tsconfig.json` | Keys: compilerOptions, include |
 | `wrangler.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

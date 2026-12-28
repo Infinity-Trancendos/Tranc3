@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.gitkeep`). No written purpose yet.
+Placeholder that keeps the Admin OS workspace folder in git.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `.gitkeep`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

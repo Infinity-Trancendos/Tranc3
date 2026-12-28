@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.yaml`). No written purpose yet.
+Compliance registers, test evidence, waivers, validation results and the Magna Carta submodule.
 
 ## Files
 
@@ -22,4 +22,3 @@ Holds 7 file(s) (7 `.yaml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

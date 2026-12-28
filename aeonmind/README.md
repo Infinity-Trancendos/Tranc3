@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 6 subfolder(s). No written purpose yet.
+AeonMind, a separate multi-language agent framework. Only its Python bridge is wired into the platform.
 
 ## Ownership
 
@@ -23,7 +23,3 @@ Holds 0 file(s) and 6 subfolder(s). No written purpose yet.
 | [python](python/README.md) | 1 |  |
 | [rust](rust/README.md) | 2 |  |
 | [wasm](wasm/README.md) | 2 |  |
-
-## Gaps
-
-- No description of what this folder is for.

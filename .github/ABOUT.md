@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.yml`) and 2 subfolder(s). No written purpose yet.
+GitHub repository settings: Dependabot, labeller, contributors, CodeQL and workflows.
 
 ## Subfolders
 
@@ -26,4 +26,3 @@ Holds 4 file(s) (4 `.yml`) and 2 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

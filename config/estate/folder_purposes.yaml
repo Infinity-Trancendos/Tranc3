@@ -200,3 +200,212 @@ tranc3-ts/src/hubs: >-
 tranc3-ts/src/protocols: >-
   Protocols shared by the hubs: agent-to-agent, human-in-the-loop and the Three-Bridge
   coordinator.
+.Jules: Design and accessibility notes kept by the Jules coding assistant.
+.codeql: CodeQL query configuration.
+.continue: Settings for the Continue editor assistant, pointing at local Ollama models.
+.forgejo: 'The Workshop (Forgejo) automation: workflows and their helper scripts. It is the
+  intended CI system and is currently dormant.'
+.forgejo/scripts: Helper scripts for Forgejo workflows, such as the Cloudflare deploy matrix.
+.forgejo/workflows: Forgejo workflow definitions for testing, security scanning, compliance
+  and deployment.
+.githooks: Local git hooks, such as the pre-push check for missing or placeholder secrets.
+.github: 'GitHub repository settings: Dependabot, labeller, contributors, CodeQL and workflows.'
+.github/codeql: Custom CodeQL packs.
+.github/codeql/tranc3-python-models: CodeQL model pack that teaches the analysis about this
+  platform's own Python helpers.
+.github/codeql/tranc3-python-models/models: Declarations of the platform's own log, path and
+  URL sanitisers.
+.github/workflows: The GitHub Actions workflows that currently run the checks on pull requests.
+.jules: Lessons recorded by the Jules coding assistant on performance, accessibility and security.
+.security_learning: 'State saved by the adaptive security scanner: history, learned patterns
+  and suppressions.'
+.security_telemetry: Saved results of security scans.
+.vscode: Shared VS Code settings, recommended extensions and REST request samples.
+Dimensionals: 'The Shared Functional Services Core: the event bus, circuit state, CORS, sanitising,
+  validation, service authentication and bridge coordination used by many services.'
+Dimensionals/architecture: 'Adaptive architecture components: scheduling pulse, audit ledger,
+  auto-configuration, storage providers, vault and proactive orchestration.'
+Dimensionals/middleware: FastAPI middleware for authentication, adaptive rate limiting and
+  request telemetry.
+Dimensionals/orchestration: 'Service orchestration: registry, dependency graph, health monitoring,
+  heartbeats and configuration drift.'
+aeonmind: AeonMind, a separate multi-language agent framework. Only its Python bridge is wired
+  into the platform.
+aeonmind/docs: AeonMind's own definitions of its agent hierarchy and terms.
+aeonmind/go: Go implementation of the AeonMind gRPC orchestrator.
+aeonmind/go/cmd: Entry point that starts the Go gRPC server.
+aeonmind/go/orchestrator: The orchestrator server implementation.
+aeonmind/go/proto: Go code generated from the protocol definition. Do not edit by hand.
+aeonmind/proto: The gRPC protocol definition for AeonMind.
+aeonmind/python: AeonMind's Python package and its tests.
+aeonmind/python/tests: Tests for the AeonMind Python package.
+aeonmind/rust: The AeonMind core in Rust, with Python and WebAssembly features.
+aeonmind/rust/.cargo: Cargo build settings, such as the random number source for WebAssembly.
+aeonmind/rust/benches: Performance benchmarks for the Rust core.
+aeonmind/rust/src: 'Rust source: adaptive tuning, genetic evolution, liquid state machine,
+  quantum circuits and the Python and WebAssembly bindings.'
+aeonmind/wasm: Lightweight AeonMind agent compiled to WebAssembly.
+aeonmind/wasm/src: Source of the WebAssembly agent.
+ansible: Ansible configuration for managing the production hosts.
+ansible/inventory: The host list. The IP addresses are placeholders to be replaced.
+ansible/playbooks: Playbooks to deploy workers, check health and harden security.
+api: 'FastAPI application package: factory, authentication, health, users and response models.'
+api/middleware: Content negotiation and idempotency-key middleware.
+cloudflare/infinity-void: The Void's encrypted secrets vault as a Cloudflare Worker (legacy,
+  due to move to self-hosting).
+cloudflare/infinity-void/src: Source of the vault Worker.
+cloudflare/notifications-rotation: Cloudflare Worker that rotates email sending across free
+  providers.
+cloudflare/notifications-rotation/src: Source of the notification rotation Worker.
+cloudflare/pages: Cloudflare Pages settings for publishing the web frontend.
+cloudflare/queue-rotation: Cloudflare Worker for a rotating task queue.
+cloudflare/queue-rotation/src: Source of the queue Worker.
+cloudflare/search-rotation: Cloudflare Worker that rotates search across providers.
+cloudflare/search-rotation/src: Source of the search rotation Worker.
+cloudflare/storage-rotation: Cloudflare Worker that rotates object storage across providers.
+cloudflare/storage-rotation/src: Source of the storage rotation Worker.
+cloudflare/tranc3-ai: Cloudflare edge proxy for AI requests (legacy).
+cloudflare/tranc3-ai/src: Source of the AI edge Worker.
+cloudflare/trancendos-api-gateway: Cloudflare API gateway for api.trancendos.com (legacy,
+  being replaced by Traefik).
+cloudflare/trancendos-api-gateway/src: Source of the API gateway Worker.
+compliance: Compliance registers, test evidence, waivers, validation results and the Magna
+  Carta submodule.
+config: Configuration read by the platform and its checking scripts.
+config/estate: 'Registers about the repository itself: naming, location codes, flow contract,
+  baselines and these folder descriptions.'
+config/falco: Falco runtime security configuration and the platform's own rules.
+config/immune: The immune system's sensors, past decisions, baselines and ceilings.
+config/krakend: KrakenD API gateway configuration.
+config/litellm: LiteLLM proxy configuration for zero-cost model providers.
+config/platform: Infrastructure mode and layer rotation policy.
+config/schemas: Shared JSON schemas, such as Seat metadata.
+config/signoz: OpenTelemetry collector settings for SigNoz.
+config/swarm: Swarm task manifests.
+config/swarm/manifests: Manifests for zero-cost checks, deploy preflight and platform health.
+config/temporal: Temporal server settings for a small self-hosted setup.
+config/townhall: Governance frameworks in force and The Town Hall's document templates.
+config/townhall/templates: Fill-in templates for designs, blueprints, policies, procedures
+  and governance records.
+config/zero_cost: The zero-cost provider list and rotation chains.
+config/zot: Configuration for the Zot artifact registry.
+dashboard: Static HTML, CSS and JavaScript for the platform dashboard and Infinity Admin OS.
+data: Runtime data folder.
+data/admin_os_workspace: Placeholder that keeps the Admin OS workspace folder in git.
+deploy: Deployment guides, runbooks and configuration for running the platform.
+deploy/alertmanager: Alertmanager routing for self-hosted alerts.
+deploy/ansible: Ansible deployment of The Citadel and its workers.
+deploy/ansible/inventory: Host inventory for The Citadel and the workers.
+deploy/ansible/playbooks: Playbooks for first-time setup, rolling deploys and health checks.
+deploy/cal: Docker Compose for Cal.com, scheduling for ChronosSphere.
+deploy/citadel: The production deploy script for The Citadel.
+deploy/cuckoo: 'The Ice Box sandbox: Docker Compose and a stand-in API until full analysis
+  machines exist.'
+deploy/forgejo: Set-up, runner configuration and recovery runbook for The Workshop (Forgejo).
+deploy/grafana-provisioning: Grafana provisioning files.
+deploy/grafana-provisioning/dashboards: Tells Grafana where to load dashboards from.
+deploy/grafana-provisioning/datasources: Grafana data source definitions.
+deploy/gravitee: Docker Compose for Gravitee, the API Marketplace.
+deploy/k3s: Helm chart for the K3s operator.
+deploy/k3s/templates: Custom resource definitions for platform entities.
+deploy/k8s: Kubernetes manifests for federation, network policy and access control.
+deploy/mattermost: How to send Forgejo events to Mattermost.
+deploy/minio: Storage lifecycle rules for MinIO.
+deploy/outline: Docker Compose for Outline, The Library's wiki.
+deploy/paperless: Docker Compose for Paperless-ngx, DocUtari's document store.
+deploy/penpot: Docker Compose for Penpot, Fabulousa's design tool.
+deploy/swarm: Docker Swarm stack and cluster set-up script.
+deploy/terraform: Terraform for an Oracle Cloud Always Free deployment, with DNS records.
+deploy/terraform/cloud-init: First-boot templates for each kind of server.
+deploy/vault: Vault configuration, initialisation script and runbook.
+deploy/vault/policies: Vault access policies for administrators, applications and secret rotation.
+deploy/zot: Docker Compose and settings for the Zot artifact registry (The Artifactory).
+docker: Dockerfiles, Compose file and web server settings for building the platform images.
+docs: 'Platform documentation: deployment, security, design and programme guides.'
+docs/architecture: 'Architecture documents and generated models: as-built design, blueprint,
+  taxonomy, domain model and registers.'
+docs/architecture/decisions: Architecture decision records.
+docs/architecture/sbom: Generated software bills of materials, one per container. Do not edit
+  by hand.
+docs/cab: Change Advisory Board charter, membership and approval workflow.
+docs/compliance: Compliance programmes, risk register and control statements.
+docs/defstan/standards: The adapted DEF STAN standards the platform follows.
+docs/engineering: Engineering integration guides.
+docs/evidence: Evidence records such as penetration testing and policy attestation.
+docs/framework: Design governance framework and the service documentation template.
+docs/governance: 'Governance documents: decisions, matrices, standards, registers and reviews.'
+docs/governance/charters: Machine-readable charters that say what each kind of agent may do.
+docs/governance/schemas: The schema that agent charters must follow.
+docs/policies: Formal platform policies.
+docs/privacy: Privacy impact assessment and record of processing activities.
+docs/procedures: Step-by-step procedures for change requests, data requests and security awareness.
+docs/reference: Illustrative reference code. It is documentation and is not run.
+docs/services: Design and governance document packs for each service.
+docs/templates: Index of the available document templates.
+flux: FluxCD GitOps definitions, with Forgejo as the source of truth.
+flux/base: Kubernetes manifests shared by every environment.
+flux/overlays: Per-environment changes to the base manifests.
+flux/overlays/dev: 'Development overlay: one replica and debug logging.'
+flux/overlays/prod: 'Production overlay: three replicas and health checks.'
+flux/overlays/staging: 'Staging overlay: two replicas and moderate resources.'
+infra: Edge infrastructure settings.
+infra/traefik: Traefik reverse proxy configuration, including TLS.
+infra/traefik/dynamic: Traefik middleware and mutual TLS rules loaded at run time.
+infra/traefik/scripts: Script that creates the internal certificates.
+infrastructure: Infrastructure-as-code for hosting.
+infrastructure/opentofu: OpenTofu definitions for the Docker infrastructure.
+locations: One folder per Location, named by its identifier, holding its Seat files.
+migrations: Alembic database migration set-up.
+migrations/versions: The database schema changes, in order.
+monitoring: Configuration for metrics, logs, traces and alerting.
+monitoring/alerts: Alert rules for the hardware, core platform and workers.
+monitoring/grafana: Grafana dashboards and provisioning.
+monitoring/grafana/dashboards: Dashboard definitions for traffic, infrastructure, health and
+  service levels.
+monitoring/grafana/provisioning: Grafana start-up provisioning.
+monitoring/grafana/provisioning/dashboards: Tells Grafana where to load dashboards from.
+monitoring/grafana/provisioning/datasources: Grafana data source definitions.
+monitoring/jaeger: Jaeger trace sampling and interface settings.
+monitoring/netdata: Netdata real-time metrics configuration for a single node.
+reports: Saved accessibility and Lighthouse audit results.
+rust_extensions: Rust code that Python calls for speed-critical work.
+rust_extensions/tranc3_crypto: AES-256-GCM encryption extension.
+rust_extensions/tranc3_crypto/src: Source of the encryption extension.
+rust_extensions/tranc3_snn: Extension for the spiking neural network inner loops.
+rust_extensions/tranc3_snn/src: Source of the spiking network extension.
+scripts: 'Tools run by hand or by CI: generators, checks, audits and repairs.'
+scripts/loadtest: The load-test smoke script.
+shared_core/middleware: Compatibility shims that point to Dimensionals/middleware and the
+  shared rate limiter.
+tasks: 'Definitions of recurring tasks: health checks, knowledge indexing, metrics and security
+  scans.'
+tests: The platform's test suites and shared fixtures.
+tests/core: Tests for the core dependency container.
+tests/e2e: Playwright end-to-end tests.
+tests/integration: Tests across several parts of the platform.
+tranc3-bots: 'The bot service: its HTTP server, bot handlers, client and deployment files.'
+tranc3-bots/bots: Bot types, handlers, registry, task queue and the governance check.
+tranc3-bots/client: The client the main application uses to call the bot service.
+tranc3-bots/scripts: Scripts to start the service and publish it as its own repository.
+tranc3-bots/server: The FastAPI server for the bot service.
+tranc3-bots/tests: Tests for bot governance.
+web/.storybook: Storybook component preview settings.
+web/scripts: Script that injects settings into the web container when it starts.
+web/src: Source of the React web application.
+web/src/components: Shared React components and layout, including accessibility helpers.
+web/src/components/shadcn: Base components such as buttons, cards, dialogs and tabs.
+web/src/components/spark: The Spark dashboard component.
+web/src/components/ui: Adaptive cards, containers, status and notification widgets.
+web/src/components/workflow: The Digital Grid's visual workflow editor.
+web/src/config: Page titles and other route details.
+web/src/contexts: React context for the light and dark theme.
+web/src/hooks: Reusable React hooks for data, live updates, focus, titles and toasts.
+web/src/lib: Small shared helper functions.
+web/src/pages: One React page for each screen of the application.
+web/src/store: Signed-in user state.
+web/src/stories: Storybook stories for the components.
+web/src/stories/assets: Images used by the Storybook pages.
+web/src/test: Accessibility tests and test set-up.
+web/src/trancendos: The ecosystem dashboard, its API client and design tokens.
+web/src/types: TypeScript type declarations.
+wiki-content: 'Pages published to the GitHub wiki: architecture and historical reports.'

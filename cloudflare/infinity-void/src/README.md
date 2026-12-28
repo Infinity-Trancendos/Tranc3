@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+Source of the vault Worker.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | Name | Kind | File | What it does |
 |---|---|---|---|
 | `Env` | interface | `index.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

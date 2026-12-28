@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 59 file(s) (59 `.tsx`). No written purpose yet.
+One React page for each screen of the application.
 
 ## Ownership
 
@@ -143,7 +143,3 @@ Holds 59 file(s) (59 `.tsx`). No written purpose yet.
 | `VaultPage` | function | `VaultPage.tsx` |  |
 | `WarpRadioPage` | function | `WarpRadioPage.tsx` |  |
 | `WorkersPage` | function | `WorkersPage.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

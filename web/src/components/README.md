@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.tsx`) and 5 subfolder(s). No written purpose yet.
+Shared React components and layout, including accessibility helpers.
 
 ## Ownership
 
@@ -47,7 +47,3 @@ Holds 6 file(s) (6 `.tsx`) and 5 subfolder(s). No written purpose yet.
 | `KeyboardHelpModal` | function | `KeyboardHelpModal.tsx` |  |
 | `Layout` | function | `Layout.tsx` |  |
 | `NavBar` | function | `NavBar.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

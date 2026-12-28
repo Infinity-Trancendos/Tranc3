@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (2 `.json`, 1 `.gitignore`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+Cloudflare edge proxy for AI requests (legacy).
 
 ## Ownership
 
@@ -30,7 +30,3 @@ Holds 4 file(s) (2 `.json`, 1 `.gitignore`, 1 `.toml`) and 1 subfolder(s). No wr
 | `package-lock.json` | tranc3-ai |
 | `package.json` | tranc3-ai |
 | `wrangler.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

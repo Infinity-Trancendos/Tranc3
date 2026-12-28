@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+Custom resource definitions for platform entities.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `crd.yaml` | ────────────────────────────────────────────────────────────── |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 174 file(s) (174 `.json`). No written purpose yet.
+Generated software bills of materials, one per container. Do not edit by hand.
 
 ## Files
 
@@ -167,4 +167,3 @@ _24 more not listed._
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

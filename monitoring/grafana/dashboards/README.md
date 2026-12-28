@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.json`). No written purpose yet.
+Dashboard definitions for traffic, infrastructure, health and service levels.
 
 ## Files
 
@@ -20,4 +20,3 @@ Holds 5 file(s) (5 `.json`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

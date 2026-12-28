@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 59 file(s) (58 `.md`, 1 `.jsonl`) and 2 subfolder(s). No written purpose yet.
+Governance documents: decisions, matrices, standards, registers and reviews.
 
 ## Subfolders
 
@@ -81,4 +81,3 @@ Holds 59 file(s) (58 `.md`, 1 `.jsonl`) and 2 subfolder(s). No written purpose y
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

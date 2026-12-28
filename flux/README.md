@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`) and 2 subfolder(s). No written purpose yet.
+FluxCD GitOps definitions, with Forgejo as the source of truth.
 
 ## Subfolders
 
@@ -23,4 +23,3 @@ Holds 1 file(s) (1 `.yaml`) and 2 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

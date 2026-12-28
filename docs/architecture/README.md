@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 23 file(s) (14 `.md`, 7 `.json`, 1 `.html`, 1 `.sql`) and 3 subfolder(s). No written purpose yet.
+Architecture documents and generated models: as-built design, blueprint, taxonomy, domain model and registers.
 
 ## Subfolders
 
@@ -46,4 +46,3 @@ Holds 23 file(s) (14 `.md`, 7 `.json`, 1 `.html`, 1 `.sql`) and 3 subfolder(s). 
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

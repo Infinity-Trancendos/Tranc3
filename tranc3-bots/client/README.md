@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+The client the main application uses to call the bot service.
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `httpx`
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.conf`). No written purpose yet.
+Netdata real-time metrics configuration for a single node.
 
 ## Files
 
@@ -17,4 +17,3 @@ Holds 2 file(s) (2 `.conf`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 9 file(s) (9 `.tsx`). No written purpose yet.
+Adaptive cards, containers, status and notification widgets.
 
 ## Ownership
 
@@ -42,7 +42,3 @@ Holds 9 file(s) (9 `.tsx`). No written purpose yet.
 | `StatusBadge` | function | `StatusBadge.tsx` |  |
 | `statusColor` | function | `StatusBadge.tsx` |  |
 | `ToastContainer` | function | `Toast.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

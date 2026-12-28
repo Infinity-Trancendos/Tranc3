@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (2 `.json`, 2 `.toml`, 1 `.txt`, 1 `Dockerfile`) and 5 subfolder(s). No written purpose yet.
+The bot service: its HTTP server, bot handlers, client and deployment files.
 
 ## Ownership
 
@@ -33,7 +33,3 @@ Holds 6 file(s) (2 `.json`, 2 `.toml`, 1 `.txt`, 1 `Dockerfile`) and 5 subfolder
 | `package.json` | Stub package so Forgejo npm audit step has a lockfile target (Python-only service). |
 | `pyproject.toml` |  |
 | `requirements.txt` | tranc3-bots dependencies |
-
-## Gaps
-
-- No description of what this folder is for.

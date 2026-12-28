@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.yaml`). No written purpose yet.
+Definitions of recurring tasks: health checks, knowledge indexing, metrics and security scans.
 
 ## Files
 
@@ -19,4 +19,3 @@ Holds 4 file(s) (4 `.yaml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

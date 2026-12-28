@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.go`). No written purpose yet.
+The orchestrator server implementation.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.go`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `server.go` | Package orchestrator implements the AeonMind gRPC Orchestrator Server. |
-
-## Gaps
-
-- No description of what this folder is for.

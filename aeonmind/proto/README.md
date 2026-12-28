@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.proto`). No written purpose yet.
+The gRPC protocol definition for AeonMind.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.proto`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `aeonmind.proto` |  |
-
-## Gaps
-
-- No description of what this folder is for.

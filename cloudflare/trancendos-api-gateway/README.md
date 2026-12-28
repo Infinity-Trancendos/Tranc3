@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (2 `.json`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+Cloudflare API gateway for api.trancendos.com (legacy, being replaced by Traefik).
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 3 file(s) (2 `.json`, 1 `.toml`) and 1 subfolder(s). No written purpose ye
 | `package-lock.json` | trancendos-api-gateway |
 | `package.json` | trancendos-api-gateway |
 | `wrangler.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

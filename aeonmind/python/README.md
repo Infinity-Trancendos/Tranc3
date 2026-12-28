@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.toml`) and 2 subfolder(s). No written purpose yet.
+AeonMind's Python package and its tests.
 
 ## Ownership
 
@@ -25,7 +25,3 @@ Holds 1 file(s) (1 `.toml`) and 2 subfolder(s). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `pyproject.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

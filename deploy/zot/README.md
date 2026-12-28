@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.json`, 1 `.yml`). No written purpose yet.
+Docker Compose and settings for the Zot artifact registry (The Artifactory).
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 2 file(s) (1 `.json`, 1 `.yml`). No written purpose yet.
 |---|---|
 | `config.json` | Keys: distSpecVersion, storage, http, log, extensions |
 | `docker-compose.yml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

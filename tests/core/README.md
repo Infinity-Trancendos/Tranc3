@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.py`). No written purpose yet.
+Tests for the core dependency container.
 
 ## Files
 
@@ -29,4 +29,3 @@ Holds 1 file(s) (1 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

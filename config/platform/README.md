@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.yaml`). No written purpose yet.
+Infrastructure mode and layer rotation policy.
 
 ## Files
 
@@ -17,4 +17,3 @@ Holds 2 file(s) (2 `.yaml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

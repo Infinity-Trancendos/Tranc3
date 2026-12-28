@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.toml`). No written purpose yet.
+Cargo build settings, such as the random number source for WebAssembly.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.toml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `config.toml` | getrandom 0.3 refuses to guess an entropy source for wasm32-unknown-unknown: |
-
-## Gaps
-
-- No description of what this folder is for.

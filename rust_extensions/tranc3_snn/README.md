@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (1 `.gitignore`, 1 `.lock`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+Extension for the spiking neural network inner loops.
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 3 file(s) (1 `.gitignore`, 1 `.lock`, 1 `.toml`) and 1 subfolder(s). No wr
 | `.gitignore` |  |
 | `Cargo.lock` |  |
 | `Cargo.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (11 `.md`). No written purpose yet.
+Compliance programmes, risk register and control statements.
 
 ## Files
 
@@ -26,4 +26,3 @@ Holds 11 file(s) (11 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `pre-push`). No written purpose yet.
+Local git hooks, such as the pre-push check for missing or placeholder secrets.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `pre-push`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

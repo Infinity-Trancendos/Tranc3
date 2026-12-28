@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.md`). No written purpose yet.
+AeonMind's own definitions of its agent hierarchy and terms.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.md`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `AI_DEFINITIONS_DICTIONARY.md` | TRANC3 INFINITY — AI DEFINITIONS DICTIONARY |
-
-## Gaps
-
-- No description of what this folder is for.

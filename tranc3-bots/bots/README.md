@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`). No written purpose yet.
+Bot types, handlers, registry, task queue and the governance check.
 
 ## Ownership
 
@@ -63,7 +63,3 @@ Holds 6 file(s) (6 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `bots`, `httpx`, `psutil`, `redis`
-
-## Gaps
-
-- No description of what this folder is for.

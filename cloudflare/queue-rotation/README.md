@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.json`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+Cloudflare Worker for a rotating task queue.
 
 ## Subfolders
 
@@ -23,4 +23,3 @@ Holds 2 file(s) (1 `.json`, 1 `.toml`) and 1 subfolder(s). No written purpose ye
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

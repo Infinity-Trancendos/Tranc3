@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.ts`, 1 `.tsx`). No written purpose yet.
+Storybook component preview settings.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 2 file(s) (1 `.ts`, 1 `.tsx`). No written purpose yet.
 |---|---|
 | `main.ts` |  |
 | `preview.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

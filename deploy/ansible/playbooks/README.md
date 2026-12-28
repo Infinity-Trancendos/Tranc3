@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.yml`). No written purpose yet.
+Playbooks for first-time setup, rolling deploys and health checks.
 
 ## Ownership
 
@@ -23,7 +23,3 @@ Holds 3 file(s) (3 `.yml`). No written purpose yet.
 | `citadel-deploy.yml` | ────────────────────────────────────────────────────────────── |
 | `citadel-setup.yml` | ────────────────────────────────────────────────────────────── |
 | `health-probe.yml` | Proactive health probe — Ansible Core (free) |
-
-## Gaps
-
-- No description of what this folder is for.

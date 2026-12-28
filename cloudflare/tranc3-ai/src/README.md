@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.js`). No written purpose yet.
+Source of the AI edge Worker.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.js`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `index.js` | Tranc3 AI Worker — Cloudflare Edge |
-
-## Gaps
-
-- No description of what this folder is for.

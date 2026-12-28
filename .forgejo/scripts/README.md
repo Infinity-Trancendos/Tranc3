@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.py`). No written purpose yet.
+Helper scripts for Forgejo workflows, such as the Cloudflare deploy matrix.
 
 ## Files
 
@@ -34,4 +34,3 @@ Holds 1 file(s) (1 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

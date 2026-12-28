@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 9 file(s) (9 `.py`). No written purpose yet.
+Illustrative reference code. It is documentation and is not run.
 
 ## Files
 
@@ -76,4 +76,3 @@ Holds 9 file(s) (9 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

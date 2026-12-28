@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 9 file(s) (6 `.tsx`, 2 `.css`, 1 `.ts`) and 11 subfolder(s). No written purpose yet.
+Source of the React web application.
 
 ## Ownership
 
@@ -55,7 +55,3 @@ Holds 9 file(s) (6 `.tsx`, 2 `.css`, 1 `.ts`) and 11 subfolder(s). No written pu
 | `ChatView` | function | `ChatView.tsx` |  |
 | `LoginPage` | function | `LoginPage.tsx` |  |
 | `UpgradeModal` | function | `UpgradeModal.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

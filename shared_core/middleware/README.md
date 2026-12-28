@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Compatibility shims that point to Dimensionals/middleware and the shared rate limiter.
 
 ## Files
 
@@ -24,5 +24,4 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+Tells Grafana where to load dashboards from.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `dashboard.yaml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

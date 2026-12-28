@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (8 `.tf`, 1 `.example`, 1 `.hcl`, 1 `.md`) and 1 subfolder(s). No written purpose yet.
+Terraform for an Oracle Cloud Always Free deployment, with DNS records.
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 11 file(s) (8 `.tf`, 1 `.example`, 1 `.hcl`, 1 `.md`) and 1 subfolder(s). 
 | `outputs.tf` |  |
 | `terraform.tfvars.example` |  |
 | `variables.tf` |  |
-
-## Gaps
-
-- No description of what this folder is for.

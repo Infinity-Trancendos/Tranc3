@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.tpl`). No written purpose yet.
+First-boot templates for each kind of server.
 
 ## Ownership
 
@@ -24,7 +24,3 @@ Holds 4 file(s) (4 `.tpl`). No written purpose yet.
 | `citadel.yaml.tpl` |  |
 | `k3s-edge.yaml.tpl` |  |
 | `nanoservice.yaml.tpl` |  |
-
-## Gaps
-
-- No description of what this folder is for.

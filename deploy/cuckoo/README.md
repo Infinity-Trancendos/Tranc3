@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.py`, 1 `.yml`). No written purpose yet.
+The Ice Box sandbox: Docker Compose and a stand-in API until full analysis machines exist.
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (1 `.py`, 1 `.yml`). No written purpose yet.
 |---|
 | `ICEBOX_PORT` |
 | `ICEBOX_SECRET` |
-
-## Gaps
-
-- No description of what this folder is for.

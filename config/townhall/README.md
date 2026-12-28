@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`) and 1 subfolder(s). No written purpose yet.
+Governance frameworks in force and The Town Hall's document templates.
 
 ## Subfolders
 
@@ -22,4 +22,3 @@ Holds 1 file(s) (1 `.yaml`) and 1 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

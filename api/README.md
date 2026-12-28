@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`) and 1 subfolder(s). No written purpose yet.
+FastAPI application package: factory, authentication, health, users and response models.
 
 ## Subfolders
 
@@ -91,4 +91,3 @@ Holds 6 file(s) (6 `.py`) and 1 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

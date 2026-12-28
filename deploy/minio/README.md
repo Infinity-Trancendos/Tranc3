@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.json`). No written purpose yet.
+Storage lifecycle rules for MinIO.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.json`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `lifecycle.json` | Keys: Rules |
-
-## Gaps
-
-- No description of what this folder is for.

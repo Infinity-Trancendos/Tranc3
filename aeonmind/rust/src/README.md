@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.rs`). No written purpose yet.
+Rust source: adaptive tuning, genetic evolution, liquid state machine, quantum circuits and the Python and WebAssembly bindings.
 
 ## Ownership
 
@@ -66,7 +66,3 @@ Holds 7 file(s) (7 `.rs`). No written purpose yet.
 | `WasmAgentConfig` | struct | `wasm_bridge.rs` |  |
 | `WasmAgentSummary` | struct | `wasm_bridge.rs` |  |
 | `WasmAgent` | struct | `wasm_bridge.rs` |  |
-
-## Gaps
-
-- No description of what this folder is for.

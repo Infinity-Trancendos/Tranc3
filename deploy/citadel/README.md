@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.sh`). No written purpose yet.
+The production deploy script for The Citadel.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.sh`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `deploy-production.sh` | Deploy Tranc3 production stack on The Citadel (self-hosted, zero-cost core). |
-
-## Gaps
-
-- No description of what this folder is for.

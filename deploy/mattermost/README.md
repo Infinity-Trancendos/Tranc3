@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.md`). No written purpose yet.
+How to send Forgejo events to Mattermost.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.md`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `forgejo-webhook-setup.md` | Forgejo → Mattermost Webhook Setup |
-
-## Gaps
-
-- No description of what this folder is for.

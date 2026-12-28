@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 62 file(s) (62 `.md`). No written purpose yet.
+Pages published to the GitHub wiki: architecture and historical reports.
 
 ## Files
 
@@ -77,4 +77,3 @@ Holds 62 file(s) (62 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

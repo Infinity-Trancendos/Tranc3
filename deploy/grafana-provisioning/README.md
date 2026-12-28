@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
+Grafana provisioning files.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
 |---|---|---|
 | [dashboards](dashboards/README.md) | 1 |  |
 | [datasources](datasources/README.md) | 1 |  |
-
-## Gaps
-
-- No description of what this folder is for.

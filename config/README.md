@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.json`, 1 `.yaml`) and 13 subfolder(s). No written purpose yet.
+Configuration read by the platform and its checking scripts.
 
 ## Subfolders
 
@@ -35,4 +35,3 @@ Holds 2 file(s) (1 `.json`, 1 `.yaml`) and 13 subfolder(s). No written purpose y
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

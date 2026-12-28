@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.json`). No written purpose yet.
+State saved by the adaptive security scanner: history, learned patterns and suppressions.
 
 ## Files
 
@@ -18,4 +18,3 @@ Holds 3 file(s) (3 `.json`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

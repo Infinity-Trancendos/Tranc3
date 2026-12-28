@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 20 file(s) (20 `.md`) and 16 subfolder(s). No written purpose yet.
+Platform documentation: deployment, security, design and programme guides.
 
 ## Subfolders
 
@@ -56,4 +56,3 @@ Holds 20 file(s) (20 `.md`) and 16 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

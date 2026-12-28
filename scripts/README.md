@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 187 file(s) (149 `.py`, 32 `.sh`, 3 `.bat`, 1 `.html`, 1 `.mjs`) and 1 subfolder(s). No written purpose yet.
+Tools run by hand or by CI: generators, checks, audits and repairs.
 
 ## Subfolders
 
@@ -399,4 +399,3 @@ _408 more not listed._
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

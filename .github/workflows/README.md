@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 28 file(s) (28 `.yml`). No written purpose yet.
+The GitHub Actions workflows that currently run the checks on pull requests.
 
 ## Files
 
@@ -43,4 +43,3 @@ Holds 28 file(s) (28 `.yml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

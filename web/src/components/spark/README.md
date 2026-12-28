@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.jsx`). No written purpose yet.
+The Spark dashboard component.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 1 file(s) (1 `.jsx`). No written purpose yet.
 | Name | Kind | File | What it does |
 |---|---|---|---|
 | `SparkDashboard` | function | `SparkDashboard.jsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

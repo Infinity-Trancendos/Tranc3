@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 10 file(s) (10 `.ts`). No written purpose yet.
+Reusable React hooks for data, live updates, focus, titles and toasts.
 
 ## Ownership
 
@@ -73,7 +73,3 @@ Holds 10 file(s) (10 `.ts`). No written purpose yet.
 | `useJakob` | function | `useUxLaws.ts` |  |
 | `WebSocketHookResult` | interface | `useWebSocket.ts` |  |
 | `useWebSocket` | function | `useWebSocket.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

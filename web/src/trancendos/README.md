@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (2 `.ts`, 2 `.tsx`). No written purpose yet.
+The ecosystem dashboard, its API client and design tokens.
 
 ## Ownership
 
@@ -58,7 +58,3 @@ Holds 4 file(s) (2 `.ts`, 2 `.tsx`). No written purpose yet.
 | `SeverityLevel` | type | `tokens.ts` |  |
 | `TierLevel` | type | `tokens.ts` |  |
 | `HubState` | interface | `tokens.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

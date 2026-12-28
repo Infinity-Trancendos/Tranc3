@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (11 `.json`). No written purpose yet.
+Machine-readable charters that say what each kind of agent may do.
 
 ## Files
 
@@ -26,4 +26,3 @@ Holds 11 file(s) (11 `.json`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

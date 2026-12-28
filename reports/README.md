@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (2 `.json`, 1 `.html`). No written purpose yet.
+Saved accessibility and Lighthouse audit results.
 
 ## Files
 
@@ -18,4 +18,3 @@ Holds 3 file(s) (2 `.json`, 1 `.html`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

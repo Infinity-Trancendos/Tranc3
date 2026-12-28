@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 33 file(s) (33 `.yml`). No written purpose yet.
+Forgejo workflow definitions for testing, security scanning, compliance and deployment.
 
 ## Files
 
@@ -48,4 +48,3 @@ Holds 33 file(s) (33 `.yml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

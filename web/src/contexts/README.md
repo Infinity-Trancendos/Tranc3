@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.tsx`). No written purpose yet.
+React context for the light and dark theme.
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 1 file(s) (1 `.tsx`). No written purpose yet.
 | `Theme` | type | `ThemeContext.tsx` |  |
 | `ThemeProvider` | function | `ThemeContext.tsx` |  |
 | `useTheme` | function | `ThemeContext.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

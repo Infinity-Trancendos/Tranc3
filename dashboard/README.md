@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (2 `.css`, 2 `.html`, 2 `.js`). No written purpose yet.
+Static HTML, CSS and JavaScript for the platform dashboard and Infinity Admin OS.
 
 ## Files
 
@@ -21,4 +21,3 @@ Holds 6 file(s) (2 `.css`, 2 `.html`, 2 `.js`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

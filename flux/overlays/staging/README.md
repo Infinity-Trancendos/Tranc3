@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+Staging overlay: two replicas and moderate resources.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
+Ansible deployment of The Citadel and its workers.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
 |---|---|---|
 | [inventory](inventory/README.md) | 2 |  |
 | [playbooks](playbooks/README.md) | 3 |  |
-
-## Gaps
-
-- No description of what this folder is for.

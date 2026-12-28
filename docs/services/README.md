@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.md`) and 43 subfolder(s). No written purpose yet.
+Design and governance document packs for each service.
 
 ## Subfolders
 
@@ -64,4 +64,3 @@ Holds 1 file(s) (1 `.md`) and 43 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

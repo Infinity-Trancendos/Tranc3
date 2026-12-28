@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (1 `.api`, 1 `.conf`, 1 `.web`, 1 `.worker`, 1 `.yml`). No written purpose yet.
+Dockerfiles, Compose file and web server settings for building the platform images.
 
 ## Files
 
@@ -21,4 +21,3 @@ Holds 6 file(s) (1 `.api`, 1 `.conf`, 1 `.web`, 1 `.worker`, 1 `.yml`). No writt
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

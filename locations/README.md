@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 43 subfolder(s). No written purpose yet.
+One folder per Location, named by its identifier, holding its Seat files.
 
 ## Subfolders
 
@@ -58,4 +58,3 @@ Holds 0 file(s) and 43 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

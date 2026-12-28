@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 17 file(s) (17 `.md`). No written purpose yet.
+Fill-in templates for designs, blueprints, policies, procedures and governance records.
 
 ## Files
 
@@ -32,4 +32,3 @@ Holds 17 file(s) (17 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

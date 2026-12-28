@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.json`). No written purpose yet.
+Settings for the Continue editor assistant, pointing at local Ollama models.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `.json`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

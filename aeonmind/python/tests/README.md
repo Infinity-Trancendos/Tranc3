@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 9 file(s) (9 `.py`). No written purpose yet.
+Tests for the AeonMind Python package.
 
 ## Ownership
 
@@ -52,7 +52,3 @@ Holds 9 file(s) (9 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `aeonmind`, `numpy`
-
-## Gaps
-
-- No description of what this folder is for.

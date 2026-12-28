@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+Page titles and other route details.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | Name | Kind | File | What it does |
 |---|---|---|---|
 | `RouteMeta` | interface | `routeMeta.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

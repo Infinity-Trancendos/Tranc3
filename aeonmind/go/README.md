@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (1 `.mod`, 1 `.sum`, 1 `.yml`) and 3 subfolder(s). No written purpose yet.
+Go implementation of the AeonMind gRPC orchestrator.
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 3 file(s) (1 `.mod`, 1 `.sum`, 1 `.yml`) and 3 subfolder(s). No written pu
 | `.golangci.yml` |  |
 | `go.mod` |  |
 | `go.sum` |  |
-
-## Gaps
-
-- No description of what this folder is for.

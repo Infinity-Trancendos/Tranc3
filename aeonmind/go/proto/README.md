@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.go`). No written purpose yet.
+Go code generated from the protocol definition. Do not edit by hand.
 
 ## Ownership
 
@@ -19,7 +19,3 @@ Holds 2 file(s) (2 `.go`). No written purpose yet.
 |---|---|
 | `aeonmind.pb.go` | AeonMind gRPC Protocol Buffer Definitions |
 | `aeonmind_grpc.pb.go` | AeonMind gRPC Protocol Buffer Definitions |
-
-## Gaps
-
-- No description of what this folder is for.

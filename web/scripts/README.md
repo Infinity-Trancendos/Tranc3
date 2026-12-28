@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.sh`). No written purpose yet.
+Script that injects settings into the web container when it starts.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.sh`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `inject-env.sh` | Runtime environment injection for the production nginx container. |
-
-## Gaps
-
-- No description of what this folder is for.

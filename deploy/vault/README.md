@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (1 `.hcl`, 1 `.md`, 1 `.sh`) and 1 subfolder(s). No written purpose yet.
+Vault configuration, initialisation script and runbook.
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 3 file(s) (1 `.hcl`, 1 `.md`, 1 `.sh`) and 1 subfolder(s). No written purp
 | `VAULT_RUNBOOK.md` | Vault Runbook — Tranc3 Citadel |
 | `init-citadel.sh` | Vault init entry point for Citadel. |
 | `vault.hcl` |  |
-
-## Gaps
-
-- No description of what this folder is for.

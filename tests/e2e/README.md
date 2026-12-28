@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (2 `.json`, 2 `.ts`). No written purpose yet.
+Playwright end-to-end tests.
 
 ## Ownership
 
@@ -24,7 +24,3 @@ Holds 4 file(s) (2 `.json`, 2 `.ts`). No written purpose yet.
 | `package-lock.json` | tranc3-e2e |
 | `package.json` | tranc3-e2e |
 | `playwright.config.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

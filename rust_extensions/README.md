@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
+Rust code that Python calls for speed-critical work.
 
 ## Subfolders
 
@@ -17,4 +17,3 @@ Holds 0 file(s) and 2 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

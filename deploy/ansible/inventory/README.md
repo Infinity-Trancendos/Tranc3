@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.example`, 1 `.yml`). No written purpose yet.
+Host inventory for The Citadel and the workers.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 2 file(s) (1 `.example`, 1 `.yml`). No written purpose yet.
 |---|---|
 | `citadel.yml.example` |  |
 | `workers.yml` | Trancendos worker inventory — Ansible Core (zero-cost) |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 15 file(s) (15 `.py`). No written purpose yet.
+Adaptive architecture components: scheduling pulse, audit ledger, auto-configuration, storage providers, vault and proactive orchestration.
 
 ## Files
 
@@ -242,4 +242,3 @@ Holds 15 file(s) (15 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

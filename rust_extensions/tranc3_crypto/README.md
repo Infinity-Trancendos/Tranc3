@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (2 `.toml`, 1 `.gitignore`, 1 `.lock`) and 1 subfolder(s). No written purpose yet.
+AES-256-GCM encryption extension.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 4 file(s) (2 `.toml`, 1 `.gitignore`, 1 `.lock`) and 1 subfolder(s). No wr
 | `Cargo.lock` |  |
 | `Cargo.toml` |  |
 | `pyproject.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

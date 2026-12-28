@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+Signed-in user state.
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 |---|---|---|---|
 | `AuthUser` | interface | `authStore.ts` |  |
 | `useAuthStore` | const | `authStore.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

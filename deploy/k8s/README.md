@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.yaml`). No written purpose yet.
+Kubernetes manifests for federation, network policy and access control.
 
 ## Ownership
 
@@ -23,7 +23,3 @@ Holds 3 file(s) (3 `.yaml`). No written purpose yet.
 | `federation.yaml` | deploy/multi-cloud-federation.yaml |
 | `network-policy.yaml` |  |
 | `rbac.yaml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

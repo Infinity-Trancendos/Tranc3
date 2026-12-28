@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.lock`, 1 `.toml`) and 3 subfolder(s). No written purpose yet.
+The AeonMind core in Rust, with Python and WebAssembly features.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 2 file(s) (1 `.lock`, 1 `.toml`) and 3 subfolder(s). No written purpose ye
 |---|---|
 | `Cargo.lock` |  |
 | `Cargo.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

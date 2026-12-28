@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (5 `.tsx`, 2 `.ts`). No written purpose yet.
+The Digital Grid's visual workflow editor.
 
 ## Ownership
 
@@ -45,7 +45,3 @@ Holds 7 file(s) (5 `.tsx`, 2 `.ts`). No written purpose yet.
 | `ExecutionStatus` | interface | `types.ts` |  |
 | `NODE_META` | const | `types.ts` |  |
 | `useGridApi` | function | `useGridApi.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.md`). No written purpose yet.
+Lessons recorded by the Jules coding assistant on performance, accessibility and security.
 
 ## Files
 
@@ -18,4 +18,3 @@ Holds 3 file(s) (3 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

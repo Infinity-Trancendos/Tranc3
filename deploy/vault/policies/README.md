@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.hcl`). No written purpose yet.
+Vault access policies for administrators, applications and secret rotation.
 
 ## Ownership
 
@@ -23,7 +23,3 @@ Holds 3 file(s) (3 `.hcl`). No written purpose yet.
 | `tranc3-admin.hcl` |  |
 | `tranc3-app.hcl` |  |
 | `tranc3-rotate.hcl` |  |
-
-## Gaps
-
-- No description of what this folder is for.

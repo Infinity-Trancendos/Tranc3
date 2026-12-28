@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`) and 1 subfolder(s). No written purpose yet.
+Helm chart for the K3s operator.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 1 file(s) (1 `.yaml`) and 1 subfolder(s). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `Chart.yaml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

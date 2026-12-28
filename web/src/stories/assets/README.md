@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (5 `.svg`, 1 `.avif`). No written purpose yet.
+Images used by the Storybook pages.
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 6 file(s) (5 `.svg`, 1 `.avif`). No written purpose yet.
 | `github.svg` |  |
 | `tutorials.svg` |  |
 | `youtube.svg` |  |
-
-## Gaps
-
-- No description of what this folder is for.

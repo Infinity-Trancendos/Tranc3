@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.js`). No written purpose yet.
+Source of the search rotation Worker.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `.js`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

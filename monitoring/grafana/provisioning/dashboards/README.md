@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yml`). No written purpose yet.
+Tells Grafana where to load dashboards from.
 
 ## Files
 
@@ -16,4 +16,3 @@ Holds 1 file(s) (1 `.yml`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

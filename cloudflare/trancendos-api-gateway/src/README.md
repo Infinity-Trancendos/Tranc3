@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.js`). No written purpose yet.
+Source of the API gateway Worker.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.js`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `index.js` | Trancendos API Gateway |
-
-## Gaps
-
-- No description of what this folder is for.

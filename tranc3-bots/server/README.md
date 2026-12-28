@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+The FastAPI server for the bot service.
 
 ## Ownership
 
@@ -60,7 +60,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `bots`, `fastapi`, `pydantic`, `server`
-
-## Gaps
-
-- No description of what this folder is for.

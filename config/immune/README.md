@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (2 `.json`, 2 `.yaml`, 1 `.txt`). No written purpose yet.
+The immune system's sensors, past decisions, baselines and ceilings.
 
 ## Files
 
@@ -20,4 +20,3 @@ Holds 5 file(s) (2 `.json`, 2 `.yaml`, 1 `.txt`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

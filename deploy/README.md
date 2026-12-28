@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 12 file(s) (8 `.md`, 2 `.yml`, 1 `.json`, 1 `.yaml`) and 19 subfolder(s). No written purpose yet.
+Deployment guides, runbooks and configuration for running the platform.
 
 ## Ownership
 
@@ -56,7 +56,3 @@ Holds 12 file(s) (8 `.md`, 2 `.yml`, 1 `.json`, 1 `.yaml`) and 19 subfolder(s). 
 | `prometheus-alerts.yml` |  |
 | `prometheus.yml` |  |
 | `runbook.md` | TRANC3 Deployment Runbook |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (7 `.yaml`, 3 `.json`, 1 `.md`). No written purpose yet.
+Registers about the repository itself: naming, location codes, flow contract, baselines and these folder descriptions.
 
 ## Files
 
@@ -26,4 +26,3 @@ Holds 11 file(s) (7 `.yaml`, 3 `.json`, 1 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

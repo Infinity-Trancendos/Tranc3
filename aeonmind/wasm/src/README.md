@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the WebAssembly agent.
 
 ## Ownership
 
@@ -31,7 +31,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | `process_input` | fn | `lib.rs` |  |
 | `get_agent_summary` | fn | `lib.rs` |  |
 | `init` | fn | `lib.rs` |  |
-
-## Gaps
-
-- No description of what this folder is for.

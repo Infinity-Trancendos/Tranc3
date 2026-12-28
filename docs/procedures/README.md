@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.md`). No written purpose yet.
+Step-by-step procedures for change requests, data requests and security awareness.
 
 ## Files
 
@@ -18,4 +18,3 @@ Holds 3 file(s) (3 `.md`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

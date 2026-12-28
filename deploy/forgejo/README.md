@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 13 file(s) (5 `.sh`, 3 `.yml`, 2 `.conf`, 1 `.dockerfile`, 1 `.md`). No written purpose yet.
+Set-up, runner configuration and recovery runbook for The Workshop (Forgejo).
 
 ## Ownership
 
@@ -33,7 +33,3 @@ Holds 13 file(s) (5 `.sh`, 3 `.yml`, 2 `.conf`, 1 `.dockerfile`, 1 `.md`). No wr
 | `set-org-secrets.sh` | deploy/forgejo/set-org-secrets.sh |
 | `setup.sh` | deploy/forgejo/setup.sh — Quick start for The Workshop (Forgejo). |
 | `the-workshop.service` |  |
-
-## Gaps
-
-- No description of what this folder is for.

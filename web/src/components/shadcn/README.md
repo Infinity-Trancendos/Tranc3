@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 16 file(s) (15 `.tsx`, 1 `.ts`). No written purpose yet.
+Base components such as buttons, cards, dialogs and tabs.
 
 ## Ownership
 
@@ -63,7 +63,3 @@ Holds 16 file(s) (15 `.tsx`, 1 `.ts`). No written purpose yet.
 | `EngineStatusData` | interface | `workflow-engine-status.tsx` |  |
 | `WorkflowEngineStatusProps` | interface | `workflow-engine-status.tsx` |  |
 | `WorkflowEngineStatus` | function | `workflow-engine-status.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

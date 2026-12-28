@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the spiking network extension.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `lib.rs` | tranc3_snn — INT8 SNN tensor hot paths via PyO3 |
-
-## Gaps
-
-- No description of what this folder is for.

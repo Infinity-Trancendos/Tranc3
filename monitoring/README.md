@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 10 file(s) (10 `.yml`) and 4 subfolder(s). No written purpose yet.
+Configuration for metrics, logs, traces and alerting.
 
 ## Subfolders
 
@@ -34,4 +34,3 @@ Holds 10 file(s) (10 `.yml`) and 4 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

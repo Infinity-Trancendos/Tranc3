@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the encryption extension.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `lib.rs` | tranc3_crypto — Memory-safe, constant-time AES-256-GCM crypto nanoservice |
-
-## Gaps
-
-- No description of what this folder is for.

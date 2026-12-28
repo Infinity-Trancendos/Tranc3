@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.js`). No written purpose yet.
+The load-test smoke script.
 
 ## Files
 
@@ -22,4 +22,3 @@ Holds 1 file(s) (1 `.js`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

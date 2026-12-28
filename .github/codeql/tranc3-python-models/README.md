@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yml`) and 1 subfolder(s). No written purpose yet.
+CodeQL model pack that teaches the analysis about this platform's own Python helpers.
 
 ## Subfolders
 
@@ -22,4 +22,3 @@ Holds 1 file(s) (1 `.yml`) and 1 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

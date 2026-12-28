@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.rs`). No written purpose yet.
+Performance benchmarks for the Rust core.
 
 ## Ownership
 
@@ -19,7 +19,3 @@ Holds 2 file(s) (2 `.rs`). No written purpose yet.
 |---|---|
 | `liquid_reservoir.rs` |  |
 | `quantum_circuit.rs` |  |
-
-## Gaps
-
-- No description of what this folder is for.

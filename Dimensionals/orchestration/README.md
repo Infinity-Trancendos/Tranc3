@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`). No written purpose yet.
+Service orchestration: registry, dependency graph, health monitoring, heartbeats and configuration drift.
 
 ## Files
 
@@ -68,4 +68,3 @@ Holds 6 file(s) (6 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

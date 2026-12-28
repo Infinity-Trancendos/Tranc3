@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+FastAPI middleware for authentication, adaptive rate limiting and request telemetry.
 
 ## Files
 
@@ -50,4 +50,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

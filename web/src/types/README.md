@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+TypeScript type declarations.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `declarations.d.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

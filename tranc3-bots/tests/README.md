@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Tests for bot governance.
 
 ## Ownership
 
@@ -46,7 +46,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `bots`, `httpx`, `pytest`
-
-## Gaps
-
-- No description of what this folder is for.

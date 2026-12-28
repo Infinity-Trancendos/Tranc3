@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 310 file(s) (310 `.py`) and 4 subfolder(s). No written purpose yet.
+The platform's test suites and shared fixtures.
 
 ## Subfolders
 
@@ -423,4 +423,3 @@ _2806 more not listed._
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

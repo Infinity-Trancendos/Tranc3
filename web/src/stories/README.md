@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 15 file(s) (8 `.tsx`, 3 `.css`, 3 `.ts`, 1 `.mdx`) and 1 subfolder(s). No written purpose yet.
+Storybook stories for the components.
 
 ## Ownership
 
@@ -97,7 +97,3 @@ Holds 15 file(s) (8 `.tsx`, 3 `.css`, 3 `.ts`, 1 `.mdx`) and 1 subfolder(s). No 
 | `EngineStatusPanel` | const | `TheDigitalGrid.stories.tsx` |  |
 | `EngineStatusGlass` | const | `TheDigitalGrid.stories.tsx` |  |
 | `FullDashboard` | const | `TheDigitalGrid.stories.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

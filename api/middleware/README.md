@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`). No written purpose yet.
+Content negotiation and idempotency-key middleware.
 
 ## Files
 
@@ -29,4 +29,3 @@ Holds 3 file(s) (3 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

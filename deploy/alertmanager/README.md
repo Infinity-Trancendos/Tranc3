@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yml`). No written purpose yet.
+Alertmanager routing for self-hosted alerts.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.yml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `config.yml` | Tranc3 Alertmanager Configuration |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 17 file(s) (17 `.py`) and 16 subfolder(s). No written purpose yet.
+The Shared Functional Services Core: the event bus, circuit state, CORS, sanitising, validation, service authentication and bridge coordination used by many services.
 
 ## Subfolders
 
@@ -161,4 +161,3 @@ Holds 17 file(s) (17 `.py`) and 16 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

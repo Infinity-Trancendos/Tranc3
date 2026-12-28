@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.ts`, 1 `.tsx`). No written purpose yet.
+Accessibility tests and test set-up.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 2 file(s) (1 `.ts`, 1 `.tsx`). No written purpose yet.
 |---|---|
 | `a11y.test.tsx` | Accessibility audit — axe-core component tests. |
 | `setup.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

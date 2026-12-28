@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.go`). No written purpose yet.
+Entry point that starts the Go gRPC server.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.go`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `main.go` | AeonMind gRPC Orchestrator — Go Entry Point |
-
-## Gaps
-
-- No description of what this folder is for.

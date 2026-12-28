@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 3 subfolder(s). No written purpose yet.
+Per-environment changes to the base manifests.
 
 ## Subfolders
 
@@ -18,4 +18,3 @@ Holds 0 file(s) and 3 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

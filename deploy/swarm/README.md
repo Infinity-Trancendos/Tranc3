@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.sh`, 1 `.yml`). No written purpose yet.
+Docker Swarm stack and cluster set-up script.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 2 file(s) (1 `.sh`, 1 `.yml`). No written purpose yet.
 |---|---|
 | `docker-stack.yml` | docker-stack.yml — Trancendos Docker Swarm production stack |
 | `swarm-init.sh` | swarm-init.sh — Bootstrap a Docker Swarm cluster for Trancendos |
-
-## Gaps
-
-- No description of what this folder is for.
