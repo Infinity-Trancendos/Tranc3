@@ -197,8 +197,8 @@ impl EvolutionEngine {
         let mut new_population = Vec::new();
 
         // Elitism
-        for i in 0..self.config.elite_count.min(self.population.len()) {
-            let mut elite = self.population[i].clone();
+        for member in self.population.iter().take(self.config.elite_count) {
+            let mut elite = member.clone();
             elite.is_elite = true;
             elite.age += 1;
             new_population.push(elite);
