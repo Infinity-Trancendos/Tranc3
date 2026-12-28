@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- DormouseAgent — Chaos Calming & Stabilisation Agent for The Chaos Party
+- MarchHareAgent — Chaos Orchestration Agent for The Chaos Party
 
 ## Ownership
 
@@ -36,7 +37,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ChaosEscalation` | interface | `MarchHareAgent.ts` |  |
 | `MarchHareResult` | interface | `MarchHareAgent.ts` |  |
 | `MarchHareAgent` | class | `MarchHareAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

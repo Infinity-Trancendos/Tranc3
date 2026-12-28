@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheAcademyAI — Lead AI for The Academy Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `AcademicRecord` | interface | `TheAcademyAI.ts` |  |
 | `Curriculum` | interface | `TheAcademyAI.ts` |  |
 | `TheAcademyAI` | class | `TheAcademyAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

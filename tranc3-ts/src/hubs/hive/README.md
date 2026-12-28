@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- QueenAI — Lead AI for The HIVE Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `InjectionPoint` | interface | `QueenAI.ts` |  |
 | `SwarmConsensus` | interface | `QueenAI.ts` |  |
 | `QueenAI` | class | `QueenAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

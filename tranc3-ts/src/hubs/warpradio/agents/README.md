@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- BroadcastAgent — Broadcast Coordination Agent for Warp Radio
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `BroadcastDecision` | interface | `BroadcastAgent.ts` |  |
 | `BroadcastActionResult` | interface | `BroadcastAgent.ts` |  |
 | `BroadcastAgent` | class | `BroadcastAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

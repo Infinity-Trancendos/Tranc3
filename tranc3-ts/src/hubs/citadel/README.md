@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TrancendosAI — Lead AI for The Citadel Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `PipelineRun` | interface | `TrancendosAI.ts` |  |
 | `PipelineStage` | interface | `TrancendosAI.ts` |  |
 | `TrancendosAI` | class | `TrancendosAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.ts`). No written purpose yet.
+- Trancendos Storage Provider Interface
+- Trancendos S3CloudProvider — Emergency lightweight cloud-only mode
+- Trancendos TrueCloudProvider — Local-first + encrypted cloud replica
+- Trancendos ZFSProvider — Local filesystem storage provider
 
 ## Ownership
 
@@ -34,7 +37,3 @@ Holds 5 file(s) (5 `.ts`). No written purpose yet.
 | `S3CloudProvider` | class | `S3CloudProvider.ts` |  |
 | `TrueCloudProvider` | class | `TrueCloudProvider.ts` |  |
 | `ZFSProvider` | class | `ZFSProvider.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- BranchManagerAgent — Branch Lifecycle Management Agent for The Workshop
+- MergeMasterAgent — Merge Conflict Resolution Agent for The Workshop
 
 ## Ownership
 
@@ -33,7 +34,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ConflictAnalysis` | interface | `MergeMasterAgent.ts` |  |
 | `MergeResult` | interface | `MergeMasterAgent.ts` |  |
 | `MergeMasterAgent` | class | `MergeMasterAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

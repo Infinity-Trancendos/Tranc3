@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- ChecksumBot — Artifact Integrity Verification Bot for The Artifactory
+- PackerBot — Artifact Packaging Bot for The Artifactory
+- UnpackerBot — Artifact Extraction Bot for The Artifactory
+- VersionerBot — Semantic Versioning Bot for The Artifactory
 
 ## Ownership
 
@@ -46,7 +49,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `VersionHistory` | interface | `VersionerBot.ts` |  |
 | `AssignResult` | interface | `VersionerBot.ts` |  |
 | `VersionerBot` | class | `VersionerBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

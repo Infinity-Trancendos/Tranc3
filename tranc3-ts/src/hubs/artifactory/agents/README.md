@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- ArchivistAgent — Artifact Archival & Integrity Agent for The Artifactory
+- LibrarianAgent — Artifact Catalog & Search Agent for The Artifactory
 
 ## Ownership
 
@@ -37,7 +38,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `DeprecationRecord` | interface | `LibrarianAgent.ts` |  |
 | `LibrarianResult` | interface | `LibrarianAgent.ts` |  |
 | `LibrarianAgent` | class | `LibrarianAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

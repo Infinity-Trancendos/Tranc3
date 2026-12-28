@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- CompileBot — Compilation Bot for The Lab
+- DebugBot — Debugging & Error Analysis Bot for The Lab
+- LintBot — Static Analysis Bot for The Lab
+- TestBot — Test Execution Bot for The Lab
 
 ## Ownership
 
@@ -47,7 +50,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `TestResultSuite` | interface | `TestBot.ts` |  |
 | `TestResult` | interface | `TestBot.ts` |  |
 | `TestBot` | class | `TestBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

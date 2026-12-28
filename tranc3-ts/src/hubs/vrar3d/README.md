@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- EntariAI — Lead AI for The VRAR3D Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `Asset3D` | interface | `EntariAI.ts` |  |
 | `RenderJob` | interface | `EntariAI.ts` |  |
 | `EntariAI` | class | `EntariAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

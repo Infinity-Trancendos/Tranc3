@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- WarpBot — Warp Encoding Bot for The Warp Tunnel
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `WarpInput` | interface | `WarpBot.ts` |  |
 | `WarpResult` | interface | `WarpBot.ts` |  |
 | `WarpBot` | class | `WarpBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

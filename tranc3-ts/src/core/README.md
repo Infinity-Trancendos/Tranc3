@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.ts`). No written purpose yet.
+- PyBridge — HTTP bridge from tranc3-ts TypeScript hubs to Python backend.
+- Trancendos AuditLedger — append-only audit ledger
+- Trancendos Ecosystem — Core Definitions
+- Trancendos Logger — lightweight structured logger
 
 ## Ownership
 
@@ -51,7 +54,3 @@ Holds 5 file(s) (5 `.ts`). No written purpose yet.
 | `LogLevel` | type | `logger.ts` |  |
 | `setGlobalLogLevel` | function | `logger.ts` |  |
 | `Logger` | class | `logger.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

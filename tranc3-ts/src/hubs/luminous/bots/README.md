@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- Axon Bot — Luminous Tier 5 Bot (NID-LUMINOUS-AXON)
+- Dendrite Bot — Luminous Tier 5 Bot (NID-LUMINOUS-DENDRITE)
+- Neuron1 Bot — Luminous Tier 5 Bot (NID-LUMINOUS-NEURON-1)
+- Neuron2 Bot — Luminous Tier 5 Bot (NID-LUMINOUS-NEURON-2)
 
 ## Ownership
 
@@ -39,7 +42,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `TransformResult` | interface | `Neuron2Bot.ts` |  |
 | `StatisticalFeatures` | interface | `Neuron2Bot.ts` |  |
 | `Neuron2Bot` | class | `Neuron2Bot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

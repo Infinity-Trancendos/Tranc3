@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheArtifactoryAI — Lead AI for The Artifactory Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `PackageRegistry` | interface | `TheArtifactoryAI.ts` |  |
 | `IntegrityReport` | interface | `TheArtifactoryAI.ts` |  |
 | `TheArtifactoryAI` | class | `TheArtifactoryAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

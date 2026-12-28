@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheWorkshopAI — Lead AI for The Workshop Hub
 
 ## Ownership
 
@@ -41,7 +41,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `MergeRequest` | interface | `TheWorkshopAI.ts` |  |
 | `DiffEntry` | interface | `TheWorkshopAI.ts` |  |
 | `TheWorkshopAI` | class | `TheWorkshopAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

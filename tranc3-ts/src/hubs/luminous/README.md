@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- Luminous AI — Tier 3 Lead AI / Domain Orchestrator (AID-LUMINOUS)
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `InferenceRequest` | interface | `LuminousAI.ts` |  |
 | `InferenceResponse` | interface | `LuminousAI.ts` |  |
 | `LuminousAI` | class | `LuminousAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

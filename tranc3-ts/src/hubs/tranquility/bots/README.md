@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- CalmBot — Mindfulness Operations Bot for Tranquility
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `CalmInput` | interface | `CalmBot.ts` |  |
 | `CalmResult` | interface | `CalmBot.ts` |  |
 | `CalmBot` | class | `CalmBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- RenderBot — Rendering Operations Bot for VRAR3D
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `RenderInput` | interface | `RenderBot.ts` |  |
 | `RenderResult` | interface | `RenderBot.ts` |  |
 | `RenderBot` | class | `RenderBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

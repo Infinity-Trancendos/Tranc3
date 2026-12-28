@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- OrderBookBot — Order Matching Engine Bot for The Arcadian Exchange
+- SettlementBot — Trade Settlement & Clearing Bot for The Arcadian Exchange
+- TickerBot — Market Quote & Price Discovery Bot for The Arcadian Exchange
 
 ## Ownership
 
@@ -43,7 +45,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `TickerTape` | interface | `TickerBot.ts` |  |
 | `QuoteResult` | interface | `TickerBot.ts` |  |
 | `TickerBot` | class | `TickerBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

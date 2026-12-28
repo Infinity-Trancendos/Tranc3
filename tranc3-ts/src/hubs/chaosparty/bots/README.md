@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- JamTartBot — Chaos Result Analysis & Flavour Assessment Bot for The Chaos Party
+- PocketWatchBot — Time Bomb Management Bot for The Chaos Party
+- SugarCubeBot — Subtle Perturbation Bot for The Chaos Party
+- TeapotBot — Chaos Brewing Bot for The Chaos Party
 
 ## Ownership
 
@@ -44,7 +47,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `TeaIngredient` | interface | `TeapotBot.ts` |  |
 | `BrewResult` | interface | `TeapotBot.ts` |  |
 | `TeapotBot` | class | `TeapotBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

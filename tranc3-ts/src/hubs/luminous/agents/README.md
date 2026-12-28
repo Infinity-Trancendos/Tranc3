@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- Cortex Agent — Luminous Tier 4 Agent (SID-LUMINOUS-CORTEX)
+- Synapse Agent — Luminous Tier 4 Agent (SID-LUMINOUS-SYNAPSE)
 
 ## Ownership
 
@@ -36,7 +37,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `RoutingDecision` | interface | `SynapseAgent.ts` |  |
 | `RoutingResult` | interface | `SynapseAgent.ts` |  |
 | `SynapseAgent` | class | `SynapseAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

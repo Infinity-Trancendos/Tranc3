@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- DeanAgent — Academic Administration Agent for The Academy
+- ProfessorAgent — Instruction & Assessment Agent for The Academy
 
 ## Ownership
 
@@ -46,7 +47,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ProfessorDecision` | interface | `ProfessorAgent.ts` |  |
 | `ProfessorActionResult` | interface | `ProfessorAgent.ts` |  |
 | `ProfessorAgent` | class | `ProfessorAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

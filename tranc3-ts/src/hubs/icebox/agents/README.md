@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- FreezeAgent — Sandbox Isolation Agent for The Ice Box
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `FreezeDecision` | interface | `FreezeAgent.ts` |  |
 | `FreezeActionResult` | interface | `FreezeAgent.ts` |  |
 | `FreezeAgent` | class | `FreezeAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

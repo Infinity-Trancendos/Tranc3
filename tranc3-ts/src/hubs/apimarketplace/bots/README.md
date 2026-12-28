@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- RegistrarBot — API Endpoint Registration Bot for The API Marketplace
+- RouterBot — API Request Routing Bot for The API Marketplace
+- ValidatorBot — API Contract Validation Bot for The API Marketplace
 
 ## Ownership
 
@@ -40,7 +42,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `ValidationReport` | interface | `ValidatorBot.ts` |  |
 | `ValidateResult` | interface | `ValidatorBot.ts` |  |
 | `ValidatorBot` | class | `ValidatorBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,33 @@
 
 ## Purpose
 
-Holds 28 file(s) (27 `.tsx`, 1 `.ts`). No written purpose yet.
+- AccordionCluster — Cognitive Load + Hick's Law + Jakob's Law + ARIA
+- AdaptiveButton — Fitts's Law + Aesthetic-Usability + Doherty + ARIA
+- AdaptiveGrid — Figma Design Basics: Grid Systems + Responsive Layout
+- CelebrationWrapper — Peak-End Rule
+- ChoiceGroup — Hick's Law + Choice Overload
+- ChunkedGrid — Miller's Law + Gestalt Proximity + Common Region
+- ClosureIndicator — Shneiderman Rule 3: Offer Informative Feedback
+- ConsistencyShield — Shneiderman Rule 1: Strive for Consistency
+- ContrastBadge — Figma Design Basics: Color + Contrast Accessibility
+- ErrorBoundaryCell — Shneiderman Rule 5: Prevent Errors
+- FlowZone — Flow State + Working Memory + Selective Attention
+- FocusTrap — Figma UI Principles: ARIA + Accessibility Standards
+- HierarchyBadge — Law of Similarity + Von Restorff + Gestalt
+- MicroInteraction — UpSlide: Micro-interaction Design Patterns
+- ParetoInsight — Pareto Principle (80/20) + Von Restorff + Selective Attention
+- ProgressBar — Zeigarnik + Goal-Gradient Effect
+- ProgressiveDisclosure — Figma UI Principles: Progressive Disclosure
+- SelectiveList — Selective Attention + Serial Position Effect + Von Restorff
+- ShortcutLayer — Shneiderman Rule 2: Enable Frequent Users to Use Shortcuts
+- SkeletonCell — Doherty Threshold
+- SmartCard — Figma UI Principles: Consistency + Feedback + State Awareness
+- SmartField — Tesler's Law + Postel's Law + ARIA
+- StatusIndicator — Nielsen Heuristic #1: Visibility of System Status
+- StepIndicator — Goal-Gradient Effect + Serial Position Effect
+- ToastCluster — Figma UI Principles: Feedback + Visibility of System Status
+- UndoStack — Shneiderman Rule 6: Permit Easy Reversal of Actions
+- VisualHierarchy — Figma Design Basics: Visual Hierarchy + Contrast Ratio
 
 ## Ownership
 
@@ -91,7 +117,3 @@ Holds 28 file(s) (27 `.tsx`, 1 `.ts`). No written purpose yet.
 | `HierarchyLevel` | type | `VisualHierarchy.tsx` |  |
 | `HierarchyNode` | interface | `VisualHierarchy.tsx` |  |
 | `VisualHierarchy` | function | `VisualHierarchy.tsx` |  |
-
-## Gaps
-
-- No description of what this folder is for.

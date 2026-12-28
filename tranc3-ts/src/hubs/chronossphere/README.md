@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- ChronosAI — Lead AI for The ChronosSphere Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `ScheduleSlot` | interface | `ChronosAI.ts` |  |
 | `TimeLog` | interface | `ChronosAI.ts` |  |
 | `ChronosAI` | class | `ChronosAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

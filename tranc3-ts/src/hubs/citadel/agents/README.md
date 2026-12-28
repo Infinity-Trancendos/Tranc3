@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- DefenseAgent — Strategic Defense Agent for The Citadel
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `DefenseDecision` | interface | `DefenseAgent.ts` |  |
 | `DefenseActionResult` | interface | `DefenseAgent.ts` |  |
 | `DefenseAgent` | class | `DefenseAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

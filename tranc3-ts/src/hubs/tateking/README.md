@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TateKingAI — Lead AI for the TateKing Hub
 
 ## Ownership
 
@@ -41,7 +41,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `Marker` | interface | `TateKingAI.ts` |  |
 | `RenderConfig` | interface | `TateKingAI.ts` |  |
 | `TateKingAI` | class | `TateKingAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

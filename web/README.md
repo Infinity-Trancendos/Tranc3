@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 13 file(s) (3 `.json`, 2 `.js`, 2 `.ts`, 2 `.yaml`, 1 `.conf`) and 3 subfolder(s). No written purpose yet.
+- &lt;reference types="vitest/config"
+- &lt;reference types="@vitest/browser-playwright"
 
 ## Ownership
 
@@ -41,7 +42,3 @@ Holds 13 file(s) (3 `.json`, 2 `.js`, 2 `.ts`, 2 `.yaml`, 1 `.conf`) and 3 subfo
 | `tsconfig.json` | Keys: compilerOptions, include, exclude |
 | `vite.config.ts` | &lt;reference types="vitest/config" |
 | `vitest.shims.d.ts` | &lt;reference types="@vitest/browser-playwright" |
-
-## Gaps
-
-- No description of what this folder is for.

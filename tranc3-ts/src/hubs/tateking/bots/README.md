@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- CutterBot — Clip Cutting Bot for TateKing
+- RendererBot — Video Rendering Bot for TateKing
+- ScrubberBot — Timeline Scrubbing Bot for TateKing
+- SplicerBot — Clip Joining and Transitions Bot for TateKing
 
 ## Ownership
 
@@ -46,7 +49,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `CrossfadeOperation` | interface | `SplicerBot.ts` |  |
 | `SplicerInput` | type | `SplicerBot.ts` |  |
 | `SplicerBot` | class | `SplicerBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

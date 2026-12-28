@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- BrokerAgent — API Lifecycle & Contract Agent for The API Marketplace
+- TollAgent — Rate Limiting & Billing Agent for The API Marketplace
 
 ## Ownership
 
@@ -36,7 +37,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `UsageReport` | interface | `TollAgent.ts` |  |
 | `TollResult` | interface | `TollAgent.ts` |  |
 | `TollAgent` | class | `TollAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- RelayAgent — Communication Relay Agent for The Nexus
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `RelayDecision` | interface | `RelayAgent.ts` |  |
 | `RelayActionResult` | interface | `RelayAgent.ts` |  |
 | `RelayAgent` | class | `RelayAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

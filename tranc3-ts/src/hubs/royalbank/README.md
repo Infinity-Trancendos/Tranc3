@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- RoyalBankOfArcadiaAI — Lead AI for The Royal Bank of Arcadia Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `ExchangeRate` | interface | `RoyalBankOfArcadiaAI.ts` |  |
 | `FraudAlert` | interface | `RoyalBankOfArcadiaAI.ts` |  |
 | `RoyalBankOfArcadiaAI` | class | `RoyalBankOfArcadiaAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

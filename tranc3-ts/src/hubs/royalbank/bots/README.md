@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- ExchangeBot — Currency Exchange Bot for The Royal Bank of Arcadia
+- LedgerBot — Immutable Transaction Recording Bot for The Royal Bank of Arcadia
+- VaultBot — Asset Security Bot for The Royal Bank of Arcadia
 
 ## Ownership
 
@@ -50,7 +52,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `SecureResult` | interface | `VaultBot.ts` |  |
 | `VerificationDetail` | interface | `VaultBot.ts` |  |
 | `VaultBot` | class | `VaultBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

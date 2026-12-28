@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- PredictiveAI — Lead AI (The Dutchy) for the Section 7 Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `Prediction` | interface | `PredictiveAI.ts` |  |
 | `IntelligenceReport` | interface | `PredictiveAI.ts` |  |
 | `PredictiveAI` | class | `PredictiveAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

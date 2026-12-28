@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (3 `.json`, 1 `.gitignore`, 1 `.tsbuildinfo`) and 1 subfolder(s). No written purpose yet.
+The TypeScript AI, Agent and Bot ecosystem: one hub per Location, with the storage providers, factories and protocols they share.
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 5 file(s) (3 `.json`, 1 `.gitignore`, 1 `.tsbuildinfo`) and 1 subfolder(s)
 | `package.json` | Trancendos/Tranc3 TypeScript AI/Agent/Bot Ecosystem — 22+ Hub Architecture |
 | `tsconfig.json` | Keys: compilerOptions, include, exclude |
 | `tsconfig.tsbuildinfo` |  |
-
-## Gaps
-
-- No description of what this folder is for.

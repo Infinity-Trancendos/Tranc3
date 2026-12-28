@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- HoundsAgent — Issue Sniffing Agent for The Lab
+- SyntaxSageAgent — Code Structure Analysis Agent for The Lab
 
 ## Ownership
 
@@ -34,7 +35,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `RefactorSuggestion` | interface | `SyntaxSageAgent.ts` |  |
 | `SyntaxSageResult` | interface | `SyntaxSageAgent.ts` |  |
 | `SyntaxSageAgent` | class | `SyntaxSageAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

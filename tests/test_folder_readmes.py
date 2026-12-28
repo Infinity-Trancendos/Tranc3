@@ -71,3 +71,14 @@ def test_an_unreadable_purpose_register_is_named_in_the_error(tmp_path, monkeypa
     monkeypatch.setattr(readmes, "PURPOSES", register)
     assert readmes.main(["--check"]) == 1
     assert "purposes.yaml" in capsys.readouterr().err
+
+
+def test_header_comments_describe_a_folder_only_when_every_file_has_one():
+    facts = {
+        "A.ts": readmes.FileFacts(summary="A — does one thing"),
+        "B.ts": readmes.FileFacts(),
+        "index.ts": readmes.FileFacts(),
+    }
+    assert readmes.from_headers(["A.ts", "index.ts"], facts) == "- A — does one thing"
+    assert readmes.from_headers(["A.ts", "B.ts", "index.ts"], facts) == ""
+    assert readmes.from_headers(["index.ts"], facts) == ""

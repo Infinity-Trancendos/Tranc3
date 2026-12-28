@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- Gavel Bot — Town Hall Tier 5 Bot (NID-TOWNHALL-GAVEL)
+- RedTape Bot — Town Hall Tier 5 Bot (NID-TOWNHALL-REDTAPE)
+- Scroll Bot — Town Hall Tier 5 Bot (NID-TOWNHALL-SCROLL)
+- Stamp Bot — Town Hall Tier 5 Bot (NID-TOWNHALL-STAMP)
 
 ## Ownership
 
@@ -40,7 +43,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `StampRequest` | interface | `StampBot.ts` |  |
 | `StampResult` | interface | `StampBot.ts` |  |
 | `StampBot` | class | `StampBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

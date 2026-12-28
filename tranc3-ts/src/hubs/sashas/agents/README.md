@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- Retoucher Agent — Sasha's Photo Studio Tier 4 Agent (SID-SASHAS-RETOUCHER)
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `RetouchDecision` | interface | `RetoucherAgent.ts` |  |
 | `RetouchResult` | interface | `RetoucherAgent.ts` |  |
 | `RetoucherAgent` | class | `RetoucherAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

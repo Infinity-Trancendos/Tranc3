@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- DirectorAgent — High-Level Video Direction Agent for TateKing
+- EditorAgent — Video Editing Agent for TateKing
 
 ## Ownership
 
@@ -35,7 +36,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `AudioAnalysis` | interface | `EditorAgent.ts` |  |
 | `ColorCorrectionProfile` | interface | `EditorAgent.ts` |  |
 | `EditorAgent` | class | `EditorAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

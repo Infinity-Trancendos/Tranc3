@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheLibraryAI — Lead AI for The Library Hub
 
 ## Ownership
 
@@ -38,7 +38,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `SearchResult` | interface | `TheLibraryAI.ts` |  |
 | `CollectionFilter` | interface | `TheLibraryAI.ts` |  |
 | `TheLibraryAI` | class | `TheLibraryAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

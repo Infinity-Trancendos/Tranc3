@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- AuditorAgent — Compliance & Fraud Detection Agent for The Royal Bank of Arcadia
+- TellerAgent — Transaction Processing Agent for The Royal Bank of Arcadia
 
 ## Ownership
 
@@ -38,7 +39,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `TransactionResult` | interface | `TellerAgent.ts` |  |
 | `TellerResult` | interface | `TellerAgent.ts` |  |
 | `TellerAgent` | class | `TellerAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

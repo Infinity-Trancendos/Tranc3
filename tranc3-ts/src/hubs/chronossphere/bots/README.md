@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- TickBot — Task Lifecycle Bot for The ChronosSphere
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `TickInput` | interface | `TickBot.ts` |  |
 | `TickResult` | interface | `TickBot.ts` |  |
 | `TickBot` | class | `TickBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

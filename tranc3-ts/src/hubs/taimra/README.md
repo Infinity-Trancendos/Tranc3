@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- tAimraAI — Lead AI for The tAimra Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `Routine` | interface | `tAimraAI.ts` |  |
 | `LifeGoal` | interface | `tAimraAI.ts` |  |
 | `tAimraAI` | class | `tAimraAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

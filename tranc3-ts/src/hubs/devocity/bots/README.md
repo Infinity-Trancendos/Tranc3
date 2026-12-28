@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- PipelineBot — CI/CD Pipeline Bot for DevOcity
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `PipelineInput` | interface | `PipelineBot.ts` |  |
 | `PipelineResult` | interface | `PipelineBot.ts` |  |
 | `PipelineBot` | class | `PipelineBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

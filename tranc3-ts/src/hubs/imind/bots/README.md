@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- SenseBot — Emotion Sensing Bot for The I-Mind
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `SenseInput` | interface | `SenseBot.ts` |  |
 | `SenseResult` | interface | `SenseBot.ts` |  |
 | `SenseBot` | class | `SenseBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- ArcadianExchangeAI — Lead AI for The Arcadian Exchange Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `OrderBook` | interface | `ArcadianExchangeAI.ts` |  |
 | `MarketIndex` | interface | `ArcadianExchangeAI.ts` |  |
 | `ArcadianExchangeAI` | class | `ArcadianExchangeAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- Arcadia AI — Tier 3 Lead AI / Domain Orchestrator (AID-ARCADIA)
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `ArcadiaState` | interface | `ArcadiaAI.ts` |  |
 | `ArcadiaHealth` | interface | `ArcadiaAI.ts` |  |
 | `ArcadiaAI` | class | `ArcadiaAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

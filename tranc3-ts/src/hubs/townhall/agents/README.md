@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- Auditor Agent — Town Hall Tier 4 Agent (SID-TOWNHALL-AUDITOR)
+- Bailiff Agent — Town Hall Tier 4 Agent (SID-TOWNHALL-BAILIFF)
 
 ## Ownership
 
@@ -40,7 +41,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `BailiffDecision` | interface | `BailiffAgent.ts` |  |
 | `BailiffResult` | interface | `BailiffAgent.ts` |  |
 | `BailiffAgent` | class | `BailiffAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

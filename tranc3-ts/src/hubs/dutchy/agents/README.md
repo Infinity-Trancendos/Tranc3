@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- IntelAgent — Intelligence Analysis Agent for The Dutchy
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `IntelDecision` | interface | `IntelAgent.ts` |  |
 | `IntelActionResult` | interface | `IntelAgent.ts` |  |
 | `IntelAgent` | class | `IntelAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheAPIMarketplaceAI — Lead AI for The API Marketplace Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `APIConsumer` | interface | `TheAPIMarketplaceAI.ts` |  |
 | `APIMetrics` | interface | `TheAPIMarketplaceAI.ts` |  |
 | `TheAPIMarketplaceAI` | class | `TheAPIMarketplaceAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

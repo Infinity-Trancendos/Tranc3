@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 41 subfolder(s). No written purpose yet.
+One folder per Location hub, each with its Lead AI, its Agents and its Bots.
 
 ## Ownership
 
@@ -58,7 +58,3 @@ Holds 0 file(s) and 41 subfolder(s). No written purpose yet.
 | [warpradio](warpradio/README.md) | 2 |  |
 | [warptunnel](warptunnel/README.md) | 2 |  |
 | [workshop](workshop/README.md) | 2 |  |
-
-## Gaps
-
-- No description of what this folder is for.

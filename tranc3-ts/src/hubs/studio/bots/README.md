@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- Clay Bot — Studio Tier 5 Bot (NID-STUDIO-CLAY)
+- Easel Bot — Studio Tier 5 Bot (NID-STUDIO-EASEL)
+- Palette Bot — Studio Tier 5 Bot (NID-STUDIO-PALETTE)
+- Wireframe Bot — Studio Tier 5 Bot (NID-STUDIO-WIREFRAME)
 
 ## Ownership
 
@@ -42,7 +45,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `GridSystem` | interface | `WireframeBot.ts` |  |
 | `Breakpoint` | interface | `WireframeBot.ts` |  |
 | `WireframeBot` | class | `WireframeBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

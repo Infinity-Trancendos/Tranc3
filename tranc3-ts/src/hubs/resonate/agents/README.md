@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- EmpathyAgent — Empathic Intelligence Agent for Resonate
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `EmpathyDecision` | interface | `EmpathyAgent.ts` |  |
 | `EmpathyActionResult` | interface | `EmpathyAgent.ts` |  |
 | `EmpathyAgent` | class | `EmpathyAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

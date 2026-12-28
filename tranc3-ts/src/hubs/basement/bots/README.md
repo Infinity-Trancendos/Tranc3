@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- Compressor Bot — The Basement Tier 5 Bot (NID-BASEMENT-COMPRESSOR)
+- Dust-Bunny Bot — The Basement Tier 5 Bot (NID-BASEMENT-DUSTBUNNY)
+- Extractor Bot — The Basement Tier 5 Bot (NID-BASEMENT-EXTRACTOR)
+- Mothball Bot — The Basement Tier 5 Bot (NID-BASEMENT-MOTHBALL)
 
 ## Ownership
 
@@ -36,7 +39,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `MothballRequest` | interface | `MothballBot.ts` |  |
 | `MothballResult` | interface | `MothballBot.ts` |  |
 | `MothballBot` | const | `MothballBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

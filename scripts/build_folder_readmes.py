@@ -206,6 +206,14 @@ def written_purposes(path: Path) -> dict[str, str]:
     return data
 
 
+def from_headers(files: list[str], facts: dict[str, FileFacts]) -> str:
+    """A list built from TypeScript header comments, only if every source file has one."""
+    sources = [f for f in files if f.endswith((".ts", ".tsx")) and Path(f).stem != "index"]
+    if not sources or not all(facts[f].summary for f in sources):
+        return ""
+    return "\n".join(f"- {cell(facts[f].summary, 200)}" for f in sources[:MAX_ROWS])
+
+
 def described_by_contents(files: list[str], children: list[str]) -> str:
     """A factual description for a folder whose code does not describe itself."""
     kinds: dict[str, int] = {}
@@ -268,6 +276,8 @@ def render(relative: str, files: list[str], folders: dict[str, list[str]], tests
         gaps.append("No port found in `docker-compose.production.yml`.")
 
     purpose = purpose_of(folder, files) or written_purposes(PURPOSES).get(relative, "")
+    purpose_is_list = not purpose and bool(from_headers(files, facts))
+    purpose = purpose or from_headers(files, facts)
     title = relative
     # `.Jules` and `.jules` are different folders that would share a title.
     if any(k != relative and k.lower() == relative.lower() and k < relative for k in folders):
@@ -280,7 +290,8 @@ def render(relative: str, files: list[str], folders: dict[str, list[str]], tests
     if not purpose:
         purpose = described_by_contents(files, children)
         gaps.append("No description of what this folder is for.")
-    body = f"```text\n{purpose}\n```" if "\n" in purpose else purpose
+    fenced = "\n" in purpose and not purpose_is_list
+    body = f"```text\n{purpose}\n```" if fenced else purpose
 
     up = "README.md" if len(parts) == 1 else f"../{page_name('/'.join(parts[:-1]))}"
     up_link = f"../{up}" if len(parts) == 1 else up

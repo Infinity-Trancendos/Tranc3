@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- Sashas AI — Tier 3 Lead AI / Domain Orchestrator (AID-SASHAS)
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `ImageGenerationRequest` | interface | `SashasAI.ts` |  |
 | `GeneratedImage` | interface | `SashasAI.ts` |  |
 | `SashasAI` | class | `SashasAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

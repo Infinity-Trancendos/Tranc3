@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- AuthAgent — Authentication & Authorization Agent for Infinity
 
 ## Ownership
 
@@ -32,7 +32,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `RevokeResult` | interface | `AuthAgent.ts` |  |
 | `AuthActionResult` | type | `AuthAgent.ts` |  |
 | `AuthAgent` | class | `AuthAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

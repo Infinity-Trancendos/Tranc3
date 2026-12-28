@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- BlenderBot — Concept Blending Bot for Imaginarium
+- MixerBot — Concept Mixing Bot for Imaginarium
+- PolisherBot — Concept Refinement Bot for Imaginarium
+- WelderBot — Concept Joining Bot for Imaginarium
 
 ## Ownership
 
@@ -45,7 +48,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `StrengthParams` | interface | `WelderBot.ts` |  |
 | `WelderInput` | type | `WelderBot.ts` |  |
 | `WelderBot` | class | `WelderBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

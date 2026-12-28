@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- ElouiseAI — Lead AI for The I-Mind Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `SentimentProfile` | interface | `ElouiseAI.ts` |  |
 | `EmotionalMemory` | interface | `ElouiseAI.ts` |  |
 | `ElouiseAI` | class | `ElouiseAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

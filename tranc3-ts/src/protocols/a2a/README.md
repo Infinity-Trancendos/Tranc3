@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- A2A (Agent-to-Agent) Protocol — Tranc3 Implementation
 
 ## Ownership
 
@@ -39,7 +39,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `A2ARouter` | class | `A2AProtocol.ts` |  |
 | `A2AClient` | class | `A2AProtocol.ts` |  |
 | `A2ANetwork` | class | `A2AProtocol.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

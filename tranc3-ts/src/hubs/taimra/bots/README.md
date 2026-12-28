@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- LifeBot — Life Management Bot for tAimra
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `LifeInput` | interface | `LifeBot.ts` |  |
 | `LifeResult` | interface | `LifeBot.ts` |  |
 | `LifeBot` | class | `LifeBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- ResearchAgent — Research & Discovery Agent for The Think Tank
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `ResearchDecision` | interface | `ResearchAgent.ts` |  |
 | `ResearchActionResult` | interface | `ResearchAgent.ts` |  |
 | `ResearchAgent` | class | `ResearchAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

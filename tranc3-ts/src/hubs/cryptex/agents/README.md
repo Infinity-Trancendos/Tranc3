@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- ThreatAgent — Threat Intelligence Agent for The Cryptex
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `ThreatDecision` | interface | `ThreatAgent.ts` |  |
 | `ThreatActionResult` | interface | `ThreatAgent.ts` |  |
 | `ThreatAgent` | class | `ThreatAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

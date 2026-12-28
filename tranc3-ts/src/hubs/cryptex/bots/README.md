@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- CipherBot — Cryptographic Operations Bot for The Cryptex
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `CipherInput` | interface | `CipherBot.ts` |  |
 | `CipherResult` | interface | `CipherBot.ts` |  |
 | `CipherBot` | class | `CipherBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

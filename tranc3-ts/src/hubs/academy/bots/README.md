@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- BellBot — Academic Signalling Bot for The Academy
+- ChalkBot — Content Scribing Bot for The Academy
+- GradeBot — Assessment Scoring Bot for The Academy
 
 ## Ownership
 
@@ -44,7 +46,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `GradeStatistics` | interface | `GradeBot.ts` |  |
 | `ScoreResult` | interface | `GradeBot.ts` |  |
 | `GradeBot` | class | `GradeBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

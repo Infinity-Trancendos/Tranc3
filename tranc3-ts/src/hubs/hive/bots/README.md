@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- TransportBot — Data Transport Bot for The HIVE
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `TransportStatus` | interface | `TransportBot.ts` |  |
 | `TransportResult` | interface | `TransportBot.ts` |  |
 | `TransportBot` | class | `TransportBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

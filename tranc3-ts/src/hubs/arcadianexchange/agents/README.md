@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- AnalystAgent — Market Intelligence & Forecasting Agent for The Arcadian Exchange
+- BrokerAgent — Trading & Order Lifecycle Agent for The Arcadian Exchange
 
 ## Ownership
 
@@ -48,7 +49,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `OrderCancellation` | type | `BrokerAgent.ts` |  |
 | `PositionRecord` | type | `BrokerAgent.ts` |  |
 | `BrokerAgent` | class | `BrokerAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- GuardianAI — Lead AI for Infinity Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `IAMPolicy` | interface | `GuardianAI.ts` |  |
 | `ZeroTrustAssessment` | interface | `GuardianAI.ts` |  |
 | `GuardianAI` | class | `GuardianAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

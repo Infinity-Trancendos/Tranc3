@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- KittyAI — Lead AI for The DevOcity Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `BuildRun` | interface | `KittyAI.ts` |  |
 | `QualityGate` | interface | `KittyAI.ts` |  |
 | `KittyAI` | class | `KittyAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

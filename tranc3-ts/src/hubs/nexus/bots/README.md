@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- SwitchBot — Message Switching Bot for The Nexus
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `SwitchInput` | interface | `SwitchBot.ts` |  |
 | `SwitchResult` | interface | `SwitchBot.ts` |  |
 | `SwitchBot` | class | `SwitchBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

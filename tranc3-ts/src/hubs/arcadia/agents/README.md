@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- CampaignMgr Agent — Arcadia Tier 4 Agent (SID-ARCADIA-CAMPAIGN)
+- ForumMod Agent — Arcadia Tier 4 Agent (SID-ARCADIA-FORUM-MOD)
 
 ## Ownership
 
@@ -41,7 +42,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ModerationResult` | interface | `ForumModAgent.ts` |  |
 | `FilterRule` | interface | `ForumModAgent.ts` |  |
 | `ForumModAgent` | class | `ForumModAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

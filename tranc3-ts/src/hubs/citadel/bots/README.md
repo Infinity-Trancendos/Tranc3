@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- FortressBot — Infrastructure Operations Bot for The Citadel
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `FortressInput` | interface | `FortressBot.ts` |  |
 | `FortressResult` | interface | `FortressBot.ts` |  |
 | `FortressBot` | class | `FortressBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

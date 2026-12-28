@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- RenikAI — Lead AI for The Cryptex Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `AttackSurface` | interface | `RenikAI.ts` |  |
 | `SecurityPosture` | interface | `RenikAI.ts` |  |
 | `RenikAI` | class | `RenikAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

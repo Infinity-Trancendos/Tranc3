@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- StreamBot — Audio Streaming Bot for Warp Radio
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `StreamInput` | interface | `StreamBot.ts` |  |
 | `StreamResult` | interface | `StreamBot.ts` |  |
 | `StreamBot` | class | `StreamBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- SwarmAgent — Swarm Coordination Agent for The HIVE
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `SwarmDecision` | interface | `SwarmAgent.ts` |  |
 | `SwarmActionResult` | interface | `SwarmAgent.ts` |  |
 | `SwarmAgent` | class | `SwarmAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- NexusAI — Lead AI for The Nexus Hub
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `RouteEntry` | interface | `NexusAI.ts` |  |
 | `ProtocolBridge` | interface | `NexusAI.ts` |  |
 | `NexusAI` | class | `NexusAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

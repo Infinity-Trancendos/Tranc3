@@ -191,3 +191,12 @@ workers/remotion-render-service: >-
 workers/remotion-render-service/remotion: The Remotion compositions that the service renders.
 workers/vault-service-rs: Rust implementation of The Void's encrypted secrets vault.
 workers/vault-service-rs/src: Source of the Rust vault.
+tranc3-ts: >-
+  The TypeScript AI, Agent and Bot ecosystem: one hub per Location, with the storage
+  providers, factories and protocols they share.
+tranc3-ts/src: TypeScript source of the ecosystem.
+tranc3-ts/src/hubs: >-
+  One folder per Location hub, each with its Lead AI, its Agents and its Bots.
+tranc3-ts/src/protocols: >-
+  Protocols shared by the hubs: agent-to-agent, human-in-the-loop and the Three-Bridge
+  coordinator.

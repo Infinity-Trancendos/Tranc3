@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- ImmersionAgent — Immersive Intelligence Agent for VRAR3D
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `ImmersionDecision` | interface | `ImmersionAgent.ts` |  |
 | `ImmersionActionResult` | interface | `ImmersionAgent.ts` |  |
 | `ImmersionAgent` | class | `ImmersionAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

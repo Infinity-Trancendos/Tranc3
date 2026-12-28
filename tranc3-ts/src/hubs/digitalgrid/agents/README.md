@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- EventBrokerAgent — Event Routing Agent for DigitalGrid
+- WeaverAgent — Workflow Composition Agent for DigitalGrid
 
 ## Ownership
 
@@ -33,7 +34,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `WeaverInput` | interface | `WeaverAgent.ts` |  |
 | `WeaverResult` | interface | `WeaverAgent.ts` |  |
 | `WeaverAgent` | class | `WeaverAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

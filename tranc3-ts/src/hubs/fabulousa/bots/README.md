@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- FontFetcherBot — Font Search & Retrieval Bot for Fabulousa
+- HexCodeBot — Color & Hex Code Management Bot for Fabulousa
+- PaddingBot — Spacing & Layout Computation Bot for Fabulousa
+- PixelPusherBot — Pixel-Level Manipulation Bot for Fabulousa
 
 ## Ownership
 
@@ -60,7 +63,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `RasterizeParams` | interface | `PixelPusherBot.ts` |  |
 | `PixelPusherInput` | type | `PixelPusherBot.ts` |  |
 | `PixelPusherBot` | class | `PixelPusherBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- AuthenticatorAgent — Authentication Flow Agent for The Lighthouse
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `AuthenticatorDecision` | interface | `AuthenticatorAgent.ts` |  |
 | `AuthenticatorResult` | interface | `AuthenticatorAgent.ts` |  |
 | `AuthenticatorAgent` | class | `AuthenticatorAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- HIL-A Protocol — Human-In-Loop-Action Chain
 
 ## Ownership
 
@@ -33,7 +33,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `HILATierHandler` | interface | `HILAProtocol.ts` |  |
 | `HILAChain` | class | `HILAProtocol.ts` |  |
 | `submitAndWait` | function | `HILAProtocol.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

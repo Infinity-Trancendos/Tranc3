@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- ColliderBot — Collision Detection Bot for TranceFlow
+- RayTracerBot — Ray Tracing Bot for TranceFlow
+- SpriteBot — 2D Sprite Management Bot for TranceFlow
+- Voxel1Bot — Voxel Processing Bot for TranceFlow
 
 ## Ownership
 
@@ -65,7 +68,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `VoxelStatsResult` | interface | `Voxel1Bot.ts` |  |
 | `VoxelExportResult` | interface | `Voxel1Bot.ts` |  |
 | `Voxel1Bot` | class | `Voxel1Bot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

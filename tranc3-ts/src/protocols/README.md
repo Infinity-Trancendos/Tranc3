@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`) and 3 subfolder(s). No written purpose yet.
+Protocols shared by the hubs: agent-to-agent, human-in-the-loop and the Three-Bridge coordinator.
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`) and 3 subfolder(s). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `index.ts` | Tranc3 Protocols — Unified Export |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`) and 1 subfolder(s). No written purpose yet.
+- The Basement — Archived Information Store
+- The Miner — The Basement Tier 4 Agent (SID-BASEMENT-MINER)
+- The Undertaker — The Basement Tier 4 Agent (SID-BASEMENT-UNDERTAKER)
 
 ## Ownership
 
@@ -43,7 +45,3 @@ Holds 4 file(s) (4 `.ts`) and 1 subfolder(s). No written purpose yet.
 | `UndertakerInput` | interface | `UndertakerAgent.ts` |  |
 | `UndertakerDecision` | interface | `UndertakerAgent.ts` |  |
 | `UndertakerAgent` | class | `UndertakerAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

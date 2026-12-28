@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- MeshWeaverAgent — 3D Mesh Composition Agent for TranceFlow
+- PhysicistAgent — Physics Simulation Agent for TranceFlow
 
 ## Ownership
 
@@ -38,7 +39,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `PhysicsStepResult` | interface | `PhysicistAgent.ts` |  |
 | `IntegrationMethod` | type | `PhysicistAgent.ts` |  |
 | `PhysicistAgent` | class | `PhysicistAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

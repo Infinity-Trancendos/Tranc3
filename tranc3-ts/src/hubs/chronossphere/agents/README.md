@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- ScheduleAgent — Scheduling Intelligence Agent for The ChronosSphere
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `ScheduleDecision` | interface | `ScheduleAgent.ts` |  |
 | `ScheduleActionResult` | interface | `ScheduleAgent.ts` |  |
 | `ScheduleAgent` | class | `ScheduleAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

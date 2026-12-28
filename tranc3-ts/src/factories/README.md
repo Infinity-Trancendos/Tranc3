@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- Trancendos StorageFactory — Environment-aware factory
+- Trancendos VaultSecretLoader — AES-256-GCM secret management
 
 ## Ownership
 
@@ -29,7 +30,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `StorageFactoryConfig` | interface | `StorageFactory.ts` |  |
 | `StorageFactory` | class | `StorageFactory.ts` |  |
 | `VaultSecretLoader` | class | `VaultSecretLoader.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

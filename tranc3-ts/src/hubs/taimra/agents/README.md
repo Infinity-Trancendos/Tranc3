@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- TwinAgent — Digital Twin Intelligence Agent for tAimra
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `TwinDecision` | interface | `TwinAgent.ts` |  |
 | `TwinActionResult` | interface | `TwinAgent.ts` |  |
 | `TwinAgent` | class | `TwinAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

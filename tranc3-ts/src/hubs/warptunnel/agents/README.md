@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- TunnelAgent — Secure Tunnel Agent for The Warp Tunnel
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `TunnelDecision` | interface | `TunnelAgent.ts` |  |
 | `TunnelActionResult` | interface | `TunnelAgent.ts` |  |
 | `TunnelAgent` | class | `TunnelAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

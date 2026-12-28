@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- MarketBot — Market Tracking Bot for The Dutchy
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `MarketInput` | interface | `MarketBot.ts` |  |
 | `MarketResult` | interface | `MarketBot.ts` |  |
 | `MarketBot` | class | `MarketBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

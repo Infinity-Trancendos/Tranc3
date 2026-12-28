@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- Folder Bot — DocUtari Tier 5 Bot (NID-DOCUTARI-FOLDER)
+- Scanner Bot — DocUtari Tier 5 Bot (NID-DOCUTARI-SCANNER)
+- Shredder Bot — DocUtari Tier 5 Bot (NID-DOCUTARI-SHREDDER)
+- Stapler Bot — DocUtari Tier 5 Bot (NID-DOCUTARI-STAPLER)
 
 ## Ownership
 
@@ -32,7 +35,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `ShredderBot` | const | `ShredderBot.ts` |  |
 | `StapleRequest` | interface | `StaplerBot.ts` |  |
 | `StaplerBot` | const | `StaplerBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

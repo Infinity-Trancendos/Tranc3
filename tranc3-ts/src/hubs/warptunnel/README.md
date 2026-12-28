@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- RickiAI — Lead AI for The Warp Tunnel Hub
 
 ## Ownership
 
@@ -34,7 +34,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `WarpTunnel` | interface | `RickiAI.ts` |  |
 | `TunnelScan` | interface | `RickiAI.ts` |  |
 | `RickiAI` | class | `RickiAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- Studio AI — Tier 3 Lead AI / Domain Orchestrator (AID-STUDIO)
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `CreativeProject` | interface | `StudioAI.ts` |  |
 | `ProjectAsset` | interface | `StudioAI.ts` |  |
 | `StudioAI` | class | `StudioAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

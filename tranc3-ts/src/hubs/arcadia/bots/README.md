@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- CacheFetch Bot — Arcadia Tier 5 Bot (NID-ARCADIA-CACHE-FETCH)
+- MailSorter Bot — Arcadia Tier 5 Bot (NID-ARCADIA-MAIL-SORTER)
+- ThreadPumper Bot — Arcadia Tier 5 Bot (NID-ARCADIA-THREAD-PUMPER)
+- UIRenderer Bot — Arcadia Tier 5 Bot (NID-ARCADIA-UI-RENDERER)
 
 ## Ownership
 
@@ -41,7 +44,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `RenderRequest` | interface | `UIRendererBot.ts` |  |
 | `RenderResult` | interface | `UIRendererBot.ts` |  |
 | `UIRendererBot` | class | `UIRendererBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- SavaniaAI — Lead AI for The Tranquility Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `MeditationSession` | interface | `SavaniaAI.ts` |  |
 | `MoodEntry` | interface | `SavaniaAI.ts` |  |
 | `SavaniaAI` | class | `SavaniaAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

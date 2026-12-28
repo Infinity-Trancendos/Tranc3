@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- AstrologerAgent — Celestial Pattern Interpreter for The Observatory
+- SentinelAgent — Watchful Guardian Agent for The Observatory
 
 ## Ownership
 
@@ -48,7 +49,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `SentinelDecision` | interface | `SentinelAgent.ts` |  |
 | `SentinelActionResult` | interface | `SentinelAgent.ts` |  |
 | `SentinelAgent` | class | `SentinelAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

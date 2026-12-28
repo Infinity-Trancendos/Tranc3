@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- VaultAgent — Quantum Vault Management Agent for The Void
 
 ## Ownership
 
@@ -32,7 +32,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `VaultAuditResult` | interface | `VaultAgent.ts` |  |
 | `VaultActionResult` | type | `VaultAgent.ts` |  |
 | `VaultAgent` | class | `VaultAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

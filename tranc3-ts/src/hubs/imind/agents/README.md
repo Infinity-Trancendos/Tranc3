@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- EmotionAgent — Emotional Intelligence Agent for The I-Mind
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `EmotionDecision` | interface | `EmotionAgent.ts` |  |
 | `EmotionActionResult` | interface | `EmotionAgent.ts` |  |
 | `EmotionAgent` | class | `EmotionAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

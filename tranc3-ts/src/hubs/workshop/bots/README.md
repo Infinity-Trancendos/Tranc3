@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- CloneBot — Git Clone Bot for The Workshop
+- CommitBot — Git Commit Bot for The Workshop
+- PullBot — Git Pull Bot for The Workshop
+- PushBot — Git Push Bot for The Workshop
 
 ## Ownership
 
@@ -44,7 +47,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `PushRejection` | interface | `PushBot.ts` |  |
 | `PushResult` | interface | `PushBot.ts` |  |
 | `PushBot` | class | `PushBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

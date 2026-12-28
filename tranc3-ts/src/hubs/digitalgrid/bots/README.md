@@ -5,7 +5,10 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`). No written purpose yet.
+- ActionBot — Action Execution Bot for DigitalGrid
+- ConditionBot — Condition Evaluation Bot for DigitalGrid
+- LoopBot — Loop Iteration Bot for DigitalGrid
+- TriggerBot — Trigger Evaluation Bot for DigitalGrid
 
 ## Ownership
 
@@ -42,7 +45,3 @@ Holds 4 file(s) (4 `.ts`). No written purpose yet.
 | `TriggerInput` | type | `TriggerBot.ts` |  |
 | `TriggerResult` | interface | `TriggerBot.ts` |  |
 | `TriggerBot` | class | `TriggerBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- MagdalenaAI — Lead AI for The Resonate Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `ConversationHarmony` | interface | `MagdalenaAI.ts` |  |
 | `EmotionalBridge` | interface | `MagdalenaAI.ts` |  |
 | `MagdalenaAI` | class | `MagdalenaAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

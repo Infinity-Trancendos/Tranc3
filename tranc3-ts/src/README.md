@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 5 subfolder(s). No written purpose yet.
+TypeScript source of the ecosystem.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 0 file(s) and 5 subfolder(s). No written purpose yet.
 | [hubs](hubs/README.md) | 0 |  |
 | [protocols](protocols/README.md) | 1 |  |
 | [providers](providers/README.md) | 5 |  |
-
-## Gaps
-
-- No description of what this folder is for.

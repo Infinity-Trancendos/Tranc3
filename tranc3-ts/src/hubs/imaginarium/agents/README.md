@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- AlchemistAgent — Concept Transformation Agent for Imaginarium
+- ArchitectAgent — Structural Design Agent for Imaginarium
 
 ## Ownership
 
@@ -31,7 +32,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `StructuralNode` | interface | `ArchitectAgent.ts` |  |
 | `ArchitectResult` | interface | `ArchitectAgent.ts` |  |
 | `ArchitectAgent` | class | `ArchitectAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- CryoBot — Cryogenic Operations Bot for The Ice Box
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `CryoInput` | interface | `CryoBot.ts` |  |
 | `CryoResult` | interface | `CryoBot.ts` |  |
 | `CryoBot` | class | `CryoBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

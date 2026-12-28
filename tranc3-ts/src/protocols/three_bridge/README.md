@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- Three-Bridge Coordinator — Tranc3 Ecosystem
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `HIVEBridge` | class | `ThreeBridgeCoordinator.ts` |  |
 | `TrafficRoutingRule` | interface | `ThreeBridgeCoordinator.ts` |  |
 | `SentinelStation` | class | `ThreeBridgeCoordinator.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

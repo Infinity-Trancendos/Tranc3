@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- TailorAgent — Style Tailoring Agent for Fabulousa
+- WeaverAgent — Style Composition Agent for Fabulousa
 
 ## Ownership
 
@@ -38,7 +39,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ConflictReport` | interface | `WeaverAgent.ts` |  |
 | `WovenOutput` | interface | `WeaverAgent.ts` |  |
 | `WeaverAgent` | class | `WeaverAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

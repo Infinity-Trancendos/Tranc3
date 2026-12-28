@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheObservatoryAI — Lead AI for The Observatory Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `AlertSignal` | interface | `TheObservatoryAI.ts` |  |
 | `ObservationFilter` | interface | `TheObservatoryAI.ts` |  |
 | `TheObservatoryAI` | class | `TheObservatoryAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

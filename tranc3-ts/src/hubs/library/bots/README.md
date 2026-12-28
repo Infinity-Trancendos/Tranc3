@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- DustJacketBot — Volume Wrapping & Metadata Bot for The Library
+- IndexBot — Catalogue Lookup Bot for The Library
+- ShelfBot — Volume Stacking & Shelving Bot for The Library
 
 ## Ownership
 
@@ -41,7 +43,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `ShelfOccupancy` | interface | `ShelfBot.ts` |  |
 | `StackResult` | interface | `ShelfBot.ts` |  |
 | `ShelfBot` | class | `ShelfBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

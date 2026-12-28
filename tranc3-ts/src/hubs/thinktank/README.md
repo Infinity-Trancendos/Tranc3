@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- ThinkTankAI — Lead AI for The Think Tank Hub
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `Hypothesis` | interface | `ThinkTankAI.ts` |  |
 | `Experiment` | interface | `ThinkTankAI.ts` |  |
 | `ThinkTankAI` | class | `ThinkTankAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

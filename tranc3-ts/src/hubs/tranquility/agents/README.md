@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- WellnessAgent — Wellbeing Intelligence Agent for Tranquility
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `WellnessDecision` | interface | `WellnessAgent.ts` |  |
 | `WellnessActionResult` | interface | `WellnessAgent.ts` |  |
 | `WellnessAgent` | class | `WellnessAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

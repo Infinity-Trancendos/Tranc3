@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.ts`) and 1 subfolder(s). No written purpose yet.
+- DocUtari — Document Management Hub
+- The Filer — DocUtari Tier 4 Agent (SID-DOCUTARI-FILER)
+- The Tagger — DocUtari Tier 4 Agent (SID-DOCUTARI-TAGGER)
 
 ## Ownership
 
@@ -43,7 +45,3 @@ Holds 4 file(s) (4 `.ts`) and 1 subfolder(s). No written purpose yet.
 | `FilerAgent` | class | `FilerAgent.ts` |  |
 | `TaggerInput` | interface | `TaggerAgent.ts` |  |
 | `TaggerAgent` | class | `TaggerAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- HypothesisBot — Hypothesis Management Bot for The Think Tank
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `HypothesisInput` | interface | `HypothesisBot.ts` |  |
 | `HypothesisResult` | interface | `HypothesisBot.ts` |  |
 | `HypothesisBot` | class | `HypothesisBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

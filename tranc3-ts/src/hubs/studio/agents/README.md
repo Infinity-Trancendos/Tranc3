@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- Conductor Agent — Studio Tier 4 Agent (SID-STUDIO-CONDUCTOR)
+- Muse Agent — Studio Tier 4 Agent (SID-STUDIO-MUSE)
 
 ## Ownership
 
@@ -37,7 +38,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `CreativeElement` | interface | `MuseAgent.ts` |  |
 | `MuseResult` | interface | `MuseAgent.ts` |  |
 | `MuseAgent` | class | `MuseAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

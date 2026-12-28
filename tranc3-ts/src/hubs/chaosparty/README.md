@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
+- TheChaosPartyAI — Lead AI for The Chaos Party Hub
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.ts`) and 2 subfolder(s). No written purpose yet.
 | `TeaRecipe` | interface | `TheChaosPartyAI.ts` |  |
 | `TimeBomb` | interface | `TheChaosPartyAI.ts` |  |
 | `TheChaosPartyAI` | class | `TheChaosPartyAI.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

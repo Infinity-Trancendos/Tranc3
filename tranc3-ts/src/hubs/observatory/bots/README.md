@@ -5,7 +5,9 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.ts`). No written purpose yet.
+- AlertBot — Signal Emission & Alert Management Bot for The Observatory
+- StarMapBot — Celestial Pattern Plotting Bot for The Observatory
+- TelescopeBot — Environmental Scanning Bot for The Observatory
 
 ## Ownership
 
@@ -42,7 +44,3 @@ Holds 3 file(s) (3 `.ts`). No written purpose yet.
 | `ScanCoverage` | interface | `TelescopeBot.ts` |  |
 | `ScanResult` | interface | `TelescopeBot.ts` |  |
 | `TelescopeBot` | class | `TelescopeBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

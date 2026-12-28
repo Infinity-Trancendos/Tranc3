@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- VibeBot — Resonance Operations Bot for Resonate
 
 ## Ownership
 
@@ -26,7 +26,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `VibeInput` | interface | `VibeBot.ts` |  |
 | `VibeResult` | interface | `VibeBot.ts` |  |
 | `VibeBot` | class | `VibeBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

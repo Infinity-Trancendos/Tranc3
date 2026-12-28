@@ -5,7 +5,11 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.ts`). No written purpose yet.
+- Aperture Bot — Sasha's Photo Studio Tier 5 Bot (NID-SASHAS-APERTURE)
+- Flash Bot — Sasha's Photo Studio Tier 5 Bot (NID-SASHAS-FLASH)
+- Lens Bot — Sasha's Photo Studio Tier 5 Bot (NID-SASHAS-LENS)
+- PromptSmith Bot — Sasha's Photo Studio Tier 5 Bot (NID-SASHAS-PROMPTSMITH)
+- Shutter Bot — Sasha's Photo Studio Tier 5 Bot (NID-SASHAS-SHUTTER)
 
 ## Ownership
 
@@ -42,7 +46,3 @@ Holds 5 file(s) (5 `.ts`). No written purpose yet.
 | `ShutterRequest` | interface | `ShutterBot.ts` |  |
 | `ShutterResult` | interface | `ShutterBot.ts` |  |
 | `ShutterBot` | class | `ShutterBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

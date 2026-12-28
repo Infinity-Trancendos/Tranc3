@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.ts`). No written purpose yet.
+- CatalogAgent — Knowledge Indexing & Retrieval Agent for The Library
+- ScholarAgent — Research & Annotation Agent for The Library
 
 ## Ownership
 
@@ -43,7 +44,3 @@ Holds 2 file(s) (2 `.ts`). No written purpose yet.
 | `ScholarDecision` | interface | `ScholarAgent.ts` |  |
 | `ScholarActionResult` | interface | `ScholarAgent.ts` |  |
 | `ScholarAgent` | class | `ScholarAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

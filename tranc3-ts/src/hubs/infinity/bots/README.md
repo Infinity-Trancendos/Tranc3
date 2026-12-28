@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- TokenBot — Cryptographic Token Generation & Verification Bot for Infinity
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `VerificationResult` | interface | `TokenBot.ts` |  |
 | `TokenResult` | interface | `TokenBot.ts` |  |
 | `TokenBot` | class | `TokenBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

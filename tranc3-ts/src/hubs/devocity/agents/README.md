@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- DevOpsAgent — Development Operations Agent for DevOcity
 
 ## Ownership
 
@@ -28,7 +28,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `DevOpsDecision` | interface | `DevOpsAgent.ts` |  |
 | `DevOpsActionResult` | interface | `DevOpsAgent.ts` |  |
 | `DevOpsAgent` | class | `DevOpsAgent.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.

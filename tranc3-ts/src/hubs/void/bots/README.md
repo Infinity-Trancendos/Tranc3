@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+- IsolationBot — Quarantine & Validation Bot for The Void
 
 ## Ownership
 
@@ -30,7 +30,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | `IsolationResult` | interface | `IsolationBot.ts` |  |
 | `IsolationStats` | interface | `IsolationBot.ts` |  |
 | `IsolationBot` | class | `IsolationBot.ts` |  |
-
-## Gaps
-
-- No description of what this folder is for.
