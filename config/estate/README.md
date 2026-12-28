@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 10 file(s) (6 `.yaml`, 3 `.json`, 1 `.md`). No written purpose yet.
+Holds 11 file(s) (7 `.yaml`, 3 `.json`, 1 `.md`). No written purpose yet.
 
 ## Files
 
@@ -16,6 +16,7 @@ Holds 10 file(s) (6 `.yaml`, 3 `.json`, 1 `.md`). No written purpose yet.
 | `duplication_baseline.yaml` | config/estate/duplication_baseline.yaml |
 | `flow_baseline.json` | Keys: FLOW-001, FLOW-002, FLOW-003, FLOW-004, FLOW-010, FLOW-011 |
 | `flow_contract.yaml` | Trancendos Location-to-Location Flow Contract |
+| `folder_purposes.yaml` | What each folder is for, where the code itself has no docstring to say so. |
 | `harvest_sources.yaml` | Which repositories may be copied into Location bundles, and where each part goes. |
 | `import_writes_baseline.json` |  |
 | `location_codes.yaml` | Reference codes issued to Locations, for `src/library/references.py`. |
