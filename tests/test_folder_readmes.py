@@ -63,3 +63,11 @@ def test_a_malformed_purpose_register_is_rejected(tmp_path):
     register.write_text("- not\n- a mapping\n", encoding="utf-8")
     with pytest.raises(ValueError):
         readmes.written_purposes(register)
+
+
+def test_an_unreadable_purpose_register_is_named_in_the_error(tmp_path, monkeypatch, capsys):
+    register = tmp_path / "purposes.yaml"
+    register.write_text("a: [unclosed", encoding="utf-8")
+    monkeypatch.setattr(readmes, "PURPOSES", register)
+    assert readmes.main(["--check"]) == 1
+    assert "purposes.yaml" in capsys.readouterr().err

@@ -385,6 +385,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cannot list tracked files: {exc}", file=sys.stderr)
         return 1
 
+    try:
+        written_purposes(PURPOSES)
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"cannot read {PURPOSES}: {exc}", file=sys.stderr)
+        return 1
+
     tests = test_imports(folders)
     stale, hand_written = [], 0
     for relative, files in sorted(folders.items()):
