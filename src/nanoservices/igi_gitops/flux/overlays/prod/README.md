@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+The production environment overlay.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `kustomization.yaml` | Production Overlay — 3 replicas, high availability, resource limits |
-
-## Gaps
-
-- No description of what this folder is for.

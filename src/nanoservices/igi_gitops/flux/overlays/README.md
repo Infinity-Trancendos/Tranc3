@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 3 subfolder(s). No written purpose yet.
+Per-environment changes to the base manifests.
 
 ## Ownership
 
@@ -20,7 +20,3 @@ Holds 0 file(s) and 3 subfolder(s). No written purpose yet.
 | [dev](dev/README.md) | 1 |  |
 | [prod](prod/README.md) | 1 |  |
 | [staging](staging/README.md) | 1 |  |
-
-## Gaps
-
-- No description of what this folder is for.

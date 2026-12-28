@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Route and service tests for the Infinity Portal.
 
 ## Ownership
 
@@ -50,7 +50,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `database`, `fastapi`, `pytest`, `router`, `service`
-
-## Gaps
-
-- No description of what this folder is for.

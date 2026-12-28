@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 19 file(s) (19 `.py`). No written purpose yet.
+Compliance controls: the Magna Carta rules and middleware, AI governance and transparency headers, the DEFSTAN checker and 13-gate lifecycle, waivers, escalation, Matrix Suites and compliance reports.
 
 ## Files
 
@@ -243,4 +243,3 @@ Holds 19 file(s) (19 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

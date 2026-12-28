@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+HTTP routes for Turing's Hub.
 
 ## Ownership
 
@@ -51,7 +51,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Tests that import it
 
 - `tests/test_turingshub_routes.py`
-
-## Gaps
-
-- No description of what this folder is for.

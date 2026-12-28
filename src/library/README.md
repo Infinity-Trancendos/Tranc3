@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.py`). No written purpose yet.
+The Library knowledge base and wiki: articles, reference numbering and HTTP routes.
 
 ## Files
 
@@ -83,4 +83,3 @@ Holds 5 file(s) (5 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+The canonical error codes and their definitions.
 
 ## Files
 
@@ -36,4 +36,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`). No written purpose yet.
+TensorFlow models and a hybrid ensemble inference engine.
 
 ## Files
 
@@ -34,5 +34,4 @@ Holds 3 file(s) (3 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the Rust vault.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `main.rs` | vault-service — The Void (self-hosted AES-256-GCM secrets vault) |
-
-## Gaps
-
-- No description of what this folder is for.

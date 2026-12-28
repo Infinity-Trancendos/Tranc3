@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Infinity naming definitions.
 
 ## Ownership
 
@@ -36,7 +36,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 | `InfinityRole` | class | `nomenclature.py` | Role-Based Access Control roles derived from the tier system. |
 | `get_tier_for_role` | function | `nomenclature.py` | Return the Tier for a given role string (case-insensitive). Defaults to HUMAN. |
 | `get_infinity_role_for_role` | function | `nomenclature.py` | Return the InfinityRole for a given role string. Defaults to USER. |
-
-## Gaps
-
-- No description of what this folder is for.

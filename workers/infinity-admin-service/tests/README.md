@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`). No written purpose yet.
+Route and service tests for Infinity Admin.
 
 ## Ownership
 
@@ -47,7 +47,3 @@ Holds 3 file(s) (3 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `database`, `fastapi`, `main`, `pytest`, `router`, `service`
-
-## Gaps
-
-- No description of what this folder is for.

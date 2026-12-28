@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.py`). No written purpose yet.
+Route, service and database migration tests for Infinity authentication.
 
 ## Ownership
 
@@ -75,7 +75,3 @@ Holds 5 file(s) (5 `.py`). No written purpose yet.
 
 - **This repository:** `shared_core.infinity.nomenclature`
 - **Other packages:** `database`, `fastapi`, `main`, `pyotp`, `pytest`, `router`, `service`
-
-## Gaps
-
-- No description of what this folder is for.

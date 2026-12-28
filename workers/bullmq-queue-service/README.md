@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (3 `.json`, 1 `.js`, 1 `Dockerfile`) and 1 subfolder(s). No written purpose yet.
+Node.js job queue for The HIVE, built on BullMQ and backed by Valkey.
 
 ## Ownership
 
@@ -32,7 +32,3 @@ Holds 5 file(s) (3 `.json`, 1 `.js`, 1 `Dockerfile`) and 1 subfolder(s). No writ
 | `package.json` | The HIVE — BullMQ job queue service backed by Valkey (Redis-compatible) |
 | `server.js` | bullmq-queue-service — Port 8092 |
 | `tsconfig.json` | Keys: compilerOptions, include, exclude |
-
-## Gaps
-
-- No description of what this folder is for.

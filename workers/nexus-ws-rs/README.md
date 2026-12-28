@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (1 `.lock`, 1 `.toml`, 1 `Dockerfile`) and 1 subfolder(s). No written purpose yet.
+Rust implementation of The Nexus WebSocket hub.
 
 ## Ownership
 
@@ -30,7 +30,3 @@ Holds 3 file(s) (1 `.lock`, 1 `.toml`, 1 `Dockerfile`) and 1 subfolder(s). No wr
 | `Cargo.lock` |  |
 | `Cargo.toml` |  |
 | `Dockerfile` |  |
-
-## Gaps
-
-- No description of what this folder is for.

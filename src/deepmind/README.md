@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.py`). No written purpose yet.
+Think Tank research models: tree search, planning, a world model and multimodal fusion.
 
 ## Files
 
@@ -55,4 +55,3 @@ Holds 5 file(s) (5 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

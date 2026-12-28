@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Route and business-logic tests for the gateway service.
 
 ## Ownership
 
@@ -74,7 +74,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `fastapi`, `httpx`, `jwt`, `main`, `pytest`, `service`
-
-## Gaps
-
-- No description of what this folder is for.

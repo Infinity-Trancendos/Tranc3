@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.yaml`). No written purpose yet.
+Kubernetes manifests shared by every environment: namespace, config maps, deployments and services.
 
 ## Ownership
 
@@ -22,7 +22,3 @@ Holds 5 file(s) (5 `.yaml`). No written purpose yet.
 | `kustomization.yaml` | Tranc3 Base — FluxCD Kustomization |
 | `namespace.yaml` | Tranc3 Namespace |
 | `services.yaml` | Tranc3 Services |
-
-## Gaps
-
-- No description of what this folder is for.

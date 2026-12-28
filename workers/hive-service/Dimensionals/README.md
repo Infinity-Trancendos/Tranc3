@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`) and 2 subfolder(s). No written purpose yet.
+Copy of the shared Dimensionals package used by this service: CORS settings and service-to-service authentication.
 
 ## Ownership
 
@@ -49,7 +49,3 @@ Holds 3 file(s) (3 `.py`) and 2 subfolder(s). No written purpose yet.
 | `CORS_ORIGINS` |
 | `ENVIRONMENT` |
 | `INTERNAL_SECRET` |
-
-## Gaps
-
-- No description of what this folder is for.

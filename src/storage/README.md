@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.py`). No written purpose yet.
+Enforces the configured data residency region at the storage layer.
 
 ## Files
 
@@ -42,5 +42,4 @@ Holds 1 file(s) (1 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

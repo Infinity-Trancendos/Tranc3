@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (10 `.py`, 1 `.graphql`). No written purpose yet.
+The Spark: the Model Context Protocol server (JSON-RPC 2.0 over HTTP and SSE), its tool registry and tool sets, an MCP client and prompt-injection scanning.
 
 ## Ownership
 
@@ -103,7 +103,3 @@ Holds 11 file(s) (10 `.py`, 1 `.graphql`). No written purpose yet.
 - `tests/test_spark_grid_integration.py`
 - `tests/test_uat.py`
 - `tests/test_validation.py`
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the Rust rate limiter.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `main.rs` | rate-limit-service — in-memory token-bucket rate limiter |
-
-## Gaps
-
-- No description of what this folder is for.

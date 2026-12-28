@@ -233,6 +233,7 @@ _37 more not listed._
 | `comment_header` | function | `build_folder_readmes.py` | The first meaningful comment line at the top of a file. |
 | `facts_of` | function | `build_folder_readmes.py` | What one file says about itself. An unreadable file says nothing. |
 | `purpose_of` | function | `build_folder_readmes.py` | The opening of the folder's main docstring, with its layout kept. |
+| `written_purposes` | function | `build_folder_readmes.py` | Purposes written by hand for folders whose code has no docstring. |
 | `described_by_contents` | function | `build_folder_readmes.py` | A factual description for a folder whose code does not describe itself. |
 | `ownership` | function | `build_folder_readmes.py` |  |
 | `table` | function | `build_folder_readmes.py` |  |
@@ -323,9 +324,8 @@ _37 more not listed._
 | `main` | function | `check_disposition_premises.py` |  |
 | `duplicates` | function | `check_doc_duplication.py` | Normalised titles claimed by more than one document, to the paths claiming them. |
 | `repeated_entry_ids` | function | `check_doc_duplication.py` | Entry IDs the register uses more than once. |
-| `main` | function | `check_doc_duplication.py` | Check entry IDs first, then titles. Returns a process exit code. |
 
-_406 more not listed._
+_407 more not listed._
 
 ## Settings read from the environment
 

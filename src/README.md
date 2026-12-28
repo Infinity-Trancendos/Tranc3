@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.py`) and 99 subfolder(s). No written purpose yet.
+The platform's Python source. Each subfolder is one subsystem or Location service; the files at this level hold shared wiring, the encrypted user settings store and the AeonMind bridge.
 
 ## Subfolders
 
@@ -195,4 +195,3 @@ Holds 5 file(s) (5 `.py`) and 99 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

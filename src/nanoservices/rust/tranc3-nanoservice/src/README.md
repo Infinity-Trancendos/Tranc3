@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.rs`). No written purpose yet.
+Source of the storage nanoservice: storage router, placement engine, capacity manager, agent-to-agent protocol, bridge coordinator and HSM integration.
 
 ## Ownership
 
@@ -89,7 +89,3 @@ Holds 7 file(s) (7 `.rs`). No written purpose yet.
 | `sha256_hex` | fn | `storage.rs` |  |
 | `hmac_sha256` | fn | `storage.rs` |  |
 | `hmac_sha256_hex` | fn | `storage.rs` |  |
-
-## Gaps
-
-- No description of what this folder is for.

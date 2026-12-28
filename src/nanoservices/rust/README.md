@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 1 subfolder(s). No written purpose yet.
+Rust nanoservices.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 0 file(s) and 1 subfolder(s). No written purpose yet.
 | Folder | Files | What it is |
 |---|---|---|
 | [tranc3-nanoservice](tranc3-nanoservice/README.md) | 2 |  |
-
-## Gaps
-
-- No description of what this folder is for.

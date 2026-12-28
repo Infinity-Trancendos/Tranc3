@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Request tracing across nanoservices.
 
 ## Ownership
 
@@ -36,5 +36,4 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 
 ## Gaps
 
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

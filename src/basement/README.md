@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`). No written purpose yet.
+The Basement, the archive of information from The Observatory: storage, the holding score that decides what is kept, and promotion of recurring evidence into The Library.
 
 ## Files
 
@@ -84,4 +84,3 @@ Holds 6 file(s) (6 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

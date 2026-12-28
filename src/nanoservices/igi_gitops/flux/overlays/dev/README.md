@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+The development environment overlay.
 
 ## Ownership
 
@@ -18,7 +18,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `kustomization.yaml` | Dev Overlay — single replica, debug logging, minimal resources |
-
-## Gaps
-
-- No description of what this folder is for.

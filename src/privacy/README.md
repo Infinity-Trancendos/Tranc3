@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+GDPR data subject requests, such as access and erasure.
 
 ## Files
 
@@ -27,5 +27,4 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

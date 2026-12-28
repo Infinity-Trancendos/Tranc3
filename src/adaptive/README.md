@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 13 file(s) (13 `.py`). No written purpose yet.
+Adaptive and zero-cost management: provider and quota rotation loops, routing and load-balancing strategies, predictive scaling, a small distributed cache and the proactive orchestrator that runs health and cost checks on an interval.
 
 ## Files
 
@@ -96,4 +96,3 @@ Holds 13 file(s) (13 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

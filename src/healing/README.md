@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.py`). No written purpose yet.
+Self-healing: health monitoring, anomaly detection, the self-repair engine, the bridges between them and single-purpose repair bots.
 
 ## Files
 
@@ -67,4 +67,3 @@ Holds 7 file(s) (7 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

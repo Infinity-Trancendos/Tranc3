@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Feature flags with gradual rollout and A/B testing.
 
 ## Ownership
 
@@ -35,7 +35,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Tests that import it
 
 - `tests/test_feature_flag_bucketing.py`
-
-## Gaps
-
-- No description of what this folder is for.

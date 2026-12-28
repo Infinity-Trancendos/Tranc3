@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 51 file(s) (50 `.json`, 1 `.py`). No written purpose yet.
+One JSON personality profile for each AI.
 
 ## Ownership
 
@@ -74,5 +74,4 @@ Holds 51 file(s) (50 `.json`, 1 `.py`). No written purpose yet.
 
 ## Gaps
 
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

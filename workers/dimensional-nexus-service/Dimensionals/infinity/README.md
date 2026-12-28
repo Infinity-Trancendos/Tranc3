@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Infinity naming definitions and the role-based and attribute-based access engines.
 
 ## Ownership
 
@@ -47,7 +47,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Depends on
 
 - **Other packages:** `Dimensionals`
-
-## Gaps
-
-- No description of what this folder is for.

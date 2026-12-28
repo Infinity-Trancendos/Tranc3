@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`). No written purpose yet.
+Zero-cost model provider list and rotation policy; paid providers are rejected unless explicitly enabled.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.yaml`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `providers.yaml` | Zero-cost provider registry — 6–8 providers per capability with rotation chains. |
-
-## Gaps
-
-- No description of what this folder is for.

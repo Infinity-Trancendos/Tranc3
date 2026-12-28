@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.py`). No written purpose yet.
+Database layer: the schema, encrypted SQLite, SQLite backup with integrity checks, an Azure SQL adapter and shims for the vector stores.
 
 ## Files
 
@@ -76,4 +76,3 @@ Holds 7 file(s) (7 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

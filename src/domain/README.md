@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+The single domain model of the platform, and what is derived from it: the PostgreSQL schema and the conformance report.
 
 ## Files
 
@@ -51,4 +51,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

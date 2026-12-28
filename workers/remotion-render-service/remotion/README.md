@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.jsx`). No written purpose yet.
+The Remotion compositions that the service renders.
 
 ## Files
 
@@ -17,4 +17,3 @@ Holds 2 file(s) (2 `.jsx`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.py`) and 1 subfolder(s). No written purpose yet.
+Copy of the parts of the platform source that The HIVE service needs.
 
 ## Ownership
 
@@ -27,7 +27,3 @@ Holds 1 file(s) (1 `.py`) and 1 subfolder(s). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `__init__.py` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 24 file(s) (24 `.py`) and 2 subfolder(s). No written purpose yet.
+Security controls: key and token rotation, secret redaction, post-quantum and Shamir cryptography, honeypots and moving-target defence, sentinels for accepted risks, mTLS and the vault client.
 
 ## Subfolders
 
@@ -188,4 +188,3 @@ Holds 24 file(s) (24 `.py`) and 2 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`) and 2 subfolder(s). No written purpose yet.
+Turing's Hub personality layer: the personality matrix, role resolution, the spawner and the neural shapers that sit above the base model.
 
 ## Ownership
 
@@ -71,7 +71,3 @@ Holds 6 file(s) (6 `.py`) and 2 subfolder(s). No written purpose yet.
 - `tests/test_snn_qat.py`
 - `tests/test_spawner_output_containment.py`
 - `tests/test_turingshub_routes.py`
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (11 `.py`). No written purpose yet.
+Cryptex cyber defence: CVE scanning, threat and anomaly detection, rule evolution, and MISP and Wazuh connectors.
 
 ## Files
 
@@ -120,4 +120,3 @@ Holds 11 file(s) (11 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

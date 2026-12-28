@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 8 file(s) (8 `.py`). No written purpose yet.
+Serving inference: multi-provider model routing and selection, conversation history, token streaming and structured output enforcement.
 
 ## Files
 
@@ -72,5 +72,4 @@ Holds 8 file(s) (8 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

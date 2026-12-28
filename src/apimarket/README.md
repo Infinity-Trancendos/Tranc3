@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`). No written purpose yet.
+API Marketplace: the connector catalogue (endpoints, authentication type, status) and its HTTP routes.
 
 ## Ownership
 
@@ -64,7 +64,3 @@ Holds 3 file(s) (3 `.py`). No written purpose yet.
 ## Tests that import it
 
 - `tests/test_platform_routes.py`
-
-## Gaps
-
-- No description of what this folder is for.

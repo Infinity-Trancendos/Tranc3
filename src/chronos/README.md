@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (3 `.py`). No written purpose yet.
+ChronosSphere scheduling: calendar events, schedule types and status, with HTTP routes.
 
 ## Files
 
@@ -66,4 +66,3 @@ Holds 3 file(s) (3 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

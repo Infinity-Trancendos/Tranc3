@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.py`). No written purpose yet.
+FastAPI routers that group endpoints: adaptive management, AeonMind, ecosystem, search and the TypeScript hub bridge.
 
 ## Files
 
@@ -217,5 +217,4 @@ Holds 7 file(s) (7 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

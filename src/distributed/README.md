@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Swarm coordination and swarm intelligence, with a hash-chained ledger of shared results.
 
 ## Files
 
@@ -39,4 +39,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Copy of the canonical error codes for The HIVE service.
 
 ## Ownership
 
@@ -31,7 +31,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 | `ErrorDefinition` | class | `error_catalog.py` |  |
 | `get_error` | function | `error_catalog.py` |  |
 | `format_error_response` | function | `error_catalog.py` |  |
-
-## Gaps
-
-- No description of what this folder is for.

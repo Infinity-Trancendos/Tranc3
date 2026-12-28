@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.rs`). No written purpose yet.
+Source of the Rust nanoservice broker.
 
 ## Ownership
 
@@ -29,7 +29,3 @@ Holds 1 file(s) (1 `.rs`). No written purpose yet.
 | `IpcMessage` | struct | `main.rs` |  |
 | `ShmSegment` | struct | `main.rs` |  |
 | `NsaBroker` | struct | `main.rs` |  |
-
-## Gaps
-
-- No description of what this folder is for.

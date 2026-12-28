@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.py`) and 1 subfolder(s). No written purpose yet.
+The Digital Grid: the workflow builder, the executor that runs a workflow graph, and its HTTP routes.
 
 ## Subfolders
 
@@ -85,4 +85,3 @@ Holds 7 file(s) (7 `.py`) and 1 subfolder(s). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

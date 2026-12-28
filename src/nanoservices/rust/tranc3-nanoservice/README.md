@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (1 `.lock`, 1 `.toml`) and 1 subfolder(s). No written purpose yet.
+Rust adaptive storage nanoservice with CRUSH-style placement, multi-backend fallback and hardware security module support.
 
 ## Ownership
 
@@ -25,7 +25,3 @@ Holds 2 file(s) (1 `.lock`, 1 `.toml`) and 1 subfolder(s). No written purpose ye
 |---|---|
 | `Cargo.lock` |  |
 | `Cargo.toml` |  |
-
-## Gaps
-
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.yaml`) and 2 subfolder(s). No written purpose yet.
+FluxCD GitOps definitions, with the Forgejo repository as the source of truth.
 
 ## Ownership
 
@@ -25,7 +25,3 @@ Holds 1 file(s) (1 `.yaml`) and 2 subfolder(s). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `flux-system.yaml` | FluxCD GitRepository — Points to Forgejo (NOT GitHub) |
-
-## Gaps
-
-- No description of what this folder is for.

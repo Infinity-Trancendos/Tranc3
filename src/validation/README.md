@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 4 file(s) (4 `.py`). No written purpose yet.
+Input validators, the audit decorator and loop protection.
 
 ## Files
 
@@ -48,4 +48,3 @@ Holds 4 file(s) (4 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 5 file(s) (5 `.py`). No written purpose yet.
+Think Tank quantum-inspired engines: circuits, memory, optimisation and inference, with HTTP routes.
 
 ## Ownership
 
@@ -56,7 +56,3 @@ Holds 5 file(s) (5 `.py`). No written purpose yet.
 ## Tests that import it
 
 - `tests/test_thinktank_routes.py`
-
-## Gaps
-
-- No description of what this folder is for.

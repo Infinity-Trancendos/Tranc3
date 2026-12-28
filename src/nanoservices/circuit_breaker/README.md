@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Circuit breakers between services.
 
 ## Ownership
 
@@ -37,7 +37,3 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 ## Tests that import it
 
 - `tests/test_mesh.py`
-
-## Gaps
-
-- No description of what this folder is for.

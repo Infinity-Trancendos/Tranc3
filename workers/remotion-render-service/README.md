@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 3 file(s) (1 `.js`, 1 `.json`, 1 `Dockerfile`) and 1 subfolder(s). No written purpose yet.
+TateKing's video render service, the Remotion fallback used by the TateKing worker.
 
 ## Ownership
 
@@ -30,4 +30,3 @@ Holds 3 file(s) (1 `.js`, 1 `.json`, 1 `Dockerfile`) and 1 subfolder(s). No writ
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

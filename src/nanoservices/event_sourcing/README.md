@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 2 file(s) (2 `.py`). No written purpose yet.
+Append-only event log with projections, for audit and rebuild.
 
 ## Ownership
 
@@ -35,5 +35,4 @@ Holds 2 file(s) (2 `.py`). No written purpose yet.
 
 ## Gaps
 
-- No description of what this folder is for.
 - No test under `tests/` imports this folder.

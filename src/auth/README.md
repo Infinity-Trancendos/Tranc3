@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 11 file(s) (11 `.py`). No written purpose yet.
+Authentication and authorisation: the unified auth facade, JWT tokens, password hashing, role-based and attribute-based access control, Zero Trust checks, resource ownership and the staged-rollout gate for registration.
 
 ## Files
 
@@ -92,4 +92,3 @@ Holds 11 file(s) (11 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

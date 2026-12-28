@@ -1,3 +1,5 @@
+import pytest
+
 from scripts import build_folder_readmes as readmes
 
 
@@ -48,3 +50,16 @@ def test_a_failed_git_call_exits_non_zero(monkeypatch):
 
     monkeypatch.setattr(readmes, "tracked_folders", broken)
     assert readmes.main([]) == 1
+
+
+def test_every_written_purpose_names_a_tracked_folder():
+    """An entry for a moved or deleted folder would silently describe nothing."""
+    folders = readmes.tracked_folders()
+    assert sorted(set(readmes.written_purposes(readmes.PURPOSES)) - set(folders)) == []
+
+
+def test_a_malformed_purpose_register_is_rejected(tmp_path):
+    register = tmp_path / "purposes.yaml"
+    register.write_text("- not\n- a mapping\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        readmes.written_purposes(register)

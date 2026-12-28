@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 1 file(s) (1 `.ts`). No written purpose yet.
+TypeScript source of the BullMQ queue service.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 1 file(s) (1 `.ts`). No written purpose yet.
 | File | What it says it does |
 |---|---|
 | `server.ts` | bullmq-queue-service — Port 8092 |
-
-## Gaps
-
-- No description of what this folder is for.

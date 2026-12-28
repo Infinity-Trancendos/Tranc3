@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 15 file(s) (15 `.py`). No written purpose yet.
+The Town Hall governance services: backlog routing, ITSM incident and change records, product lifecycle gates, agile boards, documents, meeting rooms and the continual improvement register.
 
 ## Ownership
 
@@ -208,7 +208,3 @@ Holds 15 file(s) (15 `.py`). No written purpose yet.
 - `tests/test_townhall_itsm.py`
 - `tests/test_townhall_plm.py`
 - `tests/test_townhall_routing.py`
-
-## Gaps
-
-- No description of what this folder is for.

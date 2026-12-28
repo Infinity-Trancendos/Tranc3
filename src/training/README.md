@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 7 file(s) (7 `.py`). No written purpose yet.
+Model training and evaluation: datasets, the trainer, LoRA fine-tuning and benchmarks.
 
 ## Files
 
@@ -61,4 +61,3 @@ Holds 7 file(s) (7 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.

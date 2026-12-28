@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 0 file(s) and 1 subfolder(s). No written purpose yet.
+Configuration for the Infinity AI service.
 
 ## Ownership
 
@@ -21,7 +21,3 @@ Holds 0 file(s) and 1 subfolder(s). No written purpose yet.
 | Folder | Files | What it is |
 |---|---|---|
 | [zero_cost](zero_cost/README.md) | 1 |  |
-
-## Gaps
-
-- No description of what this folder is for.

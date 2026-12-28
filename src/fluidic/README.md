@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Holds 6 file(s) (6 `.py`). No written purpose yet.
+Reactive building blocks: a causal event bus, a routing layer, reactive state, hot-reloadable configuration and an associative memory.
 
 ## Files
 
@@ -43,4 +43,3 @@ Holds 6 file(s) (6 `.py`). No written purpose yet.
 ## Gaps
 
 - No Location is recorded as owning this folder.
-- No description of what this folder is for.
