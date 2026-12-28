@@ -332,9 +332,11 @@ def render(relative: str, files: list[str], folders: dict[str, list[str]], tests
             out.append("- **Other packages:** " + ", ".join(f"`{i}`" for i in external))
 
     dotted = relative.replace("/", ".")
-    users = sorted(t for t, names in tests.items() if any(
-        n == dotted or n.startswith(dotted + ".") for n in names
-    ))
+    users = sorted(
+        t
+        for t, names in tests.items()
+        if any(n == dotted or n.startswith(dotted + ".") for n in names)
+    )
     if users:
         out += ["", "## Tests that import it", "", *[f"- `{t}`" for t in users[:30]]]
     elif any(f.endswith(".py") for f in files) and parts[0] in {"src", "shared_core"}:

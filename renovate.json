@@ -39,6 +39,7 @@
   },
   "osvVulnerabilityAlerts": true,
   "packageRules": [
+    {"description": "aeonmind/rust: ndarray-rand 0.16 only works with rand 0.9. Lift when ndarray-rand supports 0.10.", "matchFileNames": ["aeonmind/rust/Cargo.toml"], "matchPackageNames": ["rand"], "allowedVersions": "<0.10"},
     {
       "matchManagers": [
         "pip_requirements",
