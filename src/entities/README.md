@@ -108,6 +108,7 @@ Trancendos Platform Entity Registry
 - `tests/test_health_metadata.py`
 - `tests/test_library_references.py`
 - `tests/test_lifecycle.py`
+- `tests/test_location_schematics.py`
 - `tests/test_models_matrix.py`
 - `tests/test_orchestrator_effective.py`
 - `tests/test_personality_role_resolution.py`

@@ -9,7 +9,7 @@ def test_there_is_a_page_for_every_location_and_one_for_arcstream():
 
 
 def test_a_folder_loaded_by_name_still_counts_as_tested():
-    sources = ['import_worker("made-up")', "import_worker("made-up-more")"]
+    sources = ['import_worker("made-up")', 'import_worker("made-up-more")']
     assert schematics.tests_naming("workers/made-up", sources) == 1
     assert schematics.tests_naming("workers/made", sources) == 0
 

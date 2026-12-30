@@ -392,6 +392,7 @@ _424 more not listed._
 - `tests/test_export_location_bundles.py`
 - `tests/test_folder_readmes.py`
 - `tests/test_lab_languages.py`
+- `tests/test_location_schematics.py`
 - `tests/test_seat_schemas.py`
 - `tests/test_townhall_plm.py`
 - `tests/test_townhall_routing.py`

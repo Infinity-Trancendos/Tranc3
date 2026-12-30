@@ -328,7 +328,7 @@ _161 more not listed._
 | `test_empty_hash_is_treated_as_unconfigured` | function | `test_api_auth_fail_closed.py` |  |
 | `test_configured_hash_yields_that_hash_and_nothing_else` | function | `test_api_auth_fail_closed.py` |  |
 
-_2806 more not listed._
+_2809 more not listed._
 
 ## HTTP endpoints
 
