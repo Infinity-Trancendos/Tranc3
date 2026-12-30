@@ -42,6 +42,7 @@ because this shim re-exports ``app`` from ``main``.
 | File | What it says it does |
 |---|---|
 | `Dockerfile` |  |
+| `bootstrap_admin.py` | Infinity Auth — promote an account to administrator. |
 | `config.py` | Infinity Auth — Configuration |
 | `database.py` | Infinity Auth — Database |
 | `main.py` | Main — Infinity Auth Service |
@@ -55,6 +56,8 @@ because this shim re-exports ``app`` from ``main``.
 
 | Name | Kind | File | What it does |
 |---|---|---|---|
+| `promote` | function | `bootstrap_admin.py` | Give ``username`` the admin role. Returns False if there is no such account. |
+| `main` | function | `bootstrap_admin.py` |  |
 | `AuthDatabase` | class | `database.py` | SQLite database for auth persistence. Replaces CF D1. |
 | `create_app` | function | `main.py` | Build a fresh FastAPI app bound to the router's *current* global state. |
 | `UserRegister` | class | `models.py` |  |

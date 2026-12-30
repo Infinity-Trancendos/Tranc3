@@ -38,6 +38,7 @@ Route, service and database migration tests for Infinity authentication.
 | `test_mfa_verified_defaults_to_zero` | function | `test_database_migration.py` |  |
 | `test_mfa_verified_persists_when_set_at_login` | function | `test_database_migration.py` |  |
 | `test_migration_adds_column_to_pre_existing_database` | function | `test_database_migration.py` | A DB file created before sessions.mfa_verified existed must gain the |
+| `test_bootstrap_admin_promotes_only_an_existing_account` | function | `test_database_migration.py` |  |
 | `test_health_returns_200` | function | `test_router.py` |  |
 | `test_register_new_user` | function | `test_router.py` |  |
 | `test_register_duplicate_username` | function | `test_router.py` |  |
@@ -74,4 +75,4 @@ Route, service and database migration tests for Infinity authentication.
 ## Depends on
 
 - **This repository:** `shared_core.infinity.nomenclature`
-- **Other packages:** `database`, `fastapi`, `main`, `pyotp`, `pytest`, `router`, `service`
+- **Other packages:** `bootstrap_admin`, `database`, `fastapi`, `main`, `pyotp`, `pytest`, `router`, `service`

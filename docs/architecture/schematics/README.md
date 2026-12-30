@@ -111,7 +111,7 @@ flowchart LR
 | [DocUtari](PID-DOC.md) | Knowledge | Code, and wired into the deployment or the main API | 26 | 5 |
 | [The Basement](PID-BSM.md) | Knowledge | Code, and wired into the deployment or the main API | 12 | 0 |
 | [The Spark](PID-SPK.md) | Knowledge | Code, and wired into the deployment or the main API | 5 | 18 |
-| [Infinity](PID-INF.md) | Security | Code, and wired into the deployment or the main API | 115 | 35 |
+| [Infinity](PID-INF.md) | Security | Code, and wired into the deployment or the main API | 115 | 42 |
 | [The Void](PID-VOI.md) | Security | Code, and wired into the deployment or the main API | 23 | 12 |
 | [The Lighthouse](PID-LTH.md) | Security | Code, and wired into the deployment or the main API | 12 | 3 |
 | [The Warp Tunnel](PID-WTP.md) | Security | Code, and wired into the deployment or the main API | 12 | 0 |

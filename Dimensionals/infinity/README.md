@@ -199,6 +199,7 @@ and structural definitions used across the Trancendos Universe.
 - `tests/test_infinity_admin.py`
 - `tests/test_infinity_one.py`
 - `tests/test_infinity_portal.py`
+- `tests/test_infinity_startup.py`
 - `tests/test_nexus.py`
 - `tests/test_path_optimizer.py`
 - `tests/test_sentinel_cluster.py`

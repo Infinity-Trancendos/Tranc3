@@ -193,7 +193,7 @@ class TestPortalLogin:
             "refresh_token": "refresh_tok",
             "expires_in": 3600,
         }
-        with patch("service.call_auth_service", new=AsyncMock(return_value=fake_auth_result)):
+        with patch("router.call_auth_service", new=AsyncMock(return_value=fake_auth_result)):
             response = test_app.post(
                 "/portal/login",
                 json={"username": "testuser", "password": "secret"},
@@ -231,7 +231,7 @@ class TestPortalRegister:
             "refresh_token": "refresh_tok2",
             "expires_in": 3600,
         }
-        with patch("service.call_auth_service", new=AsyncMock(return_value=fake_auth_result)):
+        with patch("router.call_auth_service", new=AsyncMock(return_value=fake_auth_result)):
             response = test_app.post(
                 "/portal/register",
                 json={
@@ -258,3 +258,26 @@ class TestPortalLogout:
         data = response.json()
         assert "redirect" in data
         assert data["redirect"] == "/portal/login"
+
+
+# ---------------------------------------------------------------------------
+# A signed-in non-admin must not read other people's sessions or events
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("path", ["/portal/sessions", "/portal/events", "/portal/routing-history"])
+def test_listing_endpoints_refuse_non_admin(stub_dimensional, in_memory_db, path):
+    import router as router_module
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    app = FastAPI()
+
+    @app.middleware("http")
+    async def _inject_ordinary_user(request, call_next):
+        request.state.user = {"sub": "someone", "role": "user", "tier": "human"}
+        return await call_next(request)
+
+    app.include_router(router_module.router)
+
+    assert TestClient(app).get(path).status_code == 403

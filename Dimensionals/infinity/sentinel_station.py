@@ -505,8 +505,8 @@ class SentinelStation:
 
     async def publish(
         self,
-        channel: str,
-        payload: Dict[str, Any],
+        channel: str | SentinelEvent,
+        payload: Optional[Dict[str, Any]] = None,
         event_type: str = "",
         source: str = "",
     ) -> SentinelEvent:
@@ -526,12 +526,16 @@ class SentinelStation:
         Returns:
             The published SentinelEvent
         """
-        event = SentinelEvent(
-            channel=channel,
-            event_type=event_type,
-            source=source,
-            payload=payload,
-        )
+        if isinstance(channel, SentinelEvent):  # callers may hand over a built event
+            event = channel
+            channel = event.channel
+        else:
+            event = SentinelEvent(
+                channel=channel,
+                event_type=event_type,
+                source=source,
+                payload=payload or {},
+            )
 
         # Always publish to in-process fallback (local subscribers)
         await self._fallback.publish(channel, event)

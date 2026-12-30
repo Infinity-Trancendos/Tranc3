@@ -576,6 +576,7 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - MASTER_KEY_SEED=${MASTER_KEY_SEED}
       - ENVIRONMENT=production
+      - CORS_ORIGINS=${CORS_ORIGINS:-${ALLOWED_ORIGINS:-http://localhost:3000}}
     ports:
       - "8005:8005"
     volumes:

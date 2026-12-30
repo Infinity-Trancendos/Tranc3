@@ -207,7 +207,7 @@ async def portal_login(request: Request, login: PortalLogin):
 
     # Phase 22.6: Record telemetry
     latency_ms = (time.time() - t_start) * 1000
-    _worker_kit.health.record_request(latency_ms=latency_ms)
+    _worker_kit.health.record_request(latency_ms=latency_ms, status_code=200)
     _worker_kit.health.record_metric("portal_logins", 1.0)
 
     # Publish Sentinel event for auth activity
@@ -323,7 +323,7 @@ async def portal_register(request: Request, registration: PortalRegister):
 
     # Phase 22.6: Record telemetry
     latency_ms = (time.time() - t_start) * 1000
-    _worker_kit.health.record_request(latency_ms=latency_ms)
+    _worker_kit.health.record_request(latency_ms=latency_ms, status_code=200)
     _worker_kit.health.record_metric("portal_registrations", 1.0)
 
     # Publish Sentinel event
@@ -517,12 +517,19 @@ async def get_session(request: Request):
     return dict(row)
 
 
-@router.get("/portal/sessions")
-async def list_sessions(request: Request, limit: int = Query(20, ge=1, le=100)):
-    """List recent portal sessions (admin endpoint)."""
+def _require_admin(request: Request) -> None:
+    """These listings cover every user, so being signed in is not enough."""
     user = getattr(request.state, "user", None)
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
+    if user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+
+
+@router.get("/portal/sessions")
+async def list_sessions(request: Request, limit: int = Query(20, ge=1, le=100)):
+    """List recent portal sessions (admin endpoint)."""
+    _require_admin(request)
 
     rows = db.execute(
         "SELECT session_id, user_id, username, role, tier, infinity_role, routed_to, created_at, is_active FROM portal_sessions ORDER BY created_at DESC LIMIT ?",
@@ -539,9 +546,7 @@ async def list_sessions(request: Request, limit: int = Query(20, ge=1, le=100)):
 @router.get("/portal/events")
 async def list_portal_events(request: Request, limit: int = Query(50, ge=1, le=500)):
     """List recent portal events."""
-    user = getattr(request.state, "user", None)
-    if not user:
-        raise HTTPException(status_code=401, detail="Authentication required")
+    _require_admin(request)
 
     rows = db.execute(
         "SELECT * FROM portal_events ORDER BY created_at DESC LIMIT ?",
@@ -553,9 +558,7 @@ async def list_portal_events(request: Request, limit: int = Query(50, ge=1, le=5
 @router.get("/portal/routing-history")
 async def routing_history(request: Request, limit: int = Query(50, ge=1, le=500)):
     """List recent gate routing events."""
-    user = getattr(request.state, "user", None)
-    if not user:
-        raise HTTPException(status_code=401, detail="Authentication required")
+    _require_admin(request)
 
     rows = db.execute(
         "SELECT * FROM gate_routing_log ORDER BY routed_at DESC LIMIT ?",
@@ -573,7 +576,7 @@ async def routing_history(request: Request, limit: int = Query(50, ge=1, le=500)
 async def stats():
     """Get Infinity Portal service statistics including smart adaptive layer stats."""
     from Dimensionals.dimensionals import get_dimensional_bus
-    from Dimensionals.dimensionals import get_sentinel_station as _gss
+    from Dimensionals.infinity.sentinel_station import get_sentinel_station as _gss
 
     dimensional_bus = get_dimensional_bus()
     sentinel = _gss()

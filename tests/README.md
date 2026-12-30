@@ -159,6 +159,7 @@ The platform's test suites and shared fixtures.
 | `test_infinity_admin.py` | tests/test_infinity_admin.py |
 | `test_infinity_one.py` | tests/test_infinity_one.py |
 | `test_infinity_portal.py` | tests/test_infinity_portal.py |
+| `test_infinity_startup.py` | Guards for the faults that stopped the Infinity services starting or working. |
 | `test_infrastructure_mode.py` | Platform infrastructure mode — CLOUD_ONLY default and rotation chains. |
 | `test_intelligent_logger.py` | Tests for src/core/intelligent_logger.py |
 | `test_itsm_events.py` | The ITSM event vocabulary, and the routing that has to accept it. |
@@ -169,9 +170,8 @@ The platform's test suites and shared fixtures.
 | `test_library_references.py` | The Wiki/KB reference scheme, and the collisions deriving it exposed. |
 | `test_lifecycle.py` |  |
 | `test_live_deploy_contract.py` | Contract tests for live-deploy automation (no Docker required). |
-| `test_location_schematics.py` |  |
 
-_161 more not listed._
+_162 more not listed._
 
 ## Classes and functions
 
@@ -328,7 +328,7 @@ _161 more not listed._
 | `test_empty_hash_is_treated_as_unconfigured` | function | `test_api_auth_fail_closed.py` |  |
 | `test_configured_hash_yields_that_hash_and_nothing_else` | function | `test_api_auth_fail_closed.py` |  |
 
-_2813 more not listed._
+_2817 more not listed._
 
 ## HTTP endpoints
 

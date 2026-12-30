@@ -128,4 +128,10 @@ def in_memory_db(tmp_path, monkeypatch):
     monkeypatch.setattr(db_module, "DB_PATH", tmp_db)
     test_db = db_module.PortalDatabase(db_path=tmp_db)
     monkeypatch.setattr(db_module, "db", test_db)
+    # service.py and router.py bind the name at import, so swap theirs too.
+    import router as router_module
+    import service as service_module
+
+    monkeypatch.setattr(service_module, "db", test_db)
+    monkeypatch.setattr(router_module, "db", test_db, raising=False)
     return test_db

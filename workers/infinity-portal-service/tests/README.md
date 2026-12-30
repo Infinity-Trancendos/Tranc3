@@ -42,6 +42,7 @@ Route and service tests for the Infinity Portal.
 | `TestPortalLogin` | class | `test_router.py` |  |
 | `TestPortalRegister` | class | `test_router.py` |  |
 | `TestPortalLogout` | class | `test_router.py` |  |
+| `test_listing_endpoints_refuse_non_admin` | function | `test_router.py` |  |
 | `TestInfinityGateRoute` | class | `test_service.py` | Tests for InfinityGate.route() role-based routing logic. |
 | `TestLogPortalEvent` | class | `test_service.py` | Tests for the _log_portal_event helper. |
 | `TestCreatePortalSession` | class | `test_service.py` | Tests for the _create_portal_session helper. |

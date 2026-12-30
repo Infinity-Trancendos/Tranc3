@@ -18,41 +18,41 @@ flowchart TB
     BOTS["Bots, designed<br/>Token-Minter-Bot<br/>Auth-Check-Bot<br/>Key-Gen-Bot<br/>Sentry-Bot"]
     class BOTS missing
     LEAD -.-> BOTS
-    C0["workers/infinity-admin-service<br/>31 endpoints, 3 test files"]
+    C0["workers/infinity-admin-service<br/>31 endpoints, 4 test files"]
     LEAD --> C0
     C0S0[("infinity_admin.db")]
     C0 --> C0S0
     C0D24["compose service: infinity-admin"]
     C0D24 --> C0
-    C1["workers/infinity-auth<br/>15 endpoints, 17 test files"]
+    C1["workers/infinity-auth<br/>15 endpoints, 18 test files"]
     LEAD --> C1
     C1S0[("auth.db")]
     C1 --> C1S0
     C1D30["compose service: infinity-auth"]
     C1D30 --> C1
-    C2["workers/infinity-bridge-service<br/>16 endpoints, 1 test files"]
+    C2["workers/infinity-bridge-service<br/>16 endpoints, 2 test files"]
     LEAD --> C2
     C2D34["compose service: infinity-bridge"]
     C2D34 --> C2
-    C3["workers/infinity-one-service<br/>14 endpoints, 1 test files"]
+    C3["workers/infinity-one-service<br/>14 endpoints, 2 test files"]
     LEAD --> C3
     C3S0[("infinity_one.db")]
     C3 --> C3S0
     C3D40["compose service: infinity-one"]
     C3D40 --> C3
-    C4["workers/infinity-portal-service<br/>14 endpoints, 3 test files"]
+    C4["workers/infinity-portal-service<br/>14 endpoints, 4 test files"]
     LEAD --> C4
     C4S0[("infinity_portal.db")]
     C4 --> C4S0
     C4D46["compose service: infinity-portal"]
     C4D46 --> C4
-    C5["workers/infinity-shards-service<br/>11 endpoints, 1 test files"]
+    C5["workers/infinity-shards-service<br/>11 endpoints, 2 test files"]
     LEAD --> C5
     C5S0[("infinity_shards.db")]
     C5 --> C5S0
     C5D52["compose service: infinity-shards"]
     C5D52 --> C5
-    C6["workers/users-service<br/>14 endpoints, 9 test files"]
+    C6["workers/users-service<br/>14 endpoints, 10 test files"]
     LEAD --> C6
     C6S0[("users.db")]
     C6 --> C6S0

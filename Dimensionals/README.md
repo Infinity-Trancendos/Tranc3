@@ -144,6 +144,7 @@ The Shared Functional Services Core: the event bus, circuit state, CORS, sanitis
 - `tests/test_infinity_admin.py`
 - `tests/test_infinity_one.py`
 - `tests/test_infinity_portal.py`
+- `tests/test_infinity_startup.py`
 - `tests/test_microceph_provider.py`
 - `tests/test_nexus.py`
 - `tests/test_oci_adaptive_provider.py`
@@ -156,7 +157,6 @@ The Shared Functional Services Core: the event bus, circuit state, CORS, sanitis
 - `tests/test_proactive_orchestrator.py`
 - `tests/test_proactive_wiring.py`
 - `tests/test_raft_consensus.py`
-- `tests/test_safeguarding.py`
 
 ## Gaps
 
