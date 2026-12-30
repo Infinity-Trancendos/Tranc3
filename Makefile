@@ -317,3 +317,6 @@ sbom: ## Regenerate container SBOMs and the CI register (needs submodules)
 .PHONY: readmes
 readmes: ## Regenerate folder READMEs from the code and registers
 	python3 scripts/build_folder_readmes.py
+
+schematics:  ## Redraw the Location schematics from the code
+	python scripts/build_location_schematics.py

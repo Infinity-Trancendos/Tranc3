@@ -14,6 +14,7 @@ Architecture documents and generated models: as-built design, blueprint, taxonom
 | [decisions](decisions/README.md) | 1 |  |
 | [ea-workbook](ea-workbook/README.md) | 23 |  |
 | [sbom](sbom/README.md) | 174 |  |
+| [schematics](schematics/README.md) | 44 |  |
 
 ## Files
 

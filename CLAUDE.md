@@ -219,6 +219,9 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
 - `docs/governance/ESTATE-FORENSIC-2026-12-27.md` — dated snapshot of branches, PRs and
   repositories, the vacant Seat files in `locations/` (`scripts/generate_seats.py`) and the
   per-Location bundle exporter (`scripts/export_location_bundles.py`)
+- `docs/architecture/schematics/README.md` — one schematic per Location and one joining them,
+  generated from the code by `scripts/build_location_schematics.py` (`make schematics`). Dashed
+  means designed but not found; it does not show that anything runs
 - `docs/governance/ACTION-BACKLOG.md` — generated sweep of every outstanding item across 44
   registers, routed to Locations and linked to their solution packs
 - `docs/governance/DVMS-COMPETITIVE-ANALYSIS.md` — DVMS measured against comparable platforms

@@ -34,6 +34,7 @@ Tools run by hand or by CI: generators, checks, audits and repairs.
 | `build_container_sboms.py` | Emit a CycloneDX SBOM per container, from the manifests each one ships. |
 | `build_domain_model.py` | Emit the domain model, its PostgreSQL DDL, and the conformance report. |
 | `build_folder_readmes.py` | Write reference documentation for every folder in the repository. |
+| `build_location_schematics.py` | Draw one architecture schematic per Location, and one joining them, from the code. |
 | `build_master_service_matrix.py` | Build the Trancendos Master Service Matrix — real data only. |
 | `build_matrix_index.py` | Generate the inventory half of docs/governance/MATRIX-INDEX.md from disk. |
 | `build_service_review.py` | Platform-wide service review, derived from live repo state. |
@@ -166,9 +167,8 @@ Tools run by hand or by CI: generators, checks, audits and repairs.
 | `rollback.sh` | scripts/rollback.sh — Instant rollback to a previous docker-compose snapshot. |
 | `rotate-secrets.sh` | ══════════════════════════════════════════════════════════════════════════════ |
 | `run-security-scan.sh` | ────────────────────────────────────────────────────────────────────── |
-| `run_compliance_mc.py` | Run the Magna Carta compliance check and print the markdown report. |
 
-_37 more not listed._
+_38 more not listed._
 
 ## Classes and functions
 
@@ -241,6 +241,22 @@ _37 more not listed._
 | `render` | function | `build_folder_readmes.py` |  |
 | `test_imports` | function | `build_folder_readmes.py` | {test file: modules it imports}. |
 | `main` | function | `build_folder_readmes.py` |  |
+| `Folder` | class | `build_location_schematics.py` |  |
+| `compose_services` | function | `build_location_schematics.py` | Map a worker folder to the production services that are built from it. |
+| `mounted_packages` | function | `build_location_schematics.py` | Folders under src/ whose router api.py includes. |
+| `test_sources` | function | `build_location_schematics.py` | The text of every test file under tests/. |
+| `tests_naming` | function | `build_location_schematics.py` | How many test files import the folder, or load it by its path or name. |
+| `compose_addresses` | function | `build_location_schematics.py` | Service addresses each production service is given in its environment. |
+| `code_folders` | function | `build_location_schematics.py` | The code folders of each Location, with what each one shows. |
+| `links` | function | `build_location_schematics.py` | Connections between Locations: a Python import, or another service's address. |
+| `status` | function | `build_location_schematics.py` |  |
+| `label` | function | `build_location_schematics.py` | Text that is safe inside a quoted Mermaid label. |
+| `node` | function | `build_location_schematics.py` |  |
+| `location_page` | function | `build_location_schematics.py` |  |
+| `arcstream_page` | function | `build_location_schematics.py` |  |
+| `index_page` | function | `build_location_schematics.py` |  |
+| `build` | function | `build_location_schematics.py` |  |
+| `main` | function | `build_location_schematics.py` |  |
 | `scan_workers` | function | `build_master_service_matrix.py` | Real, structural scan of every workers/* directory — not a deep-dive |
 | `load_ea_workbook_services` | function | `build_master_service_matrix.py` | Real rows from docs/architecture/ea-workbook/{02_service_inventory, |
 | `workers_missing_from_ea_workbook` | function | `build_master_service_matrix.py` | Cross-check every real workers/* directory name against the EA |
@@ -308,24 +324,8 @@ _37 more not listed._
 | `SelectorError` | class | `check_canonical_pin_governance.py` | A Renovate selector this checker cannot evaluate honestly. |
 | `check_dependabot` | function | `check_canonical_pin_governance.py` |  |
 | `check_renovate` | function | `check_canonical_pin_governance.py` |  |
-| `main` | function | `check_canonical_pin_governance.py` |  |
-| `external_imports` | function | `check_ci_job_dependencies.py` | Top-level names imported from outside this repository, transitively. |
-| `main` | function | `check_ci_job_dependencies.py` |  |
-| `collect` | function | `check_codeql_action_consistency.py` | Map each distinct ref in `path` to the (line, sub-action) using it. |
-| `main` | function | `check_codeql_action_consistency.py` |  |
-| `entrypoint_for` | function | `check_creative_routes.py` | Resolve the module a container actually runs, from its Dockerfile CMD. |
-| `routes_of` | function | `check_creative_routes.py` | Routes a module declares, following router factories in the same directory. |
-| `main` | function | `check_creative_routes.py` |  |
-| `check` | function | `check_deps.py` |  |
-| `main` | function | `check_deps.py` |  |
-| `check_sec_006` | function | `check_disposition_premises.py` | nltk stays a single lazy wordnet lookup, with no path-taking call. |
-| `check_sec_007` | function | `check_disposition_premises.py` | `web/` installs an fflate outside every affected range of the advisory. |
-| `check_sec_020` | function | `check_disposition_premises.py` | python-jose algorithm confusion: no fix exists, and no site can reach it. |
-| `check_sec_021` | function | `check_disposition_premises.py` | mcp stays a security-tooling transitive, unimported and undeclared. |
-| `main` | function | `check_disposition_premises.py` |  |
-| `duplicates` | function | `check_doc_duplication.py` | Normalised titles claimed by more than one document, to the paths claiming them. |
 
-_408 more not listed._
+_424 more not listed._
 
 ## Settings read from the environment
 
@@ -382,7 +382,7 @@ _408 more not listed._
 ## Depends on
 
 - **This repository:** `src.backup.engine`, `src.backup.registry`, `src.cmdb.containers`, `src.cmdb.datastores`, `src.cmdb.health_sync`, `src.cmdb.loader`, `src.cmdb.models`, `src.cmdb.path_owner`, `src.cmdb.service_docpack_map`, `src.compliance.ai_governance`, `src.compliance.checker`, `src.compliance.matrix_suites_cranbania`, `src.compliance.report_generator`, `src.core.config`, `src.core.tokenizer`, `src.creative.routing`, `src.domain.build`, `src.domain.conformance`, `src.domain.ddl`, `src.dvms`, `src.dvms.surface_owner`, `src.entities.platform`, `src.gates.decision`, `src.immune`, `src.immune.antibody`, `src.immune.memory`, `src.immune.sarif`, `src.immune.sensors`, `src.immune.surfaces`, `src.immune.vaccination`, `src.inference.engine`, `src.lab.languages`, `src.nanoservices.genetic_optimizer.genetic_optimizer`, `src.personality.lnn`, `src.personality.matrix`, `src.personality.spawner`, `src.platform.infrastructure_mode`, `src.quantum.quantum_engine`, `src.seats.registry`, `src.security`, `src.taxonomy`, `src.townhall.plm`, `src.townhall.routing`, `src.training.trainer`, `src.zero_cost.registry`, `workers.vault_service.worker`
-- **Other packages:** `Dimensionals`, `datasets`, `deap`, `dotenv`, `httpx`, `libcst`, `ncps`, `numpy`, `openpyxl`, `pinecone`, `psycopg2`, `pyswarms`, `qdrant_client`, `qiskit`, `qiskit_aer`, `sqlalchemy`, `torch`, `yaml`
+- **Other packages:** `Dimensionals`, `datasets`, `deap`, `dotenv`, `httpx`, `libcst`, `ncps`, `numpy`, `openpyxl`, `pinecone`, `psycopg2`, `pyswarms`, `qdrant_client`, `qiskit`, `qiskit_aer`, `scripts`, `sqlalchemy`, `torch`, `yaml`
 
 ## Tests that import it
 

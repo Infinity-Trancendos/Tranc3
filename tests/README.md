@@ -169,9 +169,9 @@ The platform's test suites and shared fixtures.
 | `test_library_references.py` | The Wiki/KB reference scheme, and the collisions deriving it exposed. |
 | `test_lifecycle.py` |  |
 | `test_live_deploy_contract.py` | Contract tests for live-deploy automation (no Docker required). |
-| `test_lora.py` | tests/test_lora.py — Unit tests for src/training/lora.py |
+| `test_location_schematics.py` |  |
 
-_160 more not listed._
+_161 more not listed._
 
 ## Classes and functions
 

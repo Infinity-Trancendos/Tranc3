@@ -47,6 +47,11 @@ WORKFLOW_DIRS = (REPO / ".github" / "workflows", REPO / ".forgejo" / "workflows"
 #: makes CI the wrong place to run it — "not needed" is not a reason, and the
 #: length floor below is there to stop one being written.
 UNWIRED_BY_DESIGN: dict[str, str] = {
+    "build_location_schematics.py": (
+        "A generator whose output follows every code change. Gating on it would fail "
+        "each open pull request until it redrew the diagrams, which is how the SBOM "
+        "gate blocked unrelated work. Run `make schematics`; --check reports drift."
+    ),
     "build_folder_readmes.py": (
         "A generator whose output follows every code change. Gating on it would fail "
         "each open pull request until it regenerated documentation, which is how the "
