@@ -3,6 +3,7 @@ import math
 import pytest
 
 from src.federated import FederatedRound, RejectedUpdate, RoundPolicy, clip_l2
+from src.federated.aggregate import trimmed_mean
 
 
 def _round(updates, **policy):
@@ -78,3 +79,19 @@ def test_unsafe_policies_are_refused(policy):
 
 def test_noise_changes_the_result():
     assert _round(HONEST, method="mean", noise_multiplier=1.0).delta != [0.1, 0.2]
+
+
+@pytest.mark.parametrize("field", ["max_norm", "noise_multiplier"])
+@pytest.mark.parametrize("value", [float("nan"), float("inf")])
+def test_non_finite_limits_are_refused(field, value):
+    with pytest.raises(ValueError):
+        RoundPolicy(method="mean", **{field: value})
+
+
+def test_a_two_participant_trimmed_mean_is_refused_up_front():
+    with pytest.raises(ValueError):
+        RoundPolicy(min_participants=2)
+
+
+def test_a_large_trim_share_never_removes_every_update():
+    assert trimmed_mean([[float(i)] for i in range(6)], [1.0] * 6, 0.4) == [2.5]

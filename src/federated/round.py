@@ -46,6 +46,10 @@ class RoundPolicy:
             raise ValueError("need min_participants >= 2, max_norm > 0 and 0 <= trim < 0.5")
         if self.noise_multiplier < 0 or self.max_samples < 1:
             raise ValueError("noise_multiplier and max_samples must not be negative or zero")
+        if not math.isfinite(self.max_norm) or not math.isfinite(self.noise_multiplier):
+            raise ValueError("max_norm and noise_multiplier must be finite")
+        if self.method == "trimmed_mean" and self.trim and self.min_participants < 3:
+            raise ValueError("a trimmed mean needs min_participants >= 3")
 
 
 @dataclass(frozen=True)

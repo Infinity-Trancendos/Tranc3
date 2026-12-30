@@ -67,3 +67,12 @@ def test_an_out_path_that_is_a_file_is_refused_cleanly(tmp_path):
     with pytest.raises(SystemExit) as stop:
         bundles.main(["--out", str(tmp_path / "out")])
     assert stop.value.code == 2
+
+
+def test_an_executable_stays_executable(tmp_path):
+    source = tmp_path / "repo" / "deploy.sh"
+    source.parent.mkdir()
+    source.write_text("#!/bin/sh\n", encoding="utf-8")
+    source.chmod(0o755)
+    assert bundles.copy_file(source.parent, "deploy.sh", tmp_path / "out" / "deploy.sh")
+    assert (tmp_path / "out" / "deploy.sh").stat().st_mode & 0o111

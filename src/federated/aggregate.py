@@ -34,6 +34,8 @@ def median(vectors: Sequence[Vector], weights: Sequence[float], trim: float) -> 
 def trimmed_mean(vectors: Sequence[Vector], weights: Sequence[float], trim: float) -> Vector:
     """Drop the ``trim`` share of highest and lowest values per coordinate, then average."""
     drop = math.ceil(len(vectors) * trim)
+    if len(vectors) >= 3:  # keep at least one value, however the share rounds
+        drop = min(drop, (len(vectors) - 1) // 2)
     if 2 * drop >= len(vectors):
         raise ValueError("trim removes every update")
     return [

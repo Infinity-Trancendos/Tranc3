@@ -93,7 +93,7 @@ def copy_file(root: Path, path: str, target: Path) -> str | None:
         if SECRET_BODY.search(data):
             return None
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        shutil.copy(source, target)  # keeps the executable bit
     except OSError as exc:
         # One unreadable file is reported in the manifest, not fatal to the run.
         print(f"cannot copy {path}: {exc}", file=sys.stderr)
@@ -110,7 +110,8 @@ def export(out: Path, items: Iterable[tuple[str, str, Path, str]]) -> dict:
         if digest is None:
             manifest["refused"].append({"repo": repo, "path": path})
             continue
-        commits.setdefault(root, commit_of(root))
+        if root not in commits:
+            commits[root] = commit_of(root)
         manifest["files"].append(
             {"pid": pid, "repo": repo, "path": path, "commit": commits[root], "sha256": digest}
         )
