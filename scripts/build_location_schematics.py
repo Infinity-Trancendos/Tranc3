@@ -75,7 +75,9 @@ def mounted_packages() -> set[str]:
 
 def test_sources() -> list[str]:
     """The text of every test file under tests/."""
-    return [p.read_text(encoding="utf-8", errors="replace") for p in ROOT.glob("tests/**/test_*.py")]
+    return [
+        p.read_text(encoding="utf-8", errors="replace") for p in ROOT.glob("tests/**/test_*.py")
+    ]
 
 
 def tests_naming(unit: str, sources: list[str]) -> int:
@@ -230,7 +232,10 @@ def location_page(name: str, folders: list[Folder], connections: dict) -> str:
             facts.append(f"{folder.routes} endpoints, {folder.tests} test files")
         out += node(ident, "<br/>".join(facts), True) + [f"    LEAD --> {ident}"]
         for number, store in enumerate(sorted(folder.stores)[:4]):
-            out += [f'    {ident}S{number}[("{label(store)}")]', f"    {ident} --> {ident}S{number}"]
+            out += [
+                f'    {ident}S{number}[("{label(store)}")]',
+                f"    {ident} --> {ident}S{number}",
+            ]
         for service in folder.services:
             svc = f"{ident}D{len(out)}"
             out += node(svc, f"compose service: {label(service)}", True)
@@ -315,7 +320,12 @@ def index_page(code: dict, connections: dict) -> str:
             out += node(ids[name], label(name), status(code.get(name, [])) == "wired")
         out.append("  end")
     out += [f"  {ids[a]} --> {ids[b]}" for a, b in sorted(connections)]
-    out += ["```", "", "| Location | Pillar | State | Endpoints | Test files |", "|---|---|---|---|---|"]
+    out += [
+        "```",
+        "",
+        "| Location | Pillar | State | Endpoints | Test files |",
+        "|---|---|---|---|---|",
+    ]
     for name, entity in PLATFORM_ENTITIES.items():
         folders = code[name]
         out.append(
