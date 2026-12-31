@@ -64,3 +64,26 @@ def test_ids_do_not_depend_on_line_numbers():
     assert townhall_import.reference("TSK", "a.md", "do it") == townhall_import.reference(
         "TSK", "a.md", "do it"
     )
+
+
+def test_an_unwritable_log_is_reported_and_does_not_raise(tmp_path):
+    import worker
+
+    class EmptyBoard:
+        def cards(self):
+            return []
+
+    blocker = tmp_path / "a-file"
+    blocker.write_text("x")
+    worker.run_pass(EmptyBoard(), blocker / "enforcement.jsonl")
+
+    assert worker._last["ok"] is False
+    assert "enforcement log" in worker._last["error"]
+
+
+def test_the_whole_instruction_reaches_the_card():
+    harvested = townhall_import.backlog.harvest()
+    longest = max(harvested, key=lambda item: len(item["action"]))
+    ref = townhall_import.reference("TSK", longest["source"], longest["action"])
+    card = next(c for c in townhall_import.wanted_cards() if c["tags"][0] == f"ref:{ref}")
+    assert longest["action"] in card["description"]

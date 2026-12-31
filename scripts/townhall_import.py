@@ -40,7 +40,10 @@ def wanted_cards() -> list[dict]:
         epic, _ = backlog.epic_for(item["source"])
         cards[ref] = {
             "title": f"{ref} {item['action']}"[:200],
-            "description": f"Source: {item['source']}:{item['line']}\nRegister status: {item['status']}",
+            "description": (
+                f"{item['action']}\n\n"
+                f"Source: {item['source']}:{item['line']}\nRegister status: {item['status']}"
+            ),
             "cardType": "task",
             "priority": "medium",
             "storyPoints": points,

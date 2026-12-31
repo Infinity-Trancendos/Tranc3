@@ -54,9 +54,13 @@ def run_pass(board: Board, log_path: Path) -> None:
     except Exception as error:  # the next pass must still happen
         logger.warning("pass failed: %s", error)
         _last = {"ran_at": stamp, "ok": False, "error": str(error)[:300], "findings": []}
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    with log_path.open("a") as log:
-        log.write(json.dumps(_last) + "\n")
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a") as log:
+            log.write(json.dumps(_last) + "\n")
+    except OSError as error:  # a full disk must not end the enforcement thread
+        logger.error("cannot write %s: %s", log_path, error)
+        _last = {**_last, "ok": False, "error": f"cannot write the enforcement log: {error}"[:300]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -66,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
             body = {
                 "status": "healthy",
                 "service": "townhall-enforcer",
-                "board_reachable": _last["ok"],
+                "last_pass_ok": _last["ok"],
                 "last_pass": _last["ran_at"],
             }
         elif self.path == "/report":
