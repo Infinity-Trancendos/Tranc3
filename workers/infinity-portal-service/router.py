@@ -170,7 +170,7 @@ async def portal_login(request: Request, login: PortalLogin):
             fluid_route.target_location, (time.time() - t_start) * 1000
         )
     except Exception:
-        pass
+        pass  # route weighting is best-effort; sign-in must not fail because of it
 
     # Create portal session
     session_id = _create_portal_session(

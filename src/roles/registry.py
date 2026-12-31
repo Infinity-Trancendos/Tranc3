@@ -104,7 +104,7 @@ def _emit_relations_event(
             else {"changed_at": changed_at},
         )
     except Exception:
-        pass
+        pass  # the audit feed is best-effort; the role change itself has already happened
 
 
 class RoleRegistry:

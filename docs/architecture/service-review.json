@@ -181,12 +181,13 @@
       "remotion-render-service",
       "sentinel-station-service",
       "swarm-coordinator-service",
+      "townhall-enforcer",
       "tranc3-backend",
       "users-service",
       "vault-service-rs"
     ]
   },
-  "commit": "58891ba0",
+  "commit": "ac9395bf5",
   "failures_by_check": {
     "imports_resolve": [
       "analytics-service",
@@ -297,7 +298,7 @@
       "workflow-engine-service"
     ]
   },
-  "generated_at": "2026-10-04T18:46:35.863929+00:00",
+  "generated_at": "2026-12-31T22:05:19.550133+00:00",
   "mounted_routers": [
     "_access_router",
     "_admin_os_router",
@@ -3663,6 +3664,40 @@
       "service": "topology-service"
     },
     {
+      "build_context": ".",
+      "checks": {
+        "entity_mapped": {
+          "detail": "no Location claims it \u2014 expected for platform plumbing",
+          "ok": null
+        },
+        "healthcheck": {
+          "detail": "defined in Dockerfile",
+          "ok": true
+        },
+        "imports_resolve": {
+          "detail": "0 unguarded, 0 guarded, 0 vendored",
+          "offenders": [],
+          "ok": true
+        },
+        "port_agreement": {
+          "detail": "compose=8112 bind=None (undetermined)",
+          "ok": null
+        },
+        "sibling_urls_dns": {
+          "detail": "0 live localhost default(s) aimed at a sibling",
+          "offenders": [],
+          "ok": true
+        },
+        "telemetry_reaches": {
+          "detail": "does not call instrument_worker",
+          "ok": null
+        }
+      },
+      "failures": [],
+      "lifecycle": "RUNNING",
+      "service": "townhall-enforcer"
+    },
+    {
       "checks": {},
       "failures": [],
       "image": "traefik:v3.0@sha256:a208c74fd80a566d4ea376053bff73d31616d7af3f1465a7747b8b89ee34d97e",
@@ -4459,6 +4494,6 @@
     "INFRA": 86,
     "NEEDS_WORK": 67,
     "ORPHANED": 3,
-    "RUNNING": 21
+    "RUNNING": 22
   }
 }

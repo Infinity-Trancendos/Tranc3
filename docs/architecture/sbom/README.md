@@ -159,10 +159,10 @@ Generated software bills of materials, one per container. Do not edit by hand.
 | `the-studio.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
 | `tika.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
 | `topology-service.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
+| `townhall-enforcer.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
 | `traefik.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
-| `tranc3-ai.cdx.json` | Keys: bomFormat, specVersion, serialNumber, version, metadata, components |
 
-_24 more not listed._
+_25 more not listed._
 
 ## Gaps
 

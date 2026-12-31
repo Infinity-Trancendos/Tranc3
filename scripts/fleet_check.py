@@ -290,7 +290,11 @@ def check(name: str, spec: dict, work: Path) -> dict:
         if done.returncode != 0:
             return {"status": NO_INSTALL, "detail": _last_error(done.stderr)}
 
-    env = {"PATH": f"{venv}/bin:{app}/.bin:/usr/bin:/bin", "HOME": str(home), "PYTHONPATH": str(app)}
+    env = {
+        "PATH": f"{venv}/bin:{app}/.bin:/usr/bin:/bin",
+        "HOME": str(home),
+        "PYTHONPATH": str(app),
+    }
     for op, rest in steps:
         if op == "ENV":
             for key, value in re.findall(r"(\w+)=(\S+)", rest):
@@ -299,8 +303,12 @@ def check(name: str, spec: dict, work: Path) -> dict:
         env.update(_env_file())
     env.update(_compose_env(spec))
     # FLEET_ENV_DATABASE_URL=... hands DATABASE_URL to every service under test.
-    env.update({k[len("FLEET_ENV_") :]: v for k, v in os.environ.items() if k.startswith("FLEET_ENV_")})
-    env = {k: re.sub(r"^/(data|app)\b", lambda m: str(home / m.group(1)), v) for k, v in env.items()}
+    env.update(
+        {k[len("FLEET_ENV_") :]: v for k, v in os.environ.items() if k.startswith("FLEET_ENV_")}
+    )
+    env = {
+        k: re.sub(r"^/(data|app)\b", lambda m: str(home / m.group(1)), v) for k, v in env.items()
+    }
     (home / "data").mkdir(exist_ok=True)
 
     command = _command(steps)
@@ -379,7 +387,13 @@ def render(results: dict[str, dict], when: str) -> str:
         names = sorted(n for n, r in results.items() if r["status"] == status)
         if not names:
             continue
-        lines += ["", f"## {status.capitalize()}", "", "| Service | Port | Detail |", "|---|---:|---|"]
+        lines += [
+            "",
+            f"## {status.capitalize()}",
+            "",
+            "| Service | Port | Detail |",
+            "|---|---:|---|",
+        ]
         for name in names:
             result = results[name]
             detail = result.get("detail") or (

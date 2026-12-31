@@ -2210,6 +2210,11 @@
               "kind": "branch",
               "children": [
                 {
+                  "name": "bootstrap_admin",
+                  "kind": "component",
+                  "source": "workers/infinity-auth/bootstrap_admin.py"
+                },
+                {
                   "name": "config",
                   "kind": "component",
                   "source": "workers/infinity-auth/config.py"

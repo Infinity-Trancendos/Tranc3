@@ -1,6 +1,6 @@
 # Platform Service Review
 
-Generated from repo state at `58891ba0`. Regenerate with
+Generated from repo state at `ac9395bf5`. Regenerate with
 `python scripts/build_service_review.py`; CI checks freshness with `--check`.
 
 ## Where the estate stands
@@ -10,7 +10,7 @@ Generated from repo state at `58891ba0`. Regenerate with
 | **INFRA** | 86 | third-party image — counted, not checked |
 | **NEEDS_WORK** | 67 | deployed, but at least one connection check fails |
 | **ORPHANED** | 3 | real code and a Dockerfile, nothing builds it |
-| **RUNNING** | 21 | deployed and every applicable check passes |
+| **RUNNING** | 22 | deployed and every applicable check passes |
 
 ## What is failing, by check
 
@@ -370,6 +370,6 @@ that none of them import.
 
 ## Running clean
 
-21 services pass every applicable check:
+22 services pass every applicable check:
 
-`api-gateway`, `backup-service`, `bullmq-queue-service`, `cranbania`, `hive-service`, `ice-box-service`, `infinity-admin`, `infinity-auth`, `infinity-bridge`, `infinity-one`, `infinity-portal`, `infinity-shards`, `infinity-ws`, `nexus-ws-rs`, `rate-limit-service-rs`, `remotion-render-service`, `sentinel-station-service`, `swarm-coordinator-service`, `tranc3-backend`, `users-service`, `vault-service-rs`
+`api-gateway`, `backup-service`, `bullmq-queue-service`, `cranbania`, `hive-service`, `ice-box-service`, `infinity-admin`, `infinity-auth`, `infinity-bridge`, `infinity-one`, `infinity-portal`, `infinity-shards`, `infinity-ws`, `nexus-ws-rs`, `rate-limit-service-rs`, `remotion-render-service`, `sentinel-station-service`, `swarm-coordinator-service`, `townhall-enforcer`, `tranc3-backend`, `users-service`, `vault-service-rs`
