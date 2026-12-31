@@ -168,7 +168,7 @@ Tools run by hand or by CI: generators, checks, audits and repairs.
 | `rollback.sh` | scripts/rollback.sh — Instant rollback to a previous docker-compose snapshot. |
 | `rotate-secrets.sh` | ══════════════════════════════════════════════════════════════════════════════ |
 
-_39 more not listed._
+_40 more not listed._
 
 ## Classes and functions
 
@@ -325,7 +325,7 @@ _39 more not listed._
 | `check_dependabot` | function | `check_canonical_pin_governance.py` |  |
 | `check_renovate` | function | `check_canonical_pin_governance.py` |  |
 
-_427 more not listed._
+_431 more not listed._
 
 ## Settings read from the environment
 
@@ -335,6 +335,8 @@ _427 more not listed._
 | `BACKUP_ROOT` |
 | `CHAOS_PARTY_URL` |
 | `CITADEL_LOCAL_STACK` |
+| `CRANBANIA_API_KEY` |
+| `CRANBANIA_URL` |
 | `DATA_RESIDENCY_ALLOWED_REGIONS` |
 | `DATA_RESIDENCY_ENFORCE` |
 | `DATA_RESIDENCY_REGION` |
@@ -383,7 +385,7 @@ _427 more not listed._
 ## Depends on
 
 - **This repository:** `src.backup.engine`, `src.backup.registry`, `src.cmdb.containers`, `src.cmdb.datastores`, `src.cmdb.health_sync`, `src.cmdb.loader`, `src.cmdb.models`, `src.cmdb.path_owner`, `src.cmdb.service_docpack_map`, `src.compliance.ai_governance`, `src.compliance.checker`, `src.compliance.matrix_suites_cranbania`, `src.compliance.report_generator`, `src.core.config`, `src.core.tokenizer`, `src.creative.routing`, `src.domain.build`, `src.domain.conformance`, `src.domain.ddl`, `src.dvms`, `src.dvms.surface_owner`, `src.entities.platform`, `src.gates.decision`, `src.immune`, `src.immune.antibody`, `src.immune.memory`, `src.immune.sarif`, `src.immune.sensors`, `src.immune.surfaces`, `src.immune.vaccination`, `src.inference.engine`, `src.lab.languages`, `src.nanoservices.genetic_optimizer.genetic_optimizer`, `src.personality.lnn`, `src.personality.matrix`, `src.personality.spawner`, `src.platform.infrastructure_mode`, `src.quantum.quantum_engine`, `src.seats.registry`, `src.security`, `src.taxonomy`, `src.townhall.plm`, `src.townhall.routing`, `src.training.trainer`, `src.zero_cost.registry`, `workers.vault_service.worker`
-- **Other packages:** `Dimensionals`, `datasets`, `deap`, `dotenv`, `httpx`, `libcst`, `ncps`, `numpy`, `openpyxl`, `pinecone`, `psycopg2`, `pyswarms`, `qdrant_client`, `qiskit`, `qiskit_aer`, `scripts`, `sqlalchemy`, `torch`, `yaml`
+- **Other packages:** `Dimensionals`, `board`, `datasets`, `deap`, `dotenv`, `httpx`, `libcst`, `ncps`, `numpy`, `openpyxl`, `pinecone`, `psycopg2`, `pyswarms`, `qdrant_client`, `qiskit`, `qiskit_aer`, `scripts`, `sqlalchemy`, `torch`, `yaml`
 
 ## Tests that import it
 

@@ -18,7 +18,7 @@ Platform documentation: deployment, security, design and programme guides.
 | [engineering](engineering/README.md) | 1 |  |
 | [evidence](evidence/README.md) | 2 |  |
 | [framework](framework/README.md) | 2 |  |
-| [governance](governance/README.md) | 59 |  |
+| [governance](governance/README.md) | 60 |  |
 | [observatory](observatory/README.md) | 2 |  |
 | [policies](policies/README.md) | 3 |  |
 | [privacy](privacy/README.md) | 2 |  |

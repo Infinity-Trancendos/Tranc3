@@ -4,12 +4,12 @@
   "counts": {
     "datastores_registered": 125,
     "datastores_excluded_as_test_fixtures": 55,
-    "containers_registered": 174,
-    "containers_built_here": 88,
+    "containers_registered": 175,
+    "containers_built_here": 89,
     "containers_pulled": 86,
-    "containers_with_sbom": 174,
+    "containers_with_sbom": 175,
     "datastores_unrouted": 95,
-    "containers_unrouted": 128
+    "containers_unrouted": 129
   },
   "configuration_items": [
     {
@@ -6016,6 +6016,33 @@
         "workers/topology-service/requirements-worker.txt"
       ],
       "sbom_ref": "docs/architecture/sbom/topology-service.cdx.json",
+      "sbom_present": true
+    },
+    {
+      "ci_id": "CI-CT-townhall-enforcer",
+      "ci_class": "Container",
+      "name": "townhall-enforcer",
+      "container_name": "tranc3-townhall-enforcer",
+      "image": "",
+      "provenance": "built",
+      "base_images": [
+        "python:3.11-slim@sha256:bab1b7ef4b450c81002278d035eff85ebe394ae94df904f7a3ba14f7e16e487b"
+      ],
+      "build_context": ".",
+      "dockerfile": "workers/townhall-enforcer/Dockerfile",
+      "jurisdiction": "_unrouted_",
+      "custodian": "The Ice Box",
+      "runs_as": "appuser",
+      "runs_as_root": false,
+      "ports": [],
+      "volumes": [
+        "townhall-enforcer-data:/data"
+      ],
+      "networks": [
+        "tranc3-net"
+      ],
+      "requirements": [],
+      "sbom_ref": "docs/architecture/sbom/townhall-enforcer.cdx.json",
       "sbom_present": true
     },
     {

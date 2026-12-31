@@ -74,6 +74,7 @@ Governance documents: decisions, matrices, standards, registers and reviews.
 | `THE-FOUNDATION.md` | The Foundation — the parent entity above Trancendos |
 | `THRESHOLD-MATRIX.md` | Threshold Matrix |
 | `TOKEN-EFFICIENCY-MATRIX.md` | Token Efficiency Matrix |
+| `TOWN-HALL-WORK-FLOW.md` | Town Hall work flow |
 | `TRANCENDOS-MODELS-MATRIX.md` | Trancendos Models Matrix |
 | `UX-UI-DESIGN-MATRIX.md` | UX/UI Design Matrix |
 | `vulnerability-census-history.jsonl` |  |
