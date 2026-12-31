@@ -22,8 +22,8 @@ never been assembled:
 |---|---:|
 | Location | 43 |
 | Ability | 180 |
-| Component | 174 |
-| Module | 213 |
+| Component | 175 |
+| Module | 223 |
 | Nanoservice | 73 |
 | Job Description | 56 |
 | Power Up | 344 |
@@ -54,7 +54,7 @@ None. Every branch of the structure is populated by a source in this repository.
       - **Abilities**
         - _2 more — see `taxonomy.json`_
       - **Components**
-        - _9 more — see `taxonomy.json`_
+        - _10 more — see `taxonomy.json`_
       - **Job Descriptions**
         - _1 more — see `taxonomy.json`_
       - **Power Ups**

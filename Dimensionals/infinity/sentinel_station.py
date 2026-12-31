@@ -551,9 +551,7 @@ class SentinelStation:
                 message = gzip.compress(message.encode()).hex()
                 event.compressed = True
 
-            receivers = await self._redis_mgr.publish(
-                self._topic(channel), message
-            )
+            receivers = await self._redis_mgr.publish(self._topic(channel), message)
 
             if receivers >= 0:
                 self._circuit_breaker.record_success()

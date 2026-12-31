@@ -24,6 +24,7 @@
 | [.storybook](.storybook/README.md) | 2 |  |
 | [scripts](scripts/README.md) | 1 |  |
 | [src](src/README.md) | 9 |  |
+| [uicore](uicore/README.md) | 0 |  |
 
 ## Files
 

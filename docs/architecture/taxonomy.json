@@ -1026,6 +1026,63 @@
                   "source": "web/tailwind.config.js"
                 },
                 {
+                  "name": "uicore",
+                  "kind": "component",
+                  "source": "web/uicore",
+                  "children": [
+                    {
+                      "name": "carousel.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/carousel.machine.js"
+                    },
+                    {
+                      "name": "combobox.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/combobox.machine.js"
+                    },
+                    {
+                      "name": "dialog.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/dialog.machine.js"
+                    },
+                    {
+                      "name": "disclosure.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/disclosure.machine.js"
+                    },
+                    {
+                      "name": "trn-badge",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-badge.js"
+                    },
+                    {
+                      "name": "trn-button",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-button.js"
+                    },
+                    {
+                      "name": "trn-media",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-media.js"
+                    },
+                    {
+                      "name": "trn-card",
+                      "kind": "module",
+                      "source": "web/uicore/packages/04-shells/trn-card.js"
+                    },
+                    {
+                      "name": "compose",
+                      "kind": "module",
+                      "source": "web/uicore/packages/06-blueprints/compose.js"
+                    },
+                    {
+                      "name": "safe-url",
+                      "kind": "module",
+                      "source": "web/uicore/packages/06-blueprints/safe-url.js"
+                    }
+                  ]
+                },
+                {
                   "name": "vite.config",
                   "kind": "component",
                   "source": "web/vite.config.ts"
