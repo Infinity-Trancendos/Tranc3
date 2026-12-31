@@ -1,6 +1,6 @@
 # Fleet status
 
-Measured 2026-12-30 17:22 UTC by `scripts/fleet_check.py`. Regenerate with `make fleet-check`.
+Measured 2026-12-31 22:12 UTC by `scripts/fleet_check.py`. Regenerate with `make fleet-check`.
 
 **Healthy** means the service starts on its own, from what its Dockerfile copies and
 installs, and answers `/health`. It does not show that it can reach its dependencies,
@@ -8,9 +8,9 @@ that its features work, or that it is deployed anywhere.
 
 | Result | Services |
 |---|---:|
-| healthy | 82 |
+| healthy | 83 |
 | not checked | 92 |
-| **total** | **174** |
+| **total** | **175** |
 
 ## Not checked
 
@@ -183,6 +183,7 @@ that its features work, or that it is deployed anywhere.
 | `the-lab` | 8055 | 12 endpoints |
 | `the-studio` | 8069 | 10 endpoints |
 | `topology-service` | 8031 | 12 endpoints |
+| `townhall-enforcer` | 8112 |  |
 | `tranc3-ai` | 8001 | 9 endpoints |
 | `tranc3-backend` | 8000 | 318 endpoints |
 | `tranceflow` | 8059 | 4 endpoints |

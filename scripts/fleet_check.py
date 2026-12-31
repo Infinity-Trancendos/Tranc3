@@ -22,6 +22,7 @@ Writes docs/observatory/fleet-status.json and FLEET-STATUS.md.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import re
@@ -117,6 +118,43 @@ def _instructions(dockerfile: Path) -> list[tuple[str, str]]:
     return found
 
 
+def _excluded(context: Path):
+    """A copytree filter that leaves out what Docker would not put in the image.
+
+    Environment files are left out at any depth: a developer's real one would
+    point the service under test at a real database.
+    """
+    root_only, any_depth = [], [".git", "node_modules", "__pycache__", ".env", ".env.*"]
+    ignore_file = context / ".dockerignore"
+    if ignore_file.is_file():
+        for line in ignore_file.read_text().splitlines():
+            line = line.strip().rstrip("/")
+            if line.startswith("**/"):
+                any_depth.append(line[3:])
+            elif line and not line.startswith(("#", "!")):
+                root_only.append(line)
+
+    def ignore(folder: str, names: list[str]) -> set[str]:
+        here = Path(folder).relative_to(context)
+        return {
+            name
+            for name in names
+            if any(fnmatch.fnmatch(name, p) for p in any_depth)
+            or any(fnmatch.fnmatch((here / name).as_posix(), p) for p in root_only)
+        }
+
+    return ignore
+
+
+def _ports_used(command: str, app: Path, port: int, steps) -> list[int]:
+    """Every port this service may open, so no two checks share one at a time."""
+    text = command + "".join(p.read_text() for p in (app / ".bin").glob("*"))
+    ports = {port} | {int(p) for p in re.findall(r"--port[ =]+(\d+)", text)}
+    exposed = (rest.split()[0].split("/")[0] for op, rest in steps if op == "EXPOSE")
+    ports |= {int(value) for value in exposed if value.isdigit()}
+    return sorted(ports)  # one fixed order, so two checks cannot deadlock
+
+
 def _stage(steps, context: Path, extra: dict[str, Path], app: Path) -> tuple[list[str], Path]:
     """Replay COPY, WORKDIR and mkdir. Returns what was missing and the final directory."""
     workdir = "/app"
@@ -165,7 +203,7 @@ def _stage(steps, context: Path, extra: dict[str, Path], app: Path) -> tuple[lis
                             item,
                             target_path,
                             dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"),
+                            ignore=_excluded(source_root),
                         )
                     else:
                         goes_to = target_path / item.name if as_dir else target_path
@@ -318,7 +356,10 @@ def check(name: str, spec: dict, work: Path) -> dict:
     command = command.replace("/app", str(app))
 
     log_path = home / "log"
-    with _lock_for(port):
+    locks = [_lock_for(p) for p in _ports_used(command, app, port, steps)]
+    for lock in locks:
+        lock.acquire()
+    try:
         if _get(f"http://127.0.0.1:{port}/health")[0]:
             return {"status": NOT_CHECKED, "detail": f"port {port} is already in use"}
         with log_path.open("w") as log:
@@ -364,6 +405,9 @@ def check(name: str, spec: dict, work: Path) -> dict:
                     process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
+    finally:
+        for lock in reversed(locks):
+            lock.release()
 
 
 def render(results: dict[str, dict], when: str) -> str:

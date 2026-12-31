@@ -66,3 +66,14 @@ def test_the_driver_sqlalchemy_picks_for_postgresql_is_required():
     pinned = re.search(r"^sqlalchemy==(\d+)\.(\d+)", requirements, re.M)
     if pinned and (int(pinned[1]), int(pinned[2])) >= (2, 1):
         assert re.search(r"^psycopg(\[binary\])?==", requirements, re.M)
+
+
+def test_the_redis_topic_uses_the_channel_value():
+    """Enum members arrive here; other processes listen on the value, not the member name."""
+    from Dimensionals.infinity.nomenclature import SentinelChannel
+    from Dimensionals.infinity.sentinel_station import SentinelStation
+
+    station = SentinelStation()
+    member = next(iter(SentinelChannel))
+    assert station._topic(member) == station._topic(member.value)
+    assert station._topic(member).endswith(member.value)

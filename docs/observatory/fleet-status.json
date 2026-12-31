@@ -1,5 +1,5 @@
 {
-  "measured": "2026-12-30 17:22 UTC",
+  "measured": "2026-12-31 22:12 UTC",
   "services": {
     "traefik": {
       "status": "not checked",
@@ -315,6 +315,10 @@
     "infinity-bridge": {
       "status": "healthy",
       "port": 8070
+    },
+    "townhall-enforcer": {
+      "status": "healthy",
+      "port": 8112
     },
     "cranbania": {
       "status": "not checked",

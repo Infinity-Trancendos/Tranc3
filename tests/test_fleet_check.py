@@ -29,3 +29,21 @@ def test_templates_do_not_put_every_service_on_one_port():
 def test_copy_of_a_path_that_does_not_exist_is_reported(tmp_path):
     missing, _ = fleet_check._stage([("COPY", "absent.py .")], tmp_path, {}, tmp_path / "app")
     assert missing == ["absent.py"]
+
+
+def test_a_real_env_file_is_never_copied_into_a_service_under_test(tmp_path):
+    context = tmp_path / "ctx"
+    (context / "nested").mkdir(parents=True)
+    for name in (".env", ".env.production", "nested/.env", "app.py"):
+        (context / name).write_text("x")
+
+    fleet_check._stage([("COPY", ". .")], context, {}, tmp_path / "app")
+
+    copied = {p.relative_to(tmp_path / "app").as_posix() for p in (tmp_path / "app").rglob("*")}
+    assert copied == {"app.py", "nested"}
+
+
+def test_every_port_a_service_opens_is_reserved(tmp_path):
+    (tmp_path / ".bin").mkdir()
+    (tmp_path / ".bin" / "start.sh").write_text("uvicorn a --port 8000 & uvicorn b --port 8001")
+    assert fleet_check._ports_used("start.sh", tmp_path, 8000, []) == [8000, 8001]

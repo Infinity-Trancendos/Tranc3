@@ -569,7 +569,11 @@ def review_service(
             "detail": f"compose routes {cp}, container binds {bp} via {bp_src}",
         }
 
-    imports = scan_imports(ctx, supplied_packages(cfg, df)) if ctx else {"unguarded": [], "guarded": [], "vendored": []}
+    imports = (
+        scan_imports(ctx, supplied_packages(cfg, df))
+        if ctx
+        else {"unguarded": [], "guarded": [], "vendored": []}
+    )
     checks["imports_resolve"] = {
         "ok": not imports["unguarded"],
         "detail": (
