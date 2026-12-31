@@ -141,7 +141,7 @@ const PLACEHOLDER_SVG =
   encodeURIComponent(
      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
        <rect width="640" height="360" fill="none"/>
-       <rect x="48" y="48" width="544" height="264" rx="20" fill="none" stroke="currentColor" stroke-width="4"
+       <rect x="48" y="48" width="544" height="264" rx="20" fill="none" stroke="currentColor" stroke-width="4"/>
      </svg>`
   );
 
@@ -212,10 +212,7 @@ constructor() {
     this.#onPauseToggle = () => {
       const vid = this.#refs.video;
       if (vid.paused) {
-        vid.play?.().catch(() => {});
-        this.#refs.pauseBtn.textContent = "Pause";
-        this.#refs.pauseBtn.setAttribute("aria-pressed", "false");
-        this.#emitState("playing");
+        this.#play(() => this.#emitState("playing"));
       } else {
         vid.pause?.();
         this.#refs.pauseBtn.textContent = "Play";
@@ -263,6 +260,21 @@ attributeChangedCallback(name, oldVal, newVal) {
   if (oldVal !== newVal && this.isConnected) this.#sync();
 }
 
+  #showPaused(paused) {
+    this.#refs.pauseBtn.textContent = paused ? "Play" : "Pause";
+    this.#refs.pauseBtn.setAttribute("aria-pressed", String(paused));
+  }
+
+  // The browser may refuse to play, so the button changes only once playback starts.
+  #play(onStarted) {
+    Promise.resolve(this.#refs.video.play())
+      .then(() => {
+        this.#showPaused(false);
+        onStarted?.();
+      })
+      .catch(() => this.#showPaused(true));
+  }
+
 #detectKind(src) {
         const explicit = (this.getAttribute("kind") || "").toLowerCase();
         if (explicit === "video" || explicit === "image") return explicit;
@@ -295,10 +307,9 @@ attributeChangedCallback(name, oldVal, newVal) {
 
           const allowAutoplay = this.hasAttribute("autoplay") && !this.#reducedMotion;
           if (allowAutoplay) {
-            video.play?.().catch(() => {});
-            pauseBtn.textContent = "Pause";
-            pauseBtn.setAttribute("aria-pressed", "false");
-          } else {
+        this.#showPaused(true);
+        this.#play();
+      } else {
             video.pause?.();
             pauseBtn.textContent = "Play";
             pauseBtn.setAttribute("aria-pressed", "true");

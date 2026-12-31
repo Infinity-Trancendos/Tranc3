@@ -14,9 +14,12 @@ Run the tests (Node 20+, no packages): `node --test web/uicore/packages/*/*.test
 | compose.js | Repaired (script links, tag and attribute injection); tests added |
 | trn-button | Repaired (script links); loads in Chromium |
 | trn-badge, trn-card | One clipped line rebuilt in each; load in Chromium |
-| trn-media | Loads in Chromium; behaviour not tested |
+| trn-media | Failed loads and blocked playback tested in Chromium; clipped placeholder line rebuilt |
 
 Loading in a browser is not an accessibility or behaviour test.
+
+`trn-media`'s play button also sets `aria-pressed` while changing its label, which screen
+readers can announce confusingly. Not changed yet.
 
 ## Not recovered: the original text is needed
 
