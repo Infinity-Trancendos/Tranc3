@@ -58,3 +58,11 @@ def test_auth_is_given_cors_origins_in_compose():
     compose = (ROOT / "docker-compose.production.yml").read_text()
     block = compose.split("\n  infinity-auth:\n", 1)[1].split("\n  infinity-", 1)[0]
     assert "CORS_ORIGINS=" in block
+
+
+def test_the_driver_sqlalchemy_picks_for_postgresql_is_required():
+    """SQLAlchemy 2.1 moved the postgresql:// default from psycopg2 to psycopg."""
+    requirements = (ROOT / "requirements.txt").read_text()
+    pinned = re.search(r"^sqlalchemy==(\d+)\.(\d+)", requirements, re.M)
+    if pinned and (int(pinned[1]), int(pinned[2])) >= (2, 1):
+        assert re.search(r"^psycopg(\[binary\])?==", requirements, re.M)

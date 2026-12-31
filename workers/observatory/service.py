@@ -18,28 +18,52 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
-from .config import (
-    ACO_DECAY,
-    JAEGER_URL,
-    LOG_BACKENDS,
-    LOKI_URL,
-    METRICS_BACKENDS,
-    NETDATA_URL,
-    PROMETHEUS_URL,
-    SIGNOZ_URL,
-    TEMPO_URL,
-    THRESHOLD_JAEGER,
-    THRESHOLD_LOKI,
-    THRESHOLD_NETDATA,
-    THRESHOLD_PROMETHEUS,
-    THRESHOLD_SIGNOZ,
-    THRESHOLD_TEMPO,
-    THRESHOLD_VICTORIA,
-    THRESHOLD_WINDOW_SECONDS,
-    TRACE_BACKENDS,
-    VICTORIAMETRICS_URL,
-)
-from .models import BackendStatus, BackendType, NodeMetricSummary, QueryResult, SignalType
+try:  # imported as a package
+    from .config import (
+        ACO_DECAY,
+        JAEGER_URL,
+        LOG_BACKENDS,
+        LOKI_URL,
+        METRICS_BACKENDS,
+        NETDATA_URL,
+        PROMETHEUS_URL,
+        SIGNOZ_URL,
+        TEMPO_URL,
+        THRESHOLD_JAEGER,
+        THRESHOLD_LOKI,
+        THRESHOLD_NETDATA,
+        THRESHOLD_PROMETHEUS,
+        THRESHOLD_SIGNOZ,
+        THRESHOLD_TEMPO,
+        THRESHOLD_VICTORIA,
+        THRESHOLD_WINDOW_SECONDS,
+        TRACE_BACKENDS,
+        VICTORIAMETRICS_URL,
+    )
+    from .models import BackendStatus, BackendType, NodeMetricSummary, QueryResult, SignalType
+except ImportError:  # run flat, as the image does: `uvicorn main:app`
+    from config import (
+        ACO_DECAY,
+        JAEGER_URL,
+        LOG_BACKENDS,
+        LOKI_URL,
+        METRICS_BACKENDS,
+        NETDATA_URL,
+        PROMETHEUS_URL,
+        SIGNOZ_URL,
+        TEMPO_URL,
+        THRESHOLD_JAEGER,
+        THRESHOLD_LOKI,
+        THRESHOLD_NETDATA,
+        THRESHOLD_PROMETHEUS,
+        THRESHOLD_SIGNOZ,
+        THRESHOLD_TEMPO,
+        THRESHOLD_VICTORIA,
+        THRESHOLD_WINDOW_SECONDS,
+        TRACE_BACKENDS,
+        VICTORIAMETRICS_URL,
+    )
+    from models import BackendStatus, BackendType, NodeMetricSummary, QueryResult, SignalType
 
 logger = logging.getLogger("observatory.service")
 

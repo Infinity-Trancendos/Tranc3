@@ -302,6 +302,13 @@
     },
     {
       "type": "library",
+      "name": "psycopg",
+      "bom-ref": "pkg:pypi/psycopg@3.3.11",
+      "purl": "pkg:pypi/psycopg@3.3.11",
+      "version": "3.3.11"
+    },
+    {
+      "type": "library",
       "name": "fastapi",
       "bom-ref": "pkg:pypi/fastapi@0.141.1",
       "purl": "pkg:pypi/fastapi@0.141.1",

@@ -14,6 +14,7 @@ COPY workers/backup-service/requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY workers/backup-service/worker.py worker.py
+COPY Dimensionals/ ./Dimensionals/
 COPY src/__init__.py src/__init__.py
 COPY src/backup/ src/backup/
 COPY src/entities/ src/entities/

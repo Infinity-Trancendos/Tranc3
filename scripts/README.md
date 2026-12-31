@@ -117,6 +117,7 @@ Tools run by hand or by CI: generators, checks, audits and repairs.
 | `fix_bandit_issues_v2.py` | Comprehensive Bandit Issue Fixer for Tranc3 v2 |
 | `fix_empty_except_pass.py` | Replace empty ``except: pass`` handlers with debug logging for CodeQL compliance. |
 | `fix_log_injection.py` | Fix remaining f-string logger calls for CWE-117 (log injection) compliance. |
+| `fleet_check.py` | Start every service in the production compose file and record what happens. |
 | `flow_conformance.py` | Measure whether the platform's declared Location-to-Location flows are real. |
 | `fork_audit.py` | Audit GitHub forks for the canonical repo (requires gh CLI). |
 | `generate_docs.py` | Generate the repaired PLATFORM_ENTITIES.md and docs/matrix.md |
@@ -166,9 +167,8 @@ Tools run by hand or by CI: generators, checks, audits and repairs.
 | `report_tests_to_chaos_party.py` | Feed a pytest run into The Chaos Party. |
 | `rollback.sh` | scripts/rollback.sh — Instant rollback to a previous docker-compose snapshot. |
 | `rotate-secrets.sh` | ══════════════════════════════════════════════════════════════════════════════ |
-| `run-security-scan.sh` | ────────────────────────────────────────────────────────────────────── |
 
-_38 more not listed._
+_39 more not listed._
 
 ## Classes and functions
 
@@ -325,7 +325,7 @@ _38 more not listed._
 | `check_dependabot` | function | `check_canonical_pin_governance.py` |  |
 | `check_renovate` | function | `check_canonical_pin_governance.py` |  |
 
-_424 more not listed._
+_427 more not listed._
 
 ## Settings read from the environment
 
@@ -374,6 +374,7 @@ _424 more not listed._
 | `TEST_INTELLIGENCE_MIN_COVERAGE` |
 | `TRANC3_BASE_URL` |
 | `USERS_DB_PATH` |
+| `UV` |
 | `VAULT_DB_PATH` |
 | `VAULT_MASTER_KEY` |
 | `VOID_URL` |

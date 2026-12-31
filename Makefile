@@ -320,3 +320,6 @@ readmes: ## Regenerate folder READMEs from the code and registers
 
 schematics:  ## Redraw the Location schematics from the code
 	python scripts/build_location_schematics.py
+
+fleet-check:  ## Start every service and record which answer /health
+	python scripts/fleet_check.py
