@@ -93,3 +93,29 @@ def test_the_whole_instruction_reaches_the_card():
     ref = townhall_import.reference("TSK", longest["source"], longest["action"])
     card = next(c for c in townhall_import.wanted_cards() if c["tags"][0] == f"ref:{ref}")
     assert longest["action"] in card["description"]
+
+
+def test_one_refused_card_does_not_stop_the_others(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "townhall_enforcer_worker_2", ROOT / "workers" / "townhall-enforcer" / "worker.py"
+    )
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
+    moved = []
+
+    class HalfBrokenBoard:
+        def cards(self):
+            return [card(id="bad", columnId="done"), card(id="good", columnId="done")]
+
+        def comment(self, card_id, message):
+            if card_id == "bad":
+                raise OSError("refused")
+
+        def move(self, card_id, column):
+            moved.append((card_id, column))
+
+    worker.run_pass(HalfBrokenBoard(), tmp_path / "log.jsonl")
+
+    assert moved == [("good", "review")]
+    assert worker._last["ok"] is False
+    assert "card bad" in worker._last["error"]

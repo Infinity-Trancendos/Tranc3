@@ -23,17 +23,24 @@ logger = logging.getLogger("townhall-enforcer")
 _last: dict = {"ran_at": None, "ok": False, "error": "no pass yet", "findings": []}
 
 
-def enforce(board: Board) -> list[dict]:
-    """One pass over every card. Returns what was found and done."""
+def enforce(board: Board) -> tuple[list[dict], list[str]]:
+    """One pass over every card. Returns what was done and what failed."""
     done: list[dict] = []
+    failed: list[str] = []
     for card in board.cards():
         for finding in inspect(card):
             noted = already_noted(card, finding)
-            if finding.action == REOPEN:
-                board.move(finding.card_id, "review")
-                board.comment(finding.card_id, note_for(finding))
-            elif not noted:
-                board.comment(finding.card_id, note_for(finding))
+            try:
+                if finding.action == REOPEN:
+                    # Note first: a repeated note is harmless, an unexplained move is not.
+                    board.comment(finding.card_id, note_for(finding))
+                    board.move(finding.card_id, "review")
+                elif not noted:
+                    board.comment(finding.card_id, note_for(finding))
+            except Exception as error:  # one refused card must not leave the rest unchecked
+                logger.warning("card %s: %s", finding.card_id, error)
+                failed.append(f"card {finding.card_id}: {error}")
+                continue
             done.append(
                 {
                     "card": finding.card_id,
@@ -42,15 +49,16 @@ def enforce(board: Board) -> list[dict]:
                     "action": finding.action,
                 }
             )
-    return done
+    return done, failed
 
 
 def run_pass(board: Board, log_path: Path) -> None:
     global _last
     stamp = datetime.now(timezone.utc).isoformat()
     try:
-        findings = enforce(board)
-        _last = {"ran_at": stamp, "ok": True, "error": "", "findings": findings}
+        findings, failed = enforce(board)
+        error_text = "; ".join(failed)[:300]
+        _last = {"ran_at": stamp, "ok": not failed, "error": error_text, "findings": findings}
     except Exception as error:  # the next pass must still happen
         logger.warning("pass failed: %s", error)
         _last = {"ran_at": stamp, "ok": False, "error": str(error)[:300], "findings": []}
