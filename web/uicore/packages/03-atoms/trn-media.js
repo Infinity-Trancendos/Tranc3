@@ -207,8 +207,8 @@ constructor() {
       pauseBtn: root.getElementById("pause-btn")
     };
 
-    this.#onLoad = () => this.#setState("loaded");
-    this.#onError = () => this.#setState("error");
+    this.#onLoad = (e) => this.#isActive(e.target) && this.#setState("loaded");
+    this.#onError = (e) => this.#isActive(e.target) && this.#setState("error");
     this.#onPauseToggle = () => {
       const vid = this.#refs.video;
       if (vid.paused) {
@@ -251,6 +251,7 @@ disconnectedCallback() {
     video.removeEventListener("loadeddata", this.#onLoad);
     video.removeEventListener("error", this.#onError);
     pauseBtn.removeEventListener("click", this.#onPauseToggle);
+    this.#refs.video.pause();
     this.#motionQuery?.removeEventListener("change", this.#onMotionChange);
     this.#bound = false;
   }
@@ -259,6 +260,22 @@ disconnectedCallback() {
 attributeChangedCallback(name, oldVal, newVal) {
   if (oldVal !== newVal && this.isConnected) this.#sync();
 }
+
+  // A slow failure from the element that is no longer shown must not hide the one that is.
+  #isActive(element) {
+    const src = (this.getAttribute("src") || "").trim();
+    if (!src) return false;
+    return element === (this.#detectKind(src) === "video" ? this.#refs.video : this.#refs.img);
+  }
+
+  // A hidden video would otherwise keep playing and downloading.
+  #releaseVideo() {
+    const { video } = this.#refs;
+    if (!video.hasAttribute("src")) return;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
 
   #showPaused(paused) {
     this.#refs.pauseBtn.textContent = paused ? "Play" : "Pause";
@@ -289,6 +306,7 @@ attributeChangedCallback(name, oldVal, newVal) {
       const { img, video, fallback, fallbackText, controls, pauseBtn } = this.#refs;
 
         if (!src) {
+      this.#releaseVideo();
           img.hidden = true;
           video.hidden = true;
           controls.hidden = true;
@@ -315,6 +333,7 @@ attributeChangedCallback(name, oldVal, newVal) {
             pauseBtn.setAttribute("aria-pressed", "true");
           }
         } else {
+          this.#releaseVideo();
           video.hidden = true;
           controls.hidden = true;
           img.hidden = false;
@@ -326,6 +345,12 @@ attributeChangedCallback(name, oldVal, newVal) {
 
     #setState(state) {
       const isError = state === "error";
+      if (!isError) {
+        const video = this.#detectKind(this.getAttribute("src") || "") === "video";
+        this.#refs.video.hidden = !video;
+        this.#refs.img.hidden = video;
+        this.#refs.controls.hidden = !video;
+      }
       this.#refs.fallback.hidden = !isError;
       if (isError) {
         this.#refs.img.hidden = true;

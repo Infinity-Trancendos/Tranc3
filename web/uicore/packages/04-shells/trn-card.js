@@ -62,6 +62,7 @@ export const CARD_SHELL_CSS = `
   justify-content: space-between;
   gap: 0.75rem;
 }
+.footer[hidden] { display: none; }
 /* Container-driven horizontal split ONLY when media slot is populated */
 @container trn-card (min-inline-size: 36rem) {
    .shell[data-has-media="true"] {

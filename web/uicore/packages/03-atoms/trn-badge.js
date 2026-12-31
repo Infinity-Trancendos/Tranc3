@@ -28,7 +28,7 @@ export const BADGE_CSS = `
    border: 1px solid var(--_border);
 }
 :host([tone="accent"]) .pill { border-color: var(--_gold); }
-:host([tone="inverted"]) .pill { background: var(--_text); color: var(--_surface); border-color: var(--_text);
+:host([tone="inverted"]) .pill { background: var(--_text); color: var(--_surface); border-color: var(--_text); }
 :host([tone="warn"]) .pill { border-style: dashed; border-width: 1.5px; }
 :host([tone="alert"]) .pill { border-style: double; border-width: 3px; }
 @media (prefers-contrast: more) {
