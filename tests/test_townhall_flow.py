@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,7 +68,12 @@ def test_ids_do_not_depend_on_line_numbers():
 
 
 def test_an_unwritable_log_is_reported_and_does_not_raise(tmp_path):
-    import worker
+    # Many services have a worker.py, so load this one by path under its own name.
+    spec = importlib.util.spec_from_file_location(
+        "townhall_enforcer_worker", ROOT / "workers" / "townhall-enforcer" / "worker.py"
+    )
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
 
     class EmptyBoard:
         def cards(self):
