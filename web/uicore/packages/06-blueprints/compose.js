@@ -41,6 +41,7 @@ export function composeBlueprint(node, data = {}) {
       })
       .join("");
 
-    const children = (node.children || []).map((c) => composeBlueprint(c, data)).join("");
+    const list = Array.isArray(node.children) ? node.children : [node.children ?? ""];
+    const children = list.map((c) => composeBlueprint(c, data)).join("");
     return `<${node.tag}${attrs}>${children}</${node.tag}>`;
 }

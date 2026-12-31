@@ -21,3 +21,8 @@ test("injected tags, blocked tags and event handlers are dropped", () => {
 test("text is escaped", () => {
   assert.equal(composeBlueprint({ tag: "p", children: ["<b>"] }), "<p>&lt;b&gt;</p>");
 });
+
+test("a single child that is not in a list is rendered, not a crash", () => {
+  assert.equal(composeBlueprint({ tag: "p", children: "x" }), "<p>x</p>");
+  assert.equal(composeBlueprint({ tag: "p", children: { tag: "b" } }), "<p><b></b></p>");
+});
