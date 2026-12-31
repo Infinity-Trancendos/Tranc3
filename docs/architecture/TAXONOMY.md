@@ -23,7 +23,7 @@ never been assembled:
 | Location | 43 |
 | Ability | 180 |
 | Component | 175 |
-| Module | 223 |
+| Module | 225 |
 | Nanoservice | 73 |
 | Job Description | 56 |
 | Power Up | 344 |

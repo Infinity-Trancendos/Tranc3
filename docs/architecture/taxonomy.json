@@ -564,6 +564,16 @@
                       "source": "web/src/contexts/ThemeContext.tsx"
                     },
                     {
+                      "name": "internalSecret.test",
+                      "kind": "module",
+                      "source": "web/src/dev/internalSecret.test.ts"
+                    },
+                    {
+                      "name": "internalSecret",
+                      "kind": "module",
+                      "source": "web/src/dev/internalSecret.ts"
+                    },
+                    {
                       "name": "useAnalytics",
                       "kind": "module",
                       "source": "web/src/hooks/useAnalytics.ts"
