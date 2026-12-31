@@ -3,7 +3,7 @@ import { Heart, RefreshCw, Send } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/resonate-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface EmpathyScore {
   empathy_score: number

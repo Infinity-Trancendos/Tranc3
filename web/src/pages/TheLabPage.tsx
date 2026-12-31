@@ -66,7 +66,7 @@ export default function TheLabPage() {
       const params = new URLSearchParams({ limit: '50', offset: '0' })
       if (query) params.set('q', query)
       if (langFilter) params.set('language', langFilter)
-      const resp = await fetch(`/lab/snippets?${params}`, { headers: { 'X-Internal-Secret': 'dev-secret' } })
+      const resp = await fetch(`/lab/snippets?${params}`, { headers: {} })
       if (resp.ok) {
         const body = await resp.json()
         setSnippets(body.snippets ?? [])
@@ -89,7 +89,7 @@ export default function TheLabPage() {
     try {
       const resp = await fetch(`/lab/snippets/${id}/run`, {
         method: 'POST',
-        headers: { 'X-Internal-Secret': 'dev-secret' },
+        headers: {},
       })
       if (resp.ok) {
         const body = await resp.json()
@@ -105,7 +105,7 @@ export default function TheLabPage() {
     try {
       const resp = await fetch('/lab/snippets', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Internal-Secret': 'dev-secret' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       })
       if (resp.ok) {

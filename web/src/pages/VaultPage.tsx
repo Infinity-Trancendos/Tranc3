@@ -3,7 +3,7 @@ import { Lock, RefreshCw, ShieldAlert, ShieldCheck, ScanLine } from 'lucide-reac
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const VAULT_API = '/vault'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Stats {
   total_secrets: number

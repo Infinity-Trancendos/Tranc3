@@ -3,7 +3,7 @@ import { Layers, RefreshCw, Play, Pause, Trash2 } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const HIVE_API = '/hive-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Pipeline {
   pipeline_id: string

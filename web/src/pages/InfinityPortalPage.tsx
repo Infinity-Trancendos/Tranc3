@@ -3,7 +3,7 @@ import { Shield, RefreshCw, Users, GitBranch, Activity } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/iportal-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface PortalStats {
   sessions: { active: number; total: number }

@@ -43,3 +43,15 @@
 | `tsconfig.json` | Keys: compilerOptions, include, exclude |
 | `vite.config.ts` | &lt;reference types="vitest/config" |
 | `vitest.shims.d.ts` | &lt;reference types="@vitest/browser-playwright" |
+
+## Internal service secret
+
+The pages do not send `X-Internal-Secret`. Start the dev server with the same
+`INTERNAL_SECRET` the services use, and it adds the header for requests made by the
+app itself on this machine (`src/dev/internalSecret.ts`):
+
+```bash
+INTERNAL_SECRET=<value> npm run dev
+```
+
+The production image serves static files only and does not proxy these services.

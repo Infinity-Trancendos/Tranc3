@@ -3,7 +3,7 @@ import { MessageSquare, RefreshCw, RotateCcw, CheckCircle, XCircle, Clock } from
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const SMS_API = '/sms-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface SmsMessage {
   id: number

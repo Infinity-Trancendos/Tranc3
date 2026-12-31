@@ -3,7 +3,7 @@ import { Settings2, RefreshCw, ChevronRight } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const CONFIG_API = '/config-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Namespace {
   name: string

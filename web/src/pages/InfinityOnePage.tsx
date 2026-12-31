@@ -3,8 +3,8 @@ import { Fingerprint, RefreshCw, Plus, Users } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/infinity-one-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface IdentitySummary {
   total_identities: number

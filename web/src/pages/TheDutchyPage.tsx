@@ -53,7 +53,7 @@ export default function TheDutchyPage() {
 
   useEffect(() => { trackPageView('/the-dutchy') }, [trackPageView])
 
-  const headers = { 'X-Internal-Secret': 'dev-secret' }
+  const headers = {}
 
   const loadFeeds = useCallback(async () => {
     try {

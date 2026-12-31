@@ -3,7 +3,7 @@ import { BookOpen, RefreshCw, ShieldCheck, ShieldAlert, Link } from 'lucide-reac
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const LEDGER_API = '/ledger'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface LedgerEntry {
   id: string

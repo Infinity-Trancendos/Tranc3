@@ -3,7 +3,7 @@ import { Database, RefreshCw, Trash2 } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const CACHE_API = '/cache-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface CacheKey {
   key: string

@@ -3,7 +3,7 @@ import { Globe, RefreshCw, Search } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const GEO_API = '/geo-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface GeoResult {
   ip: string

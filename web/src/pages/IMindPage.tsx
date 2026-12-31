@@ -3,7 +3,7 @@ import { Brain, RefreshCw, Send } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/imind-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface AnalysisResult {
   dominant_emotion: string

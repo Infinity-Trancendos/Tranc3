@@ -3,7 +3,7 @@ import { Globe, RefreshCw, FileText } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const CDN_API = '/cdn-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Asset {
   path: string

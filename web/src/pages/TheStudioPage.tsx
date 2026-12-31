@@ -3,8 +3,8 @@ import { Palette, RefreshCw, Plus, Clock } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/studio-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 const PROJECT_TYPES = ['music', 'visual', 'video', 'game', 'mixed', 'branding', 'interactive']
 
