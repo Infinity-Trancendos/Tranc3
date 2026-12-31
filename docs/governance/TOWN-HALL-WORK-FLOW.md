@@ -53,5 +53,6 @@ A pass runs every 15 minutes (`ENFORCE_INTERVAL_SECONDS`). Each is appended to
 
 - The evidence rule checks that evidence is written, not that it is true.
 - Anyone who can reach the board can **read** it: CranBania protects writes only.
-  Do not publish it at `/townhall` until a sign-in sits in front of it.
+  The compose file limits `/townhall` to `TOWNHALL_ALLOWED_CIDRS` (default: this
+  machine). Do not widen that until a sign-in sits in front of it.
 - The board is a single JSON file; back up its volume.

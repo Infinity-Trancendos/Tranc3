@@ -249,7 +249,36 @@ def guarded_spans(tree: ast.AST) -> list[tuple[int, int]]:
     return spans
 
 
-def scan_imports(ctx: Path) -> dict[str, list]:
+def supplied_packages(cfg: dict, df: Path | None) -> dict[str, Path]:
+    """What `COPY --from=<named context>` puts in the image, as {path under /app: source}."""
+    build = cfg.get("build")
+    named = build.get("additional_contexts") or {} if isinstance(build, dict) else {}
+    if not (named and df and df.is_file()):
+        return {}
+    found: dict[str, Path] = {}
+    for line in df.read_text(encoding="utf-8", errors="ignore").splitlines():
+        tokens = line.split()
+        if not tokens or tokens[0] != "COPY":
+            continue
+        source = next((t.split("=", 1)[1] for t in tokens if t.startswith("--from=")), None)
+        dest = tokens[-1]
+        if source in named and dest.startswith("/app/"):
+            found[dest[len("/app/") :].strip("/")] = (ROOT / named[source]).resolve()
+    return found
+
+
+def resolves_from(module: str, supplied: dict[str, Path]) -> bool:
+    """True when a supplied context really contains the module, not just its package."""
+    wanted = module.replace(".", "/")
+    for dest, source in supplied.items():
+        if wanted == dest or wanted.startswith(dest + "/"):
+            target = source / wanted[len(dest) :].lstrip("/")
+            if target.is_dir() or target.with_suffix(".py").is_file():
+                return True
+    return False
+
+
+def scan_imports(ctx: Path, supplied: dict[str, Path] | None = None) -> dict[str, list]:
     """Cross-boundary imports in a build context, split by whether they resolve."""
     out = {"unguarded": [], "guarded": [], "vendored": []}
     if ctx == ROOT:
@@ -275,7 +304,7 @@ def scan_imports(ctx: Path) -> dict[str, list]:
             for mod in mods:
                 top = mod.split(".")[0]
                 entry = f"{py.relative_to(ROOT)}:{node.lineno} {mod}"
-                if (ctx / top).is_dir():
+                if (ctx / top).is_dir() or resolves_from(mod, supplied or {}):
                     out["vendored"].append(entry)
                 elif any(a <= node.lineno <= b for a, b in spans):
                     out["guarded"].append(entry)
@@ -540,7 +569,7 @@ def review_service(
             "detail": f"compose routes {cp}, container binds {bp} via {bp_src}",
         }
 
-    imports = scan_imports(ctx) if ctx else {"unguarded": [], "guarded": [], "vendored": []}
+    imports = scan_imports(ctx, supplied_packages(cfg, df)) if ctx else {"unguarded": [], "guarded": [], "vendored": []}
     checks["imports_resolve"] = {
         "ok": not imports["unguarded"],
         "detail": (

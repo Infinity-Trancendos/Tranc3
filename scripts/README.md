@@ -276,6 +276,8 @@ _40 more not listed._
 | `compose_port` | function | `build_service_review.py` | The port compose actually routes traffic to. |
 | `bind_port` | function | `build_service_review.py` | The port the container binds, and where that was decided. |
 | `guarded_spans` | function | `build_service_review.py` |  |
+| `supplied_packages` | function | `build_service_review.py` | What `COPY --from=&lt;named context>` puts in the image, as {path under /app: source}. |
+| `resolves_from` | function | `build_service_review.py` | True when a supplied context really contains the module, not just its package. |
 | `scan_imports` | function | `build_service_review.py` | Cross-boundary imports in a build context, split by whether they resolve. |
 | `owned_ports` | function | `build_service_review.py` |  |
 | `scan_urls_all` | function | `build_service_review.py` | service -> live localhost defaults aimed at a sibling, via the real checker. |
@@ -322,10 +324,8 @@ _40 more not listed._
 | `canonical_packages` | function | `check_canonical_pin_governance.py` | Read CANONICAL out of the pin script without importing it. |
 | `re2_incompatibility` | function | `check_canonical_pin_governance.py` | The label of the first RE2-incompatible construct, or None. |
 | `SelectorError` | class | `check_canonical_pin_governance.py` | A Renovate selector this checker cannot evaluate honestly. |
-| `check_dependabot` | function | `check_canonical_pin_governance.py` |  |
-| `check_renovate` | function | `check_canonical_pin_governance.py` |  |
 
-_431 more not listed._
+_433 more not listed._
 
 ## Settings read from the environment
 
