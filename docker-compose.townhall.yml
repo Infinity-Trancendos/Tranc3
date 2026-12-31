@@ -1,0 +1,40 @@
+# The Town Hall on its own: the board and its enforcer, on one machine.
+# The production file needs every estate secret before it will start anything;
+# this one needs two. Reachable only from this computer.
+#
+#   export CRANBANIA_API_KEY=<long random string>
+#   export CRANBANIA_CRON_SECRET=<another one>
+#   docker compose -f docker-compose.townhall.yml up -d --build
+name: trancendos-townhall
+
+services:
+  cranbania:
+    build: workers/cranbania # git submodule: git submodule update --init workers/cranbania
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8071:8071"
+    environment:
+      PORT: "8071"
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      CRANBANIA_API_KEY: ${CRANBANIA_API_KEY:?required}
+      CRANBANIA_CRON_SECRET: ${CRANBANIA_CRON_SECRET:?required}
+    volumes:
+      - board:/app/data
+
+  townhall-enforcer:
+    build:
+      context: .
+      dockerfile: workers/townhall-enforcer/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - cranbania
+    environment:
+      CRANBANIA_URL: http://cranbania:8071
+      CRANBANIA_API_KEY: ${CRANBANIA_API_KEY:?required}
+    volumes:
+      - enforcement-log:/data
+
+volumes:
+  board:
+  enforcement-log:

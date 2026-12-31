@@ -13,14 +13,20 @@ register or failing service -> import -> backlog -> planning -> in progress -> r
 
 ## Start it
 
+On any one computer with Docker, from the repository folder:
+
 ```bash
-docker compose -f docker-compose.production.yml up -d cranbania townhall-enforcer
-CRANBANIA_API_KEY=<key> python scripts/townhall_import.py
+git submodule update --init workers/cranbania
+export CRANBANIA_API_KEY=$(openssl rand -hex 32)
+export CRANBANIA_CRON_SECRET=$(openssl rand -hex 32)
+docker compose -f docker-compose.townhall.yml up -d --build
+pip install pydantic pyyaml
+python scripts/townhall_import.py
 ```
 
-`CRANBANIA_API_KEY` and `CRANBANIA_CRON_SECRET` must be set in the environment.
-The import can be re-run at any time: it adds only what is new and never edits or
-deletes a card.
+The board is at http://localhost:8071. Keep the two values somewhere safe: the
+same ones are needed to start it again. The import can be re-run at any time: it
+adds only what is new and never edits or deletes a card.
 
 ## IDs
 
