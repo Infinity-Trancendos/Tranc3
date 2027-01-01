@@ -287,7 +287,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
         tokio::select! {
             // Outbound: relay messages from broadcast senders to this WS client
             Some(outbound) = rx.recv() => {
-                if sink.send(Message::Text(outbound)).await.is_err() {
+                if sink.send(Message::Text(outbound.into())).await.is_err() {
                     break;
                 }
             }
@@ -314,7 +314,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                     let err = build_msg("error", None,
                         json!({"error": "Rate limit exceeded. Max 60 msgs/60s."}),
                         &Uuid::new_v4().to_string());
-                    let _ = sink.send(Message::Text(err)).await;
+                    let _ = sink.send(Message::Text(err.into())).await;
                     continue;
                 }
 
@@ -325,7 +325,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                         let err = build_msg("error", None,
                             json!({"error": "Invalid JSON"}),
                             &Uuid::new_v4().to_string());
-                        let _ = sink.send(Message::Text(err)).await;
+                        let _ = sink.send(Message::Text(err.into())).await;
                         continue;
                     }
                 };
@@ -335,7 +335,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                 match ws_msg.kind.as_str() {
                     "ping" => {
                         let pong = build_msg("pong", None, Value::Null, &mid);
-                        let _ = sink.send(Message::Text(pong)).await;
+                        let _ = sink.send(Message::Text(pong.into())).await;
                     }
 
                     "subscribe" => {
@@ -344,15 +344,10 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                             let mut can_sub = true;
                             {
                                 let mut channels = state.channels.write().await;
-                                let entry = channels.entry(ch.clone()).or_insert_with(HashSet::new);
-                                if !my_channels.contains(&ch)
-                                    && channels.len() >= state.max_channels
-                                    && !channels.contains_key(&ch)
-                                {
-                                    can_sub = false;
-                                } else {
-                                    entry.insert(conn_id);
+                                if subscribe(&mut channels, &ch, conn_id.clone(), state.max_channels) {
                                     my_channels.insert(ch.clone());
+                                } else {
+                                    can_sub = false;
                                 }
                             }
                             let reply = if can_sub {
@@ -364,7 +359,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                                 build_msg("error", Some(&ch),
                                     json!({"error": "Channel limit reached"}), &mid)
                             };
-                            let _ = sink.send(Message::Text(reply)).await;
+                            let _ = sink.send(Message::Text(reply.into())).await;
                         }
                     }
 
@@ -382,7 +377,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                             }
                             my_channels.remove(&ch);
                             let reply = build_msg("unsubscribed", Some(&ch), Value::Null, &mid);
-                            let _ = sink.send(Message::Text(reply)).await;
+                            let _ = sink.send(Message::Text(reply.into())).await;
                         }
                     }
 
@@ -403,21 +398,21 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>, user_id: String)
                                     .await;
                             let ack = build_msg("delivered", Some(&ch),
                                 json!({"recipients": recipients}), &mid);
-                            let _ = sink.send(Message::Text(ack)).await;
+                            let _ = sink.send(Message::Text(ack.into())).await;
                         }
                     }
 
                     "channels" => {
                         let list: Vec<&str> = my_channels.iter().map(|s| s.as_str()).collect();
                         let reply = build_msg("channels", None, json!({"channels": list}), &mid);
-                        let _ = sink.send(Message::Text(reply)).await;
+                        let _ = sink.send(Message::Text(reply.into())).await;
                     }
 
                     _ => {
                         let err = build_msg("error", None,
                             json!({"error": format!("Unknown type '{}'", ws_msg.kind)}),
                             &mid);
-                        let _ = sink.send(Message::Text(err)).await;
+                        let _ = sink.send(Message::Text(err.into())).await;
                     }
                 }
             }
@@ -468,4 +463,33 @@ async fn main() {
 
     let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();
+}
+
+/// Add a connection to a channel, refusing a new channel once the limit is reached.
+fn subscribe(
+    channels: &mut std::collections::HashMap<String, HashSet<ConnId>>,
+    channel: &str,
+    conn: ConnId,
+    max_channels: usize,
+) -> bool {
+    if !channels.contains_key(channel) && channels.len() >= max_channels {
+        return false;
+    }
+    channels.entry(channel.to_string()).or_default().insert(conn);
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn channel_limit_refuses_new_channels_only() {
+        let mut channels = std::collections::HashMap::new();
+        let id = || ConnId::from(Uuid::new_v4());
+        assert!(subscribe(&mut channels, "a", id(), 1));
+        assert!(!subscribe(&mut channels, "b", id(), 1));
+        assert!(subscribe(&mut channels, "a", id(), 1));
+        assert_eq!(channels.len(), 1);
+    }
 }

@@ -21,3 +21,21 @@ const DUTCHY_API = API.replace(/:\d+$/, ':8061')
 const API = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000'
 const LAB_API = API.replace(/:\d+$/, ':8055')
 ```
+
+## workers/nexus-ws-rs/src/main.rs (replaced: channel limit never applied)
+
+```rust
+                            {
+                                let mut channels = state.channels.write().await;
+                                let entry = channels.entry(ch.clone()).or_insert_with(HashSet::new);
+                                if !my_channels.contains(&ch)
+                                    && channels.len() >= state.max_channels
+                                    && !channels.contains_key(&ch)
+                                {
+                                    can_sub = false;
+                                } else {
+                                    entry.insert(conn_id);
+                                    my_channels.insert(ch.clone());
+                                }
+                            }
+```
