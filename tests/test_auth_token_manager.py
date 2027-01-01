@@ -52,9 +52,7 @@ def test_create_access_token_missing_jwt_library():
 
     # Mock PyJWT missing
     with patch.dict(sys.modules, {"jwt": None}):
-        with pytest.raises(
-            RuntimeError, match="PyJWT must be installed for secure JWT encoding."
-        ):
+        with pytest.raises(RuntimeError, match="PyJWT must be installed for secure JWT encoding."):
             tokens.create_access_token("user1", "testuser", "secret")
 
 
@@ -63,7 +61,5 @@ def test_decode_access_token_missing_jwt_library():
 
     # Mock PyJWT missing
     with patch.dict(sys.modules, {"jwt": None}):
-        with pytest.raises(
-            RuntimeError, match="PyJWT must be installed for secure JWT decoding."
-        ):
+        with pytest.raises(RuntimeError, match="PyJWT must be installed for secure JWT decoding."):
             tokens.decode_access_token("token", "secret")

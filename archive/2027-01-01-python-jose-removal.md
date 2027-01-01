@@ -392,5 +392,5 @@ CVE-2024-23342
 ## docs/vault_security.md (example line replaced)
 
 ```python
-    infinity_void_secret="internal-dev-secret",
+    infinity_void_secret="<old placeholder, value not repeated>",
 ```
