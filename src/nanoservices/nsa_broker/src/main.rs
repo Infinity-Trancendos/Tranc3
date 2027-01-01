@@ -458,7 +458,15 @@ async fn serve_http(broker: Arc<NsaBroker>) -> io::Result<()> {
     info!("NSA Broker HTTP endpoint listening on {}", addr);
 
     loop {
-        let (stream, _) = listener.accept().await?;
+        // One failed connection (aborted, out of file handles) must not end the endpoint
+        let stream = match listener.accept().await {
+            Ok((stream, _)) => stream,
+            Err(err) => {
+                error!("HTTP accept error: {:?}", err);
+                tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+                continue;
+            }
+        };
         let broker = Arc::clone(&broker);
 
         tokio::spawn(async move {
