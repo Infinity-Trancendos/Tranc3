@@ -307,10 +307,10 @@ Everything else the estate has recorded as outstanding.
 | same monolith router via `api` in `docker-compose.uat.yml` — the standalone `turings-hub-service` worker is… | _unrouted_ | — | Partial | 2 | baseline (+1); no Location named — routing first (+1) | `docs/services/turings-hub/README.md:114` |
 | the `api` service in `docker-compose.development.yml` runs the monolith router — the standalone `vrar3d` wo… | VRAR3D | [pack](../solution-packs/vrar3d.md) | Partial | 1 | baseline (+1) | `docs/services/vrar3d/README.md:149` |
 | same monolith router via `api` in `docker-compose.uat.yml` — the standalone `vrar3d` worker is **not** in t… | VRAR3D | [pack](../solution-packs/vrar3d.md) | Partial | 1 | baseline (+1) | `docs/services/vrar3d/README.md:150` |
-| Shamir's Secret Sharing for multi-party key recovery | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:300` |
-| TPM 2.0 integration for platform-bound keys (available on most modern hardware) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:301` |
-| Secret scanning integration with GitHub Advanced Security (requires GitHub Enterprise) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:304` |
-| Automated compliance reporting (SOC 2, ISO 27001) (requires commercial tooling) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:305` |
+| Shamir's Secret Sharing for multi-party key recovery | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:302` |
+| TPM 2.0 integration for platform-bound keys (available on most modern hardware) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:303` |
+| Secret scanning integration with GitHub Advanced Security (requires GitHub Enterprise) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:306` |
+| Automated compliance reporting (SOC 2, ISO 27001) (requires commercial tooling) | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `docs/vault_security.md:307` |
 | `TelemetryMiddleware` — trace ID propagation, metrics collection | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `wiki-content/Architecture-ARCHITECTURE_UPDATE.md:375` |
 | `RateLimitMiddleware` — sliding window, tier multipliers, header injection | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `wiki-content/Architecture-ARCHITECTURE_UPDATE.md:376` |
 | `AuthMiddleware` — JWT validation, API key, public path whitelist | _unrouted_ | — | Open | 2 | baseline (+1); no Location named — routing first (+1) | `wiki-content/Architecture-ARCHITECTURE_UPDATE.md:377` |

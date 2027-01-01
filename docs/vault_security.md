@@ -63,12 +63,14 @@ Loads secrets from multiple sources with automatic memory zeroization. The conte
 
 **Usage:**
 ```python
+import os
+
 from Dimensionals.architecture.vault_security import VaultSecretLoader, SoftHSM2Provider
 
 loader = VaultSecretLoader(
     hsm_provider=SoftHSM2Provider(token="tranc3", pin=os.environ.get("SOFTHSM2_PIN")),
     infinity_void_url="http://infinity-void:8002",
-    infinity_void_secret="internal-dev-secret",
+    infinity_void_secret=os.environ["INTERNAL_SECRET"],
     lock_memory=True,
 )
 

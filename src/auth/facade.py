@@ -3,10 +3,10 @@ src/auth/facade.py — Unified auth facade for the Trancendos platform.
 
 Merges the two JWT implementations:
   • auth.py       — root-level, uses PyJWT (`import jwt`), bcrypt
-  • src/auth/tokens.py — uses python-jose, tier-aware claims
+  • src/auth/tokens.py — uses PyJWT, tier-aware claims
 
 This facade is the single import point going forward. Both underlying
-libraries are supported; jose takes priority when available.
+Both are supported.
 
 Workers and API routes should import from here:
     from src.auth.facade import (

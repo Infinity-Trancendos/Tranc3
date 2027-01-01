@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import json
 import os
 import secrets
 import time
@@ -155,15 +154,9 @@ def create_access_token(
         **(extra_claims or {}),
     }
 
-    try:
-        from jose import jwt
+    import jwt  # noqa: PLC0415 — required: never issue an unsigned token
 
-        return jwt.encode(claims, JWT_SECRET, algorithm=JWT_ALGORITHM)
-    except ImportError:
-        # Fallback: simple base64-encoded token (for development)
-        import base64
-
-        return base64.urlsafe_b64encode(json.dumps(claims).encode()).decode()
+    return jwt.encode(claims, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
 
 def create_refresh_token() -> str:
@@ -172,26 +165,13 @@ def create_refresh_token() -> str:
 
 
 def decode_access_token(token: str) -> dict[str, Any] | None:
-    """Decode and validate a JWT access token."""
+    """Decode and validate a JWT access token. Returns None if invalid/expired."""
+    import jwt  # noqa: PLC0415 — required: never accept an unsigned token
+
     try:
-        from jose import JWTError, jwt
-
-        try:
-            payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-            return payload
-        except JWTError:
-            return None
-    except ImportError:
-        # Fallback: decode base64 token
-        try:
-            import base64
-
-            payload = json.loads(base64.urlsafe_b64decode(token + "=="))
-            if payload.get("exp", 0) < time.time():
-                return None
-            return payload
-        except Exception:
-            return None
+        return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+    except jwt.PyJWTError:
+        return None
 
 
 # ── TOTP ───────────────────────────────────────────────────────────────────────

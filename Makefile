@@ -323,3 +323,6 @@ schematics:  ## Redraw the Location schematics from the code
 
 fleet-check:  ## Start every service and record which answer /health
 	python scripts/fleet_check.py
+
+preflight:  ## Run CI's repository checks locally before pushing
+	python3 scripts/preflight.py

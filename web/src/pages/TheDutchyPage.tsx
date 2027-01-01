@@ -8,8 +8,6 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { BarChart3, RefreshCw, Rss, TrendingUp, ExternalLink, Play } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000'
-const DUTCHY_API = API.replace(/:\d+$/, ':8061')
 
 const CATEGORY_COLORS: Record<string, string> = {
   tech:     'bg-blue-900/40 text-blue-300 border-blue-700',
@@ -103,10 +101,6 @@ export default function TheDutchyPage() {
 
   const scoreColor = (s: number) =>
     s >= 3 ? 'text-red-400' : s >= 1.5 ? 'text-yellow-400' : 'text-gray-500'
-
-  const parseTags = (raw: string): string[] => {
-    try { return JSON.parse(raw) } catch { return [] }
-  }
 
   return (
     <div className="p-6 max-w-6xl mx-auto">

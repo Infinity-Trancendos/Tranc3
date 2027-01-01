@@ -9,8 +9,6 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { FlaskConical, RefreshCw, Play, Plus, Search, X, CheckCircle, XCircle, Clock } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000'
-const LAB_API = API.replace(/:\d+$/, ':8055')
 
 const LANG_COLORS: Record<string, string> = {
   python3: 'bg-blue-900/40 text-blue-300 border-blue-700',

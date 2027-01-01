@@ -12,17 +12,17 @@ from Dimensionals.sanitize import sanitize_for_log
 logger = logging.getLogger(__name__)
 
 # Lazy imports for heavy crypto dependencies
-_jose = None
+_jwt = None
 
 
-def _get_jose():  # type: ignore[return]
-    """Lazily import and cache python-jose's jwt module."""
-    global _jose
-    if _jose is None:
-        from jose import jwt
+def _get_jwt():  # type: ignore[return]
+    """Lazily import and cache PyJWT."""
+    global _jwt
+    if _jwt is None:
+        import jwt
 
-        _jose = jwt
-    return _jose
+        _jwt = jwt
+    return _jwt
 
 
 class _BcryptContext:
@@ -55,7 +55,7 @@ def generate_jwt(
     expires_minutes: int = 60,
 ) -> str:
     """Generate a JWT token with expiry"""
-    jwt = _get_jose()
+    jwt = _get_jwt()
 
     key = secret_key or os.getenv("JWT_SECRET")
     if not key:
@@ -77,7 +77,7 @@ def verify_jwt(
     algorithm: str = "HS256",
 ) -> Dict[str, Any]:
     """Verify and decode a JWT token. Raises on invalid/expired."""
-    jwt = _get_jose()
+    jwt = _get_jwt()
 
     key = secret_key or os.getenv("JWT_SECRET")
     if not key:

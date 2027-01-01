@@ -104,10 +104,16 @@ def test_a_non_list_allowlist_is_refused():
     assert _shapes("jwt.decode(t, k, algorithms=algs)") == ["algorithms= is not a literal list"]
 
 
-def test_every_manifest_pinning_jose_is_listed_and_at_the_assessed_version():
-    """The entry names eight manifests; the census only covers one of them."""
-    assert cdp._declared_jose_versions() == []
-    assert len(cdp._SEC_020_MANIFESTS) == 8
+def test_python_jose_has_not_come_back():
+    assert cdp._banned_jose_pins() == []
+
+
+def test_a_returning_pin_is_caught(tmp_path):
+    (tmp_path / "requirements-worker.txt").write_text(
+        "PyJWT==2.15.0\npython-jose[cryptography]==3.5.0\n  ecdsa==0.19.2\n"
+    )
+    found = cdp._banned_jose_pins(tmp_path)
+    assert len(found) == 2, found
 
 
 def test_the_entry_cites_no_other_advisory_id():
