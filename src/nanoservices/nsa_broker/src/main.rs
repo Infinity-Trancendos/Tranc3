@@ -13,12 +13,13 @@
 
 use std::fs::OpenOptions;
 use std::io;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::Duration;
+use std::os::unix::fs::OpenOptionsExt;
+use std::sync::atomic::{AtomicU32, AtomicU64, AtomicU8, Ordering};
+use std::sync::Arc;
 
 use chrono::Utc;
 use dashmap::DashMap;
-use memmap2::{MmapMut, MmapOptions};
+use memmap2::{MmapOptions, MmapRaw};
 use parking_lot::Mutex;
 use serde::{Deserialize, Serialize};
 use tracing::{error, info, warn};
@@ -110,11 +111,19 @@ impl IpcMessage {
 /// Ring buffer slot header (lives in shared memory)
 #[repr(C)]
 struct SlotHeader {
-    occupied: AtomicBool,
+    /// One of the `SLOT_*` states. Only the side that moved the slot into
+    /// `SLOT_WRITING` or `SLOT_READING` may touch its payload.
+    state: AtomicU8,
     sequence: AtomicU64,
-    length: u32,
+    length: AtomicU32,
     _padding: u32,
 }
+
+// FREE and READY keep the byte values the earlier `occupied: bool` used.
+const SLOT_FREE: u8 = 0;
+const SLOT_READY: u8 = 1;
+const SLOT_WRITING: u8 = 2;
+const SLOT_READING: u8 = 3;
 
 const SLOT_HEADER_SIZE: usize = std::mem::size_of::<SlotHeader>();
 
@@ -125,7 +134,7 @@ const SLOT_HEADER_SIZE: usize = std::mem::size_of::<SlotHeader>();
 /// Manages a shared memory segment with ring buffer semantics
 pub struct ShmSegment {
     name: String,
-    mmap: MmapMut,
+    mmap: MmapRaw,
     slot_count: usize,
 }
 
@@ -140,11 +149,12 @@ impl ShmSegment {
             .write(true)
             .create(true)
             .truncate(true)
+            .mode(0o600) // messages are private to the broker's user
             .open(&shm_path)?;
 
         file.set_len(total_size as u64)?;
 
-        let mmap = unsafe { MmapOptions::new().map_mut(&file)? };
+        let mmap = MmapOptions::new().map_raw(&file)?;
 
         // Initialize all slot headers as unoccupied
         let segment = Self {
@@ -160,11 +170,10 @@ impl ShmSegment {
 
     fn initialize_slots(&self) {
         for i in 0..self.slot_count {
-            let offset = i * (SLOT_HEADER_SIZE + SLOT_SIZE);
             let header = self.slot_header(i);
-            header.occupied.store(false, Ordering::Release);
             header.sequence.store(0, Ordering::Release);
-            header.length = 0;
+            header.length.store(0, Ordering::Release);
+            header.state.store(SLOT_FREE, Ordering::Release);
         }
     }
 
@@ -173,8 +182,23 @@ impl ShmSegment {
     }
 
     fn slot_header(&self, index: usize) -> &SlotHeader {
+        assert!(index < self.slot_count);
         let offset = self.slot_offset(index);
+        // Every field is an atomic or never written, so a shared reference is sound.
         unsafe { &*(self.mmap.as_ptr().add(offset) as *const SlotHeader) }
+    }
+
+    fn payload_ptr(&self, index: usize) -> *mut u8 {
+        let offset = self.slot_offset(index) + SLOT_HEADER_SIZE;
+        unsafe { self.mmap.as_mut_ptr().add(offset) }
+    }
+
+    /// Move a slot from one state to another; false if someone else got there first.
+    fn claim(header: &SlotHeader, from: u8, to: u8) -> bool {
+        header
+            .state
+            .compare_exchange(from, to, Ordering::AcqRel, Ordering::Relaxed)
+            .is_ok()
     }
 
     /// Write a message to the next available slot
@@ -189,28 +213,19 @@ impl ShmSegment {
             ));
         }
 
-        // Find an unoccupied slot
+        // Claim a free slot, fill it, and only then publish it to readers
         for i in 0..self.slot_count {
-            let offset = self.slot_offset(i);
-            let header = unsafe {
-                &*(self.mmap.as_ptr().add(offset) as *const SlotHeader)
-            };
-
-            if !header.occupied.load(Ordering::Acquire) {
-                // Write header
-                let seq = header.sequence.fetch_add(1, Ordering::AcqRel);
-                header.length = encoded.len() as u32;
-                header.occupied.store(true, Ordering::Release);
-
-                // Write payload (after header)
-                let payload_offset = offset + SLOT_HEADER_SIZE;
-                unsafe {
-                    let dst = self.mmap.as_ptr().add(payload_offset) as *mut u8;
-                    std::ptr::copy_nonoverlapping(encoded.as_ptr(), dst, encoded.len());
-                }
-
-                return Ok(i);
+            let header = self.slot_header(i);
+            if !Self::claim(header, SLOT_FREE, SLOT_WRITING) {
+                continue;
             }
+            unsafe {
+                std::ptr::copy_nonoverlapping(encoded.as_ptr(), self.payload_ptr(i), encoded.len());
+            }
+            header.length.store(encoded.len() as u32, Ordering::Release);
+            header.sequence.fetch_add(1, Ordering::AcqRel);
+            header.state.store(SLOT_READY, Ordering::Release);
+            return Ok(i);
         }
 
         Err(io::Error::new(io::ErrorKind::WouldBlock, "All slots occupied"))
@@ -222,29 +237,25 @@ impl ShmSegment {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "Slot index out of range"));
         }
 
-        let offset = self.slot_offset(slot_index);
-        let header = unsafe {
-            &*(self.mmap.as_ptr().add(offset) as *const SlotHeader)
-        };
-
-        if !header.occupied.load(Ordering::Acquire) {
+        let header = self.slot_header(slot_index);
+        if !Self::claim(header, SLOT_READY, SLOT_READING) {
             return Ok(None);
         }
 
-        let length = header.length as usize;
+        let length = header.length.load(Ordering::Acquire) as usize;
         if length == 0 || length > SLOT_SIZE {
+            // Free a corrupt slot rather than leaving it occupied for ever
+            header.state.store(SLOT_FREE, Ordering::Release);
             return Ok(None);
         }
 
-        let payload_offset = offset + SLOT_HEADER_SIZE;
         let mut buf = vec![0u8; length];
         unsafe {
-            let src = self.mmap.as_ptr().add(payload_offset);
-            std::ptr::copy_nonoverlapping(src, buf.as_mut_ptr(), length);
+            std::ptr::copy_nonoverlapping(self.payload_ptr(slot_index), buf.as_mut_ptr(), length);
         }
 
         // Mark slot as available
-        header.occupied.store(false, Ordering::Release);
+        header.state.store(SLOT_FREE, Ordering::Release);
 
         let msg: IpcMessage = serde_json::from_slice(&buf)
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
@@ -255,7 +266,7 @@ impl ShmSegment {
     /// Get the number of occupied slots
     pub fn occupied_count(&self) -> usize {
         (0..self.slot_count)
-            .filter(|&i| self.slot_header(i).occupied.load(Ordering::Acquire))
+            .filter(|&i| self.slot_header(i).state.load(Ordering::Acquire) != SLOT_FREE)
             .count()
     }
 
@@ -273,8 +284,8 @@ pub struct NsaBroker {
     stats: Mutex<BrokerStats>,
 }
 
-#[derive(Debug, Default)]
-struct BrokerStats {
+#[derive(Debug, Default, Clone)]
+pub struct BrokerStats {
     total_messages_routed: u64,
     total_errors: u64,
     segments_created: u64,
@@ -299,6 +310,13 @@ impl NsaBroker {
     ) -> io::Result<ServiceId> {
         let id = ServiceId::new(name);
         let segment_name = format!("{}_seg", name.to_lowercase().replace('-', "_"));
+
+        if !self.segments.contains_key(&segment_name) && self.segments.len() >= MAX_SEGMENTS {
+            return Err(io::Error::new(
+                io::ErrorKind::Other,
+                format!("Segment limit reached ({MAX_SEGMENTS})"),
+            ));
+        }
 
         // Create dedicated SHM segment for this service
         let segment = ShmSegment::create(&segment_name, RING_BUFFER_SLOTS)?;
@@ -329,6 +347,16 @@ impl NsaBroker {
 
     /// Send a message from one service to another via shared memory
     pub fn send_message(&self, msg: &IpcMessage) -> io::Result<()> {
+        let result = self.deliver(msg);
+        let mut stats = self.stats.lock();
+        match &result {
+            Ok(()) => stats.total_messages_routed += 1,
+            Err(_) => stats.total_errors += 1,
+        }
+        result
+    }
+
+    fn deliver(&self, msg: &IpcMessage) -> io::Result<()> {
         // Find the target service's segment
         let target = self.registry.get(&msg.target);
         if target.is_none() {
@@ -352,10 +380,6 @@ impl NsaBroker {
 
         let segment = segment.unwrap();
         segment.write_message(msg)?;
-
-        let mut stats = self.stats.lock();
-        stats.total_messages_routed += 1;
-
         Ok(())
     }
 
@@ -369,8 +393,8 @@ impl NsaBroker {
             ));
         }
 
-        let segment_name = &target.unwrap().shm_segment;
-        let segment = self.segments.get(segment_name);
+        let segment_name = target.unwrap().shm_segment.clone();
+        let segment = self.segments.get(&segment_name);
         if segment.is_none() {
             return Err(io::Error::new(
                 io::ErrorKind::NotFound,
@@ -418,87 +442,91 @@ impl NsaBroker {
 // HTTP Management Endpoint
 // ─────────────────────────────────────────────────────────────────────────────
 
-async fn serve_http(broker: &NsaBroker) -> io::Result<()> {
-    use http_body_util::Full;
-    use hyper::body::Bytes;
+async fn serve_http(broker: Arc<NsaBroker>) -> io::Result<()> {
     use hyper::server::conn::http1;
     use hyper::service::service_fn;
-    use hyper::{Request, Response};
-    use std::convert::Infallible;
-    use std::net::SocketAddr;
+    use hyper_util::rt::TokioIo;
+    use std::net::{IpAddr, SocketAddr};
+    use tokio::net::TcpListener;
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], HTTP_PORT));
-    let listener = hyper::util::rt::TokioTcpListener::bind(addr).await?;
+    // NSA_HTTP_PORT is already set by flux/base/configmaps.yaml
+    let host: IpAddr = env_or("NSA_HTTP_HOST", IpAddr::from([0, 0, 0, 0]))?;
+    let port: u16 = env_or("NSA_HTTP_PORT", HTTP_PORT)?;
+    let addr = SocketAddr::new(host, port);
+    let listener = TcpListener::bind(addr).await?;
 
     info!("NSA Broker HTTP endpoint listening on {}", addr);
 
     loop {
         let (stream, _) = listener.accept().await?;
-        let broker_services = broker.list_services();
-        let broker_stats = broker.get_stats();
-        let broker_healthy = broker.health_check();
-
-        let service = service_fn(move |req: Request<hyper::body::Incoming>| {
-            let services = broker_services.clone();
-            let stats = broker_stats.clone();
-            let healthy = broker_healthy;
-
-            async move {
-                let path = req.uri().path();
-                let response = match path {
-                    "/health" => {
-                        let body = serde_json::json!({
-                            "status": if healthy { "healthy" } else { "degraded" },
-                            "timestamp": Utc::now().to_rfc3339(),
-                        });
-                        Response::builder()
-                            .status(if healthy { 200 } else { 503 })
-                            .header("content-type", "application/json")
-                            .body(Full::new(Bytes::from(serde_json::to_vec(&body).unwrap())))
-                            .unwrap()
-                    }
-                    "/services" => {
-                        let body = serde_json::json!({
-                            "services": services,
-                            "count": services.len(),
-                        });
-                        Response::builder()
-                            .status(200)
-                            .header("content-type", "application/json")
-                            .body(Full::new(Bytes::from(serde_json::to_vec(&body).unwrap())))
-                            .unwrap()
-                    }
-                    "/stats" => {
-                        let body = serde_json::json!({
-                            "messages_routed": stats.total_messages_routed,
-                            "total_errors": stats.total_errors,
-                            "segments_created": stats.segments_created,
-                            "services_registered": stats.services_registered,
-                        });
-                        Response::builder()
-                            .status(200)
-                            .header("content-type", "application/json")
-                            .body(Full::new(Bytes::from(serde_json::to_vec(&body).unwrap())))
-                            .unwrap()
-                    }
-                    _ => Response::builder()
-                        .status(404)
-                        .body(Full::new(Bytes::from("Not Found")))
-                        .unwrap(),
-                };
-                Ok::<_, Infallible>(response)
-            }
-        });
+        let broker = Arc::clone(&broker);
 
         tokio::spawn(async move {
+            // Answered per request, so a kept-alive connection never sees stale data
+            let service = service_fn(move |req: hyper::Request<hyper::body::Incoming>| {
+                let response = respond(&broker, req.uri().path());
+                async move { Ok::<_, std::convert::Infallible>(response) }
+            });
             if let Err(err) = http1::Builder::new()
-                .serve_connection(stream, service)
+                .serve_connection(TokioIo::new(stream), service)
                 .await
             {
                 error!("HTTP connection error: {:?}", err);
             }
         });
     }
+}
+
+/// Read a setting from the environment; a value that does not parse is an error.
+fn env_or<T: std::str::FromStr>(name: &str, default: T) -> io::Result<T> {
+    match std::env::var(name) {
+        Ok(raw) => raw.parse().map_err(|_| {
+            io::Error::new(io::ErrorKind::InvalidInput, format!("{name} is not valid: {raw}"))
+        }),
+        Err(_) => Ok(default),
+    }
+}
+
+/// Build the response for one management request.
+fn respond(
+    broker: &NsaBroker,
+    path: &str,
+) -> hyper::Response<http_body_util::Full<hyper::body::Bytes>> {
+    use http_body_util::Full;
+    use hyper::body::Bytes;
+    use hyper::Response;
+
+    let (status, body) = match path {
+        "/health" => {
+            let healthy = broker.health_check();
+            let body = serde_json::json!({
+                "status": if healthy { "healthy" } else { "degraded" },
+                "timestamp": Utc::now().to_rfc3339(),
+            });
+            (if healthy { 200 } else { 503 }, body)
+        }
+        "/services" => {
+            let services = broker.list_services();
+            (200, serde_json::json!({ "count": services.len(), "services": services }))
+        }
+        "/stats" => {
+            let stats = broker.get_stats();
+            let body = serde_json::json!({
+                "messages_routed": stats.total_messages_routed,
+                "total_errors": stats.total_errors,
+                "segments_created": stats.segments_created,
+                "services_registered": stats.services_registered,
+            });
+            (200, body)
+        }
+        _ => (404, serde_json::json!({ "error": "Not Found" })),
+    };
+
+    Response::builder()
+        .status(status)
+        .header("content-type", "application/json")
+        .body(Full::new(Bytes::from(body.to_string())))
+        .expect("static status and header are always valid")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -526,5 +554,88 @@ async fn main() -> io::Result<()> {
 
     info!("Built-in services registered. Starting HTTP endpoint...");
 
-    serve_http(&broker).await
+    serve_http(Arc::new(broker)).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{Duration, Instant};
+
+    /// A broker with one service under a unique name, removed from /dev/shm on drop.
+    struct Fixture {
+        broker: Arc<NsaBroker>,
+        id: ServiceId,
+        name: String,
+    }
+
+    impl Fixture {
+        fn new() -> Self {
+            let name = format!("t{}", Uuid::new_v4().simple());
+            let broker = Arc::new(NsaBroker::new());
+            let id = broker.register_service(&name, 5, 1).unwrap();
+            Self { broker, id, name }
+        }
+
+        fn message(&self, payload: &str) -> IpcMessage {
+            IpcMessage::new(ServiceId::new("sender"), self.id.clone(), "test", payload)
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_file(format!("{SHM_DIR}/{SHM_PREFIX}{}_seg", self.name));
+        }
+    }
+
+    #[test]
+    fn full_segment_rejects_then_recovers() {
+        let f = Fixture::new();
+        for _ in 0..RING_BUFFER_SLOTS {
+            f.broker.send_message(&f.message("x")).unwrap();
+        }
+        let err = f.broker.send_message(&f.message("x")).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::WouldBlock);
+        assert_eq!(f.broker.get_stats().total_errors, 1);
+        assert!(!f.broker.health_check());
+        assert!(f.broker.read_message(&f.id).unwrap().is_some());
+        f.broker.send_message(&f.message("y")).unwrap();
+    }
+
+    #[test]
+    fn concurrent_writers_and_readers_lose_and_duplicate_nothing() {
+        let f = Fixture::new();
+        let total = 4 * 500;
+        let seen = Mutex::new(std::collections::HashSet::new());
+        let deadline = Instant::now() + Duration::from_secs(30);
+
+        std::thread::scope(|scope| {
+            for w in 0..4 {
+                let f = &f;
+                scope.spawn(move || {
+                    for n in 0..500 {
+                        let msg = f.message(&format!("{w}-{n}"));
+                        while let Err(err) = f.broker.send_message(&msg) {
+                            assert_eq!(err.kind(), io::ErrorKind::WouldBlock, "{err}");
+                            assert!(Instant::now() < deadline, "writer timed out");
+                            std::thread::yield_now();
+                        }
+                    }
+                });
+            }
+            for _ in 0..4 {
+                scope.spawn(|| {
+                    while seen.lock().len() < total {
+                        assert!(Instant::now() < deadline, "reader timed out");
+                        match f.broker.read_message(&f.id).unwrap() {
+                            Some(msg) => assert!(seen.lock().insert(msg.payload), "duplicate"),
+                            None => std::thread::yield_now(),
+                        }
+                    }
+                });
+            }
+        });
+
+        assert_eq!(seen.lock().len(), total);
+    }
 }

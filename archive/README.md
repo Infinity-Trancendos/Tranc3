@@ -19,3 +19,4 @@ Do not add new files here. Do not extend archived files.
 - [`2027-01-01-python-jose-removal.md`](2027-01-01-python-jose-removal.md)
 - [`2027-01-01-unused-web-lines.md`](2027-01-01-unused-web-lines.md)
 - [`2027-01-01-written-in-secrets.md`](2027-01-01-written-in-secrets.md)
+- [`2027-01-01-nsa-broker-original.md`](2027-01-01-nsa-broker-original.md)
