@@ -122,14 +122,14 @@ def new_since_last(domain: str, found: list[str], state: Path) -> list[str]:
         previous = set(seen.get(domain, []))
         seen[domain] = sorted(previous | set(found))
         # Write beside the file and swap it in, so a crash cannot leave half a history.
-        with tempfile.NamedTemporaryFile(
-            "w", encoding="utf-8", dir=state.parent, suffix=".tmp", delete=False
-        ) as partial:
-            json.dump(seen, partial, indent=2)
+        handle, name = tempfile.mkstemp(dir=state.parent, suffix=".tmp")
+        partial = Path(name)
         try:
-            Path(partial.name).replace(state)
+            with open(handle, "w", encoding="utf-8") as out:
+                json.dump(seen, out, indent=2)
+            partial.replace(state)
         finally:
-            Path(partial.name).unlink(missing_ok=True)
+            partial.unlink(missing_ok=True)
     return sorted(set(found) - previous)
 
 

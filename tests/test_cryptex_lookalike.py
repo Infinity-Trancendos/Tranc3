@@ -84,3 +84,13 @@ def test_parallel_writers_lose_nothing(tmp_path):
     assert sorted(x for batch in fresh for x in batch) == sorted(names)
     assert json.loads(state.read_text())["d.com"] == sorted(names)
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_a_write_that_fails_partway_leaves_nothing_behind(monkeypatch, tmp_path):
+    def fail(*_, **__):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(lookalike.json, "dump", fail)
+    with pytest.raises(OSError):
+        lookalike.new_since_last("example.com", ["exmple.com"], tmp_path / "seen.json")
+    assert not list(tmp_path.glob("*.tmp"))
