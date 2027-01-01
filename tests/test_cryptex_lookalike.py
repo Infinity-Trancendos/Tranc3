@@ -43,3 +43,17 @@ def test_watch_stays_off_until_domains_are_set(monkeypatch):
 def test_nothing_owned_is_not_a_clean_result(monkeypatch):
     monkeypatch.delenv("CRYPTEX_OWNED_DOMAINS", raising=False)
     assert lookalike.main([]) == 2
+
+
+def test_a_failed_write_keeps_the_old_history(monkeypatch, tmp_path):
+    state = tmp_path / "seen.json"
+    lookalike.new_since_last("example.com", ["exmple.com"], state)
+    before = state.read_text()
+
+    def fail(*_):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(lookalike.Path, "replace", fail)
+    with pytest.raises(OSError):
+        lookalike.new_since_last("example.com", ["examp1e.com"], state)
+    assert state.read_text() == before

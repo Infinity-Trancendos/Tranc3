@@ -82,7 +82,10 @@ def new_since_last(domain: str, found: list[str], state: Path) -> list[str]:
     previous = set(seen.get(domain, []))
     seen[domain] = sorted(previous | set(found))
     state.parent.mkdir(parents=True, exist_ok=True)
-    state.write_text(json.dumps(seen, indent=2), encoding="utf-8")
+    # Write beside the file and swap it in, so a crash cannot leave half a history.
+    partial = state.with_suffix(".tmp")
+    partial.write_text(json.dumps(seen, indent=2), encoding="utf-8")
+    partial.replace(state)
     return sorted(set(found) - previous)
 
 
