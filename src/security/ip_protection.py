@@ -173,7 +173,11 @@ class AbuseDetector:
                 violations.append({"type": "model_extraction", "pattern": pattern.pattern[:40]})
 
         if violations:
-            logger.warning(f"IP_PROTECTION: Violations from user {user_id}: {violations}")
+            logger.warning(
+                "IP_PROTECTION: Violations from user %s: %s",
+                sanitize_for_log(user_id),
+                sanitize_for_log(violations),
+            )
             return {
                 "allowed": False,
                 "violations": violations,

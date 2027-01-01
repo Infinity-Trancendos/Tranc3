@@ -540,8 +540,8 @@ async def update_user_role(
 
     logger.info(
         "role_updated: user_id=%s new_role=%s by=%s",
-        user_id,
-        role,
+        sanitize_for_log(user_id),
+        sanitize_for_log(role),
         sanitize_for_log(current_user.get("username", "unknown")),
     )
 
