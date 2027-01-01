@@ -440,8 +440,8 @@ class MinIOStorageProvider(SmartStorageProvider):
     def __init__(
         self,
         endpoint: str = "localhost:9000",
-        access_key: str = "minioadmin",
-        secret_key: str = "minioadmin",
+        access_key: str = "",
+        secret_key: str = "",
         bucket: str = "tranc3",
         secure: bool = False,
     ):
@@ -1934,12 +1934,19 @@ def create_smart_storage(
             dataset_prefix=kwargs.get("zfs_dataset", "tranc3"),
             mount_root=kwargs.get("zfs_mount", os.getenv("ZFS_MOUNT_ROOT")),
         )
-        minio_provider = MinIOStorageProvider(
-            endpoint=kwargs.get("minio_endpoint", os.getenv("MINIO_ENDPOINT", "localhost:9000")),
-            access_key=kwargs.get("minio_access_key", os.getenv("MINIO_ACCESS_KEY", "minioadmin")),
-            secret_key=kwargs.get("minio_secret_key", os.getenv("MINIO_SECRET_KEY", "minioadmin")),
-            bucket=kwargs.get("minio_bucket", os.getenv("MINIO_BUCKET", "tranc3")),
-        )
+        access = kwargs.get("minio_access_key", os.getenv("MINIO_ACCESS_KEY", ""))
+        secret = kwargs.get("minio_secret_key", os.getenv("MINIO_SECRET_KEY", ""))
+        if access and secret:
+            minio_provider = MinIOStorageProvider(
+                endpoint=kwargs.get(
+                    "minio_endpoint", os.getenv("MINIO_ENDPOINT", "localhost:9000")
+                ),
+                access_key=access,
+                secret_key=secret,
+                bucket=kwargs.get("minio_bucket", os.getenv("MINIO_BUCKET", "tranc3")),
+            )
+        else:
+            logger.warning("MinIO is off: set MINIO_ACCESS_KEY and MINIO_SECRET_KEY")
 
     # Ceph available in all modes if configured
     ceph_endpoint = kwargs.get("ceph_endpoint", os.getenv("CEPH_ENDPOINT", ""))

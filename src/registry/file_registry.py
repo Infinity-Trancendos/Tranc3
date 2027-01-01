@@ -18,7 +18,12 @@ from Dimensionals.sanitize import sanitize_for_log
 logger = logging.getLogger(__name__)
 
 # Registry signing key — used to detect tampering
-_REGISTRY_KEY = os.getenv("REGISTRY_SIGNING_KEY", os.getenv("SECRET_KEY", "tranc3-registry-key"))
+def _registry_key() -> str:
+    """The signing key. There is no built-in value: a published key signs nothing."""
+    key = os.getenv("REGISTRY_SIGNING_KEY") or os.getenv("SECRET_KEY")
+    if not key:
+        raise RuntimeError("Set REGISTRY_SIGNING_KEY or SECRET_KEY to sign registry entries.")
+    return key
 
 
 @dataclass
@@ -453,7 +458,7 @@ class FileRegistry:
 
     def sign(self, sha256: str, fid: str, version: str) -> str:
         msg = f"{sha256}:{fid}:{version}".encode()
-        return hmac.new(_REGISTRY_KEY.encode(), msg, hashlib.sha256).hexdigest()
+        return hmac.new(_registry_key().encode(), msg, hashlib.sha256).hexdigest()
 
     def verify(self, fid: str) -> Dict:
         record = self.records.get(fid)

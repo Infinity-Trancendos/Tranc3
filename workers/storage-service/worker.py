@@ -84,10 +84,15 @@ def _ensure_parent(path: str | os.PathLike[str]) -> Path:
 
 
 MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT", "http://minio:9000")
-MINIO_ACCESS_KEY = os.environ.get("MINIO_ROOT_USER", "minioadmin")
-MINIO_SECRET_KEY = os.environ.get("MINIO_ROOT_PASSWORD", "minioadmin")
+MINIO_ACCESS_KEY = os.environ.get("MINIO_ROOT_USER", "")
+MINIO_SECRET_KEY = os.environ.get("MINIO_ROOT_PASSWORD", "")
 MINIO_BUCKET = os.environ.get("MINIO_DEFAULT_BUCKET", "trancendos")
 MINIO_ENABLED = os.environ.get("STORAGE_MINIO", "1") == "1"
+
+if MINIO_ENABLED and (not MINIO_ACCESS_KEY or MINIO_SECRET_KEY in ("", "minioadmin")):
+    raise RuntimeError(
+        "Set MINIO_ROOT_USER and MINIO_ROOT_PASSWORD (not the MinIO default), or STORAGE_MINIO=0."
+    )
 
 IPFS_API = os.environ.get("IPFS_API_URL", "http://ipfs:5001")
 IPFS_ENABLED = os.environ.get("STORAGE_IPFS", "1") == "1"

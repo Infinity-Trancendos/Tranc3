@@ -12,7 +12,9 @@ import os
 import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-SECRET = os.getenv("ICEBOX_SECRET", "change-me")
+SECRET = os.getenv("ICEBOX_SECRET", "")
+if not SECRET or SECRET.startswith("change-me"):
+    raise SystemExit("Set ICEBOX_SECRET to a long random value before starting The Ice Box.")
 PORT = int(os.getenv("ICEBOX_PORT", "8090"))
 DATA_DIR = "/app/data"
 os.makedirs(DATA_DIR, exist_ok=True)

@@ -15,7 +15,12 @@ from Dimensionals.sanitize import sanitize_for_log
 
 logger = logging.getLogger(__name__)
 
-_IP_KEY = os.getenv("IP_PROTECTION_KEY", os.getenv("SECRET_KEY", "tranc3-ip-key"))
+def _ip_key() -> str:
+    """The protection key. There is no built-in value: a published key protects nothing."""
+    key = os.getenv("IP_PROTECTION_KEY") or os.getenv("SECRET_KEY")
+    if not key:
+        raise RuntimeError("Set IP_PROTECTION_KEY or SECRET_KEY to use IP protection.")
+    return key
 
 
 # ── Copyright Header Validator ────────────────────────────────────────────────
@@ -48,7 +53,7 @@ def validate_file_header(content: str, path: str) -> bool:
 
 def fingerprint_request(ip: str, user_agent: str, user_id: str) -> str:
     """Create a unique fingerprint for a request to detect scraping/cloning."""
-    raw = f"{ip}:{user_agent}:{user_id}:{_IP_KEY}"
+    raw = f"{ip}:{user_agent}:{user_id}:{_ip_key()}"
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
 
 
@@ -201,8 +206,9 @@ class ResponseWatermarker:
     _ZWJ = "\u200d"  # Zero Width Joiner = 1
     _ZWNJ = "\u200c"  # Zero Width Non-Joiner = 0
 
-    def __init__(self):
-        self._key = _IP_KEY[:16].encode()
+    @property
+    def _key(self) -> bytes:
+        return _ip_key()[:16].encode()
 
     def _encode_bits(self, data: str) -> str:
         """Encode string as zero-width character sequence."""

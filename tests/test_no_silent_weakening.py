@@ -20,19 +20,6 @@ _DEFAULT = re.compile(
     r"""\s*(?:os\.getenv\(\s*["'][A-Z0-9_]+["']\s*,\s*)?["'][^"']+["']"""
 )
 
-# Found 2027-01-01 and not yet fixed. Remove entries as they are fixed; never add one.
-KNOWN = {
-    ("Dimensionals/architecture/oci_adaptive_provider.py", "MINIO_ACCESS_KEY"),
-    ("Dimensionals/architecture/oci_adaptive_provider.py", "MINIO_SECRET_KEY"),
-    ("Dimensionals/architecture/smart_storage.py", "MINIO_ACCESS_KEY"),
-    ("Dimensionals/architecture/smart_storage.py", "MINIO_SECRET_KEY"),
-    ("deploy/cuckoo/init.py", "ICEBOX_SECRET"),
-    ("src/registry/file_registry.py", "REGISTRY_SIGNING_KEY"),
-    ("src/security/ip_protection.py", "IP_PROTECTION_KEY"),
-    ("workers/analytics-service/worker.py", "MINIO_ROOT_PASSWORD"),
-    ("workers/storage-service/config.py", "MINIO_ROOT_PASSWORD"),
-    ("workers/storage-service/worker.py", "MINIO_ROOT_PASSWORD"),
-}
 # Not a secret: "textbelt" is the provider's published free-tier key.
 PUBLIC = {("workers/sms-service/worker.py", "TEXTBELT_KEY")}
 
@@ -53,12 +40,31 @@ def _found() -> set[tuple[str, str]]:
     return hits
 
 
-def test_no_new_written_in_secret_defaults():
-    assert _found() - KNOWN - PUBLIC == set()
+def test_no_written_in_secret_defaults():
+    assert _found() - PUBLIC == set()
 
 
-def test_fixed_defaults_are_removed_from_the_known_list():
-    assert KNOWN - _found() == set()
+def test_signing_refuses_to_run_without_a_key(monkeypatch):
+    from src.registry.file_registry import registry
+    from src.security.ip_protection import fingerprint_request
+
+    for name in ("REGISTRY_SIGNING_KEY", "IP_PROTECTION_KEY", "SECRET_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(RuntimeError, match="REGISTRY_SIGNING_KEY"):
+        registry.sign("0" * 64, "fid", "1")
+    with pytest.raises(RuntimeError, match="IP_PROTECTION_KEY"):
+        fingerprint_request("127.0.0.1", "agent", "user")
+
+
+@pytest.mark.parametrize("password", ["", "minioadmin"])
+def test_storage_service_will_not_start_on_a_default_password(monkeypatch, password):
+    monkeypatch.setenv("STORAGE_MINIO", "1")
+    monkeypatch.setenv("MINIO_ROOT_USER", "someone")
+    monkeypatch.setenv("MINIO_ROOT_PASSWORD", password)
+    path = ROOT / "workers" / "storage-service" / "config.py"
+    spec = importlib.util.spec_from_file_location("storage_config_under_test", path)
+    with pytest.raises(RuntimeError, match="MINIO_ROOT_PASSWORD"):
+        spec.loader.exec_module(importlib.util.module_from_spec(spec))
 
 
 @pytest.fixture

@@ -360,6 +360,10 @@ services:
     container_name: tranc3-storage-service
     environment:
       WORKER_PORT: "8020"
+      # No MinIO server in this file, so it is off unless you point at one.
+      STORAGE_MINIO: "${STORAGE_MINIO:-0}"
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-}"
     ports:
       - "8020:8020"
     volumes:
