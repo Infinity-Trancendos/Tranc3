@@ -1,3 +1,7 @@
+import json
+import socket
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 from src.cryptex import lookalike
@@ -58,3 +62,25 @@ def test_a_failed_write_keeps_the_old_history(monkeypatch, tmp_path):
     with pytest.raises(OSError):
         lookalike.new_since_last("example.com", ["examp1e.com"], state)
     assert state.read_text() == before
+
+
+@pytest.mark.parametrize("code", [socket.EAI_AGAIN, socket.EAI_FAIL])
+def test_a_failed_lookup_is_not_reported_as_clean(monkeypatch, code):
+    def broken(*_):
+        raise socket.gaierror(code, "dns trouble")
+
+    monkeypatch.setattr(lookalike.socket, "getaddrinfo", broken)
+    monkeypatch.setenv("CRYPTEX_OWNED_DOMAINS", "example.com")
+    with pytest.raises(OSError):
+        lookalike.scan("example.com")
+    assert lookalike.main(["example.com"]) == 2
+
+
+def test_parallel_writers_lose_nothing(tmp_path):
+    state = tmp_path / "seen.json"
+    names = [f"name{i}.com" for i in range(40)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fresh = list(pool.map(lambda n: lookalike.new_since_last("d.com", [n], state), names))
+    assert sorted(x for batch in fresh for x in batch) == sorted(names)
+    assert json.loads(state.read_text())["d.com"] == sorted(names)
+    assert not list(tmp_path.glob("*.tmp"))

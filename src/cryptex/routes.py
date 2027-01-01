@@ -81,6 +81,8 @@ async def lookalikes(domain: str = Query(...), _admin: None = Depends(_require_a
         raise HTTPException(status_code=403, detail="domain_not_owned") from None
     except ValueError:
         raise HTTPException(status_code=400, detail="not_a_domain") from None
+    except OSError:
+        raise HTTPException(status_code=503, detail="dns_unavailable") from None
     return {"domain": domain, "lookalikes": found}
 
 

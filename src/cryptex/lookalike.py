@@ -12,9 +12,16 @@ import logging
 import os
 import socket
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterator
+
+try:
+    import fcntl
+except ImportError:  # Windows: one process per machine is assumed there
+    fcntl = None
 
 _NEIGHBOURS = {
     "a": "qs",
@@ -36,7 +43,7 @@ _SUFFIXES = ("com", "co", "net", "org", "io", "app", "uk", "co.uk")
 
 Resolver = Callable[[str], bool]
 logger = logging.getLogger(__name__)
-_watch_task: asyncio.Task | None = None
+_watch: dict[str, asyncio.Task] = {}
 
 
 def owned_domains() -> set[str]:
@@ -66,11 +73,19 @@ def variants(domain: str) -> list[str]:
     return sorted(found)
 
 
+_NO_SUCH_NAME = {socket.EAI_NONAME, getattr(socket, "EAI_NODATA", socket.EAI_NONAME)}
+
+
 def resolves(domain: str) -> bool:
+    """True or False only when DNS gave an answer; a failed lookup raises OSError."""
     try:
         socket.getaddrinfo(domain, None)
-    except (OSError, UnicodeError):
+    except UnicodeError:  # not a name that could be registered
         return False
+    except socket.gaierror as exc:
+        if exc.errno in _NO_SUCH_NAME:
+            return False
+        raise
     return True
 
 
@@ -86,19 +101,35 @@ def scan(domain: str, resolver: Resolver = resolves) -> list[str]:
         ]
 
 
+@contextmanager
+def _locked(path: Path) -> Iterator[None]:
+    """Hold an exclusive lock shared by every process on this machine."""
+    with path.open("a") as handle:
+        if fcntl:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def new_since_last(domain: str, found: list[str], state: Path) -> list[str]:
     """Record this run and return the names not seen before."""
-    try:
-        seen = json.loads(state.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        seen = {}
-    previous = set(seen.get(domain, []))
-    seen[domain] = sorted(previous | set(found))
     state.parent.mkdir(parents=True, exist_ok=True)
-    # Write beside the file and swap it in, so a crash cannot leave half a history.
-    partial = state.with_suffix(".tmp")
-    partial.write_text(json.dumps(seen, indent=2), encoding="utf-8")
-    partial.replace(state)
+    # The app runs several processes, each with its own watch: one at a time here.
+    with _locked(state.with_suffix(".lock")):
+        try:
+            seen = json.loads(state.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            seen = {}
+        previous = set(seen.get(domain, []))
+        seen[domain] = sorted(previous | set(found))
+        # Write beside the file and swap it in, so a crash cannot leave half a history.
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=state.parent, suffix=".tmp", delete=False
+        ) as partial:
+            json.dump(seen, partial, indent=2)
+        try:
+            Path(partial.name).replace(state)
+        finally:
+            Path(partial.name).unlink(missing_ok=True)
     return sorted(set(found) - previous)
 
 
@@ -138,11 +169,11 @@ async def _watch_loop(interval: float) -> None:
 
 def start_watch(interval: float = 86400) -> bool:
     """Start the daily watch. Does nothing until CRYPTEX_OWNED_DOMAINS is set."""
-    global _watch_task
     if not owned_domains():
         return False
-    if _watch_task is None or _watch_task.done():
-        _watch_task = asyncio.create_task(_watch_loop(interval))
+    task = _watch.get("task")
+    if task is None or task.done():
+        _watch["task"] = asyncio.create_task(_watch_loop(interval))
     return True
 
 
@@ -157,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     for domain in domains:
         try:
             if not resolves(domain):
-                print(f"{domain}: does not resolve, so DNS may be down; not checked")
+                print(f"{domain}: does not resolve; not checked")
                 return 2
             fresh = new_since_last(domain.lower(), scan(domain), state)
         except (PermissionError, ValueError, OSError) as exc:
