@@ -523,6 +523,14 @@ async def lifespan(app: FastAPI):
         logger.warning("Cryptex IOC background sync unavailable: %s", sanitize_for_log(_cx_exc))
 
     try:
+        from src.cryptex.lookalike import start_watch as _start_lookalike_watch
+
+        if _start_lookalike_watch():
+            logger.info("Cryptex lookalike-domain watch started (daily)")
+    except Exception as _la_exc:
+        logger.warning("Cryptex lookalike watch unavailable: %s", sanitize_for_log(_la_exc))
+
+    try:
         from src.monetisation.bridge import ensure_tier_policies as _ensure_tier_policies
 
         await _ensure_tier_policies()

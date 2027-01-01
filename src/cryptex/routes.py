@@ -1,12 +1,14 @@
 # src/cryptex/routes.py
 from __future__ import annotations
 
+import asyncio
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Body, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from auth import get_current_user
+from src.cryptex import lookalike
 from src.cryptex.threat_detector import ThreatSeverity, get_cryptex
 
 router = APIRouter(prefix="/cryptex", tags=["cryptex"])
@@ -68,6 +70,18 @@ async def analyse_request(request: Request, actor: Optional[str] = Query(None)):
         "blocked": get_cryptex().is_blocked(actor=actor, ip=ip),
         "signals": [s.to_dict() for s in signals],
     }
+
+
+@router.get("/lookalikes")
+async def lookalikes(domain: str = Query(...), _admin: None = Depends(_require_admin)):
+    """Domains that look like one of ours and currently resolve."""
+    try:
+        found = await asyncio.to_thread(lookalike.scan, domain)
+    except PermissionError:
+        raise HTTPException(status_code=403, detail="domain_not_owned") from None
+    except ValueError:
+        raise HTTPException(status_code=400, detail="not_a_domain") from None
+    return {"domain": domain, "lookalikes": found}
 
 
 @router.post("/block/{ip}")

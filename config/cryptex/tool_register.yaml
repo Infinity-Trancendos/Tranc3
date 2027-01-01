@@ -1,0 +1,109 @@
+# Validation tracker for security tools. Licences read from GitHub on 2027-01-01.
+# status: adopt | backup | optional | lab-only (authorised testing in an isolated lab) | rejected
+# Anything marked unverified may not be adopted until its licence has been read.
+tools:
+- name: subfinder
+  licence: MIT
+  status: adopt
+  use: "List the subdomains of domains we own"
+  backup: "assetfinder"
+- name: assetfinder
+  licence: MIT
+  status: backup
+  use: "Second subdomain source (no release since 2024)"
+  backup: "subfinder"
+- name: dnstwist
+  licence: Apache-2.0
+  status: optional
+  use: "Deeper lookalike-domain search"
+  backup: "src/cryptex/lookalike.py"
+- name: nuclei
+  licence: MIT
+  status: adopt
+  use: "Known-vulnerability checks on our own services; already wired"
+  backup: "OSV lookup in src/cryptex/bounty_hunter.py"
+- name: httpx
+  licence: MIT
+  status: adopt
+  use: "Which of our hosts answer, and with what"
+  backup: "curl"
+- name: naabu
+  licence: MIT
+  status: adopt
+  use: "Which ports our own hosts expose"
+  backup: "Python socket check"
+- name: katana
+  licence: MIT
+  status: optional
+  use: "Crawl our own sites before testing them"
+  backup: "sitemap and route register"
+- name: dalfox
+  licence: MIT
+  status: optional
+  use: "Cross-site scripting tests on staging"
+  backup: "nuclei templates"
+- name: crlfuzz
+  licence: MIT
+  status: optional
+  use: "Header-injection tests on staging"
+  backup: "nuclei templates"
+- name: headscale
+  licence: BSD-3-Clause
+  status: adopt
+  use: "Self-hosted private network (VPN mode)"
+  backup: "plain WireGuard"
+- name: tailscale
+  licence: BSD-3-Clause
+  status: optional
+  use: "VPN client for headscale; its hosted service is not used"
+  backup: "plain WireGuard"
+- name: clamav
+  licence: GPL-2.0
+  status: optional
+  use: "Antivirus for offline mode, run as a separate program"
+  backup: "none yet"
+- name: oralyzer
+  licence: GPL-3.0
+  status: lab-only
+  use: "Open-redirect tests"
+  backup: "nuclei templates"
+- name: theharvester
+  licence: GPL-2.0
+  status: lab-only
+  use: "What is publicly known about our own domain"
+  backup: "subfinder"
+- name: nmap
+  licence: NOASSERTION
+  status: lab-only
+  use: "Custom licence; read it before shipping"
+  backup: "naabu"
+- name: nikto
+  licence: NOASSERTION
+  status: lab-only
+  use: "Custom licence; read it before shipping"
+  backup: "nuclei"
+- name: metasploit
+  licence: unverified
+  status: lab-only
+  use: "Authorised penetration tests only"
+  backup: "none"
+- name: hydra
+  licence: unverified
+  status: lab-only
+  use: "Authorised password audits only"
+  backup: "none"
+- name: person-lookup-tools
+  licence: unverified
+  status: rejected
+  use: "Finding people by name, email or phone (data protection law)"
+  backup: "none"
+- name: tbomb
+  licence: unverified
+  status: rejected
+  use: "Floods phones with texts"
+  backup: "none"
+- name: cupidcr4wl
+  licence: unverified
+  status: rejected
+  use: "Searches adult sites for a person"
+  backup: "none"

@@ -151,3 +151,6 @@ immune-probe-*/
 # whether the file was supposed to be committed. Flagged as redundant by cubic
 # on PR #1150 — it is, and the redundancy is the point.
 logs/antibody.jsonl
+
+# Cryptex watch state
+data/cryptex/

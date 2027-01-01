@@ -52,6 +52,7 @@ Platform documentation: deployment, security, design and programme guides.
 | `ZERO_COST_VENDOR_MATRIX.md` | Zero-Cost Vendor Matrix |
 | `change-request-process.md` | Change Request Process |
 | `credential-rotation-advisory.md` | Credential Rotation Advisory |
+| `security/CRYPTEX-CAPABILITY-PLAN.md` | Cryptex modes, tool choices and order of work |
 | `vault_security.md` | Vault Security Implementation — Tranc3 Ecosystem |
 
 ## Gaps

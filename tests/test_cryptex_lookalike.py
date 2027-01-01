@@ -1,0 +1,45 @@
+import pytest
+
+from src.cryptex import lookalike
+
+
+def test_variants_cover_the_usual_tricks():
+    found = lookalike.variants("example.com")
+    for name in ("exmple.com", "exampple.com", "examlpe.com", "exarnple.com", "example.co"):
+        assert name in found
+    assert "example.com" not in found
+
+
+def test_only_owned_domains_are_checked(monkeypatch):
+    monkeypatch.setenv("CRYPTEX_OWNED_DOMAINS", "example.com")
+    with pytest.raises(PermissionError):
+        lookalike.scan("someone-else.com", resolver=lambda _: True)
+
+
+def test_scan_returns_only_live_names_and_reports_each_once(monkeypatch, tmp_path):
+    monkeypatch.setenv("CRYPTEX_OWNED_DOMAINS", "example.com")
+    found = lookalike.scan("example.com", resolver=lambda d: d == "exmple.com")
+    assert found == ["exmple.com"]
+    state = tmp_path / "seen.json"
+    assert lookalike.new_since_last("example.com", found, state) == ["exmple.com"]
+    assert lookalike.new_since_last("example.com", found, state) == []
+
+
+def test_watch_records_each_new_name_once(monkeypatch, tmp_path):
+    monkeypatch.setenv("CRYPTEX_OWNED_DOMAINS", "example.com")
+    monkeypatch.setenv("CRYPTEX_LOOKALIKE_STATE", str(tmp_path / "seen.json"))
+    def live(name):
+        return name in {"example.com", "exmple.com"}
+
+    assert lookalike.check_once(live) == 1
+    assert lookalike.check_once(live) == 0
+
+
+def test_watch_stays_off_until_domains_are_set(monkeypatch):
+    monkeypatch.delenv("CRYPTEX_OWNED_DOMAINS", raising=False)
+    assert lookalike.start_watch() is False
+
+
+def test_nothing_owned_is_not_a_clean_result(monkeypatch):
+    monkeypatch.delenv("CRYPTEX_OWNED_DOMAINS", raising=False)
+    assert lookalike.main([]) == 2

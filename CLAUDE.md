@@ -226,6 +226,8 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   registers, routed to Locations and linked to their solution packs
 - `docs/governance/TOWN-HALL-WORK-FLOW.md` — how work is imported onto the CranBania board
   and what `workers/townhall-enforcer` refuses (done without evidence, unowned or overdue work)
+- `docs/security/CRYPTEX-CAPABILITY-PLAN.md` — what Cryptex does in web, local and offline
+  modes, the tool choices (licences in `config/cryptex/tool_register.yaml`) and the order of work
 - `docs/observatory/FLEET-STATUS.md` — which services start and answer `/health`, measured by
   `scripts/fleet_check.py` (`make fleet-check`); not evidence that anything is deployed
 - `docs/governance/DVMS-COMPETITIVE-ANALYSIS.md` — DVMS measured against comparable platforms
