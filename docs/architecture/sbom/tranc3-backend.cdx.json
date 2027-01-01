@@ -79,9 +79,9 @@
     {
       "type": "library",
       "name": "transformers",
-      "bom-ref": "pkg:pypi/transformers@5.15.1",
-      "purl": "pkg:pypi/transformers@5.15.1",
-      "version": "5.15.1"
+      "bom-ref": "pkg:pypi/transformers@5.27.1",
+      "purl": "pkg:pypi/transformers@5.27.1",
+      "version": "5.27.1"
     },
     {
       "type": "library",
