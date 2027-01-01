@@ -28,6 +28,7 @@ def test_scan_returns_only_live_names_and_reports_each_once(monkeypatch, tmp_pat
 def test_watch_records_each_new_name_once(monkeypatch, tmp_path):
     monkeypatch.setenv("CRYPTEX_OWNED_DOMAINS", "example.com")
     monkeypatch.setenv("CRYPTEX_LOOKALIKE_STATE", str(tmp_path / "seen.json"))
+
     def live(name):
         return name in {"example.com", "exmple.com"}
 

@@ -17,8 +17,19 @@ from pathlib import Path
 from typing import Callable
 
 _NEIGHBOURS = {
-    "a": "qs", "c": "xv", "d": "sf", "e": "wr3", "i": "uo1l", "l": "k1i", "m": "n",
-    "n": "bm", "o": "ip0", "r": "et", "s": "ad5", "t": "ry", "y": "tu",
+    "a": "qs",
+    "c": "xv",
+    "d": "sf",
+    "e": "wr3",
+    "i": "uo1l",
+    "l": "k1i",
+    "m": "n",
+    "n": "bm",
+    "o": "ip0",
+    "r": "et",
+    "s": "ad5",
+    "t": "ry",
+    "y": "tu",
 }
 _SWAPS = (("m", "rn"), ("rn", "m"), ("w", "vv"), ("d", "cl"))
 _SUFFIXES = ("com", "co", "net", "org", "io", "app", "uk", "co.uk")
@@ -70,7 +81,9 @@ def scan(domain: str, resolver: Resolver = resolves) -> list[str]:
         raise PermissionError(f"{domain!r} is not listed in CRYPTEX_OWNED_DOMAINS")
     candidates = variants(domain)
     with ThreadPoolExecutor(max_workers=16) as pool:
-        return [d for d, live in zip(candidates, pool.map(resolver, candidates), strict=True) if live]
+        return [
+            d for d, live in zip(candidates, pool.map(resolver, candidates), strict=True) if live
+        ]
 
 
 def new_since_last(domain: str, found: list[str], state: Path) -> list[str]:

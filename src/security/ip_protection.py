@@ -15,6 +15,7 @@ from Dimensionals.sanitize import sanitize_for_log
 
 logger = logging.getLogger(__name__)
 
+
 def _ip_key() -> str:
     """The protection key. There is no built-in value: a published key protects nothing."""
     key = os.getenv("IP_PROTECTION_KEY") or os.getenv("SECRET_KEY")

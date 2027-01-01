@@ -17,6 +17,7 @@ from Dimensionals.sanitize import sanitize_for_log
 
 logger = logging.getLogger(__name__)
 
+
 # Registry signing key — used to detect tampering
 def _registry_key() -> str:
     """The signing key. There is no built-in value: a published key signs nothing."""
