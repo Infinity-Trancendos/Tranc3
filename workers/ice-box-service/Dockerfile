@@ -12,6 +12,7 @@ COPY workers/ice-box-service/requirements.txt workers/ice-box-service/requiremen
 RUN pip install --no-cache-dir -r workers/ice-box-service/requirements.txt
 
 COPY workers/ice-box-service/worker.py workers/ice-box-service/worker.py
+COPY Dimensionals/ Dimensionals/
 COPY src/__init__.py src/__init__.py
 COPY src/security/__init__.py src/security/__init__.py
 COPY src/security/ice_box/ src/security/ice_box/
@@ -21,6 +22,7 @@ COPY src/observability/worker_setup.py src/observability/worker_setup.py
 RUN mkdir -p /app/workers/ice-box-service/data && chown -R worker:worker /app/workers/ice-box-service/data
 
 USER worker
+ENV PYTHONPATH=/app
 WORKDIR /app/workers/ice-box-service
 
 EXPOSE 8046

@@ -6,6 +6,7 @@ WORKDIR /app
 COPY --chown=worker:worker workers/users-service/requirements-worker.txt .
 RUN pip install --no-cache-dir -r requirements-worker.txt
 COPY --chown=worker:worker workers/users-service/worker.py .
+COPY --chown=worker:worker Dimensionals/ ./Dimensionals/
 # Security: drop to non-root user
 USER worker
 

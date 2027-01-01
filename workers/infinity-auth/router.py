@@ -540,8 +540,8 @@ async def update_user_role(
 
     logger.info(
         "role_updated: user_id=%s new_role=%s by=%s",
-        user_id,
-        role,
+        sanitize_for_log(user_id),
+        sanitize_for_log(role),
         sanitize_for_log(current_user.get("username", "unknown")),
     )
 
@@ -719,7 +719,7 @@ async def _refresh_via_token(refresh_token: str) -> dict:
     user = db.execute("SELECT * FROM users WHERE user_id = ?", (row["user_id"],)).fetchone()
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
-    from jose import jwt as _jwt  # noqa: PLC0415
+    import jwt as _jwt  # noqa: PLC0415
 
     claims = {
         "sub": user["user_id"],

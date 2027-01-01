@@ -2,10 +2,12 @@ FROM python:3.11-slim@sha256:bab1b7ef4b450c81002278d035eff85ebe394ae94df904f7a3b
 
 WORKDIR /app
 
-COPY requirements-worker.txt .
+# The build context is the repository root (see docker-compose.production.yml).
+COPY workers/infinity-bridge-service/requirements-worker.txt .
 RUN pip install --no-cache-dir -r requirements-worker.txt
 
-COPY . .
+COPY workers/infinity-bridge-service/worker.py .
+COPY Dimensionals/ ./Dimensionals/
 
 RUN useradd -m -r -s /bin/false worker
 USER worker

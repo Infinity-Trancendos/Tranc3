@@ -6,6 +6,7 @@ WORKDIR /app
 COPY --chown=worker:worker workers/infinity-ws/requirements-worker.txt .
 RUN pip install --no-cache-dir -r requirements-worker.txt
 COPY --chown=worker:worker workers/infinity-ws/sanitize.py workers/infinity-ws/worker.py ./
+COPY --chown=worker:worker Dimensionals/ ./Dimensionals/
 COPY --chown=worker:worker src/__init__.py src/__init__.py
 COPY --chown=worker:worker src/entities/ src/entities/
 COPY --chown=worker:worker src/database/ src/database/

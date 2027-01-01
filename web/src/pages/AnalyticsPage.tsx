@@ -3,7 +3,7 @@ import { BarChart3, RefreshCw, TrendingUp } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const ANALYTICS_API = '/analytics'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Summary {
   total_events: number

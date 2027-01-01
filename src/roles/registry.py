@@ -104,7 +104,7 @@ def _emit_relations_event(
             else {"changed_at": changed_at},
         )
     except Exception:
-        pass
+        pass  # the audit feed is best-effort; the role change itself has already happened
 
 
 class RoleRegistry:
@@ -397,6 +397,7 @@ class RoleRegistry:
         )
         self._conn.commit()
         self._migrate_renamed_lead_ais()
+        self._migrate_retitled_seats()
 
     # Retired `lead_ai` display names -> their current canonical replacement,
     # keyed by Location. INSERT OR IGNORE above never touches a row that
@@ -456,6 +457,26 @@ class RoleRegistry:
                     "system:rename_migration",
                     "canonical lead_ai display name reconciled to trance_one/platform_manifest.py",
                 ),
+            )
+        self._conn.commit()
+
+    # Owner decision 2026-12-27: Cornelius MacIntyre is the CEO, The Dr. the CTO.
+    _RETITLED_SEATS: Dict[str, Tuple[str, str]] = {
+        "Luminous": ("Chief Technology Officer", "Chief Executive Officer"),
+        "The Lab": ("Chief Engineering Officer", "Chief Technology Officer"),
+    }
+
+    def _migrate_retitled_seats(self) -> None:
+        """Retitle primary seats a persisted DB seeded before a title changed.
+
+        Matches the exact old title only, so it is a no-op once applied and on
+        a fresh database. The holder of the seat is not touched.
+        """
+        for location, (old_title, new_title) in self._RETITLED_SEATS.items():
+            self._conn.execute(
+                "UPDATE role_assignments SET job_description = ? "
+                "WHERE location = ? AND seat_id = 'primary' AND job_description = ?",
+                (new_title, location, old_title),
             )
         self._conn.commit()
 

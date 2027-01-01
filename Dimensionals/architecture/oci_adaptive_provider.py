@@ -771,12 +771,16 @@ class OciAdaptiveProvider:
                 if os.getenv("CF_ACCOUNT_ID")
                 else None
             ),
-            minio=MinioConfig(
-                endpoint=os.getenv("MINIO_ENDPOINT", "http://localhost:9000"),
-                access_key=os.getenv("MINIO_ACCESS_KEY", "minioadmin"),
-                secret_key=os.getenv("MINIO_SECRET_KEY", "minioadmin"),  # pragma: allowlist secret
-                bucket=os.getenv("MINIO_BUCKET", "tranc3-local"),
-                secure=os.getenv("MINIO_SECURE", "true").lower() == "true",
+            minio=(
+                MinioConfig(
+                    endpoint=os.getenv("MINIO_ENDPOINT", "http://localhost:9000"),
+                    access_key=os.environ["MINIO_ACCESS_KEY"],
+                    secret_key=os.environ["MINIO_SECRET_KEY"],  # pragma: allowlist secret
+                    bucket=os.getenv("MINIO_BUCKET", "tranc3-local"),
+                    secure=os.getenv("MINIO_SECURE", "true").lower() == "true",
+                )
+                if os.getenv("MINIO_ACCESS_KEY") and os.getenv("MINIO_SECRET_KEY")
+                else None
             ),
             enable_keepalive=os.getenv("OCI_KEEPALIVE", "true").lower() == "true",
             quota_hard_stop=os.getenv("OCI_QUOTA_HARD_STOP", "true").lower() == "true",

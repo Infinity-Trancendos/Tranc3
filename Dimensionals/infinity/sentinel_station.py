@@ -505,8 +505,8 @@ class SentinelStation:
 
     async def publish(
         self,
-        channel: str,
-        payload: Dict[str, Any],
+        channel: str | SentinelEvent,
+        payload: Optional[Dict[str, Any]] = None,
         event_type: str = "",
         source: str = "",
     ) -> SentinelEvent:
@@ -526,12 +526,16 @@ class SentinelStation:
         Returns:
             The published SentinelEvent
         """
-        event = SentinelEvent(
-            channel=channel,
-            event_type=event_type,
-            source=source,
-            payload=payload,
-        )
+        if isinstance(channel, SentinelEvent):  # callers may hand over a built event
+            event = channel
+            channel = event.channel
+        else:
+            event = SentinelEvent(
+                channel=channel,
+                event_type=event_type,
+                source=source,
+                payload=payload or {},
+            )
 
         # Always publish to in-process fallback (local subscribers)
         await self._fallback.publish(channel, event)
@@ -547,9 +551,7 @@ class SentinelStation:
                 message = gzip.compress(message.encode()).hex()
                 event.compressed = True
 
-            receivers = await self._redis_mgr.publish(
-                f"{self._config.redis_channel_prefix}{channel}", message
-            )
+            receivers = await self._redis_mgr.publish(self._topic(channel), message)
 
             if receivers >= 0:
                 self._circuit_breaker.record_success()
@@ -563,6 +565,10 @@ class SentinelStation:
 
         self._stats["events_published"] += 1
         return event
+
+    def _topic(self, channel: str) -> str:
+        """The Redis topic. An enum member must contribute its value, not its name."""
+        return f"{self._config.redis_channel_prefix}{getattr(channel, 'value', channel)}"
 
     async def subscribe(self, channel: str, handler: Optional[Callable] = None) -> asyncio.Queue:
         """Subscribe to a Sentinel channel.
@@ -591,7 +597,7 @@ class SentinelStation:
 
         # Subscribe to Redis if connected
         if self._redis_mgr.is_connected and channel not in self._subscribed_channels:
-            await self._redis_mgr.subscribe(f"{self._config.redis_channel_prefix}{channel}")
+            await self._redis_mgr.subscribe(self._topic(channel))
             self._subscribed_channels.add(channel)
 
         return queue
@@ -607,7 +613,7 @@ class SentinelStation:
 
         # Unsubscribe from Redis
         if channel in self._subscribed_channels:
-            await self._redis_mgr.unsubscribe(f"{self._config.redis_channel_prefix}{channel}")
+            await self._redis_mgr.unsubscribe(self._topic(channel))
             self._subscribed_channels.discard(channel)
 
     async def _redis_listener(self) -> None:

@@ -9,10 +9,10 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 
 import bcrypt
+import jwt
 import redis
 from fastapi import HTTPException
 from fastapi.security import HTTPBearer
-from jose import JWTError, jwt
 
 from Dimensionals.sanitize import sanitize_for_log
 
@@ -125,7 +125,7 @@ class JWTManager:
     def decode_token(token: str) -> dict:
         try:
             return jwt.decode(token, _VERIFY_KEY, algorithms=[ALGORITHM])
-        except JWTError as e:
+        except jwt.PyJWTError as e:
             raise HTTPException(status_code=401, detail=f"Invalid token: {e}") from None
 
     @staticmethod

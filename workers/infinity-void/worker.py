@@ -56,7 +56,8 @@ if not _master_key_raw or _master_key_raw == "change-me-in-production":
 MASTER_KEY_SEED: str = _master_key_raw
 
 _internal_secret_raw = os.getenv("INTERNAL_SECRET")
-if not _internal_secret_raw or _internal_secret_raw == "internal-dev-secret":
+_REFUSED_SECRETS = ("", "dev-secret", "internal-dev-secret")
+if not _internal_secret_raw or _internal_secret_raw.strip() in _REFUSED_SECRETS:
     raise RuntimeError(
         "INTERNAL_SECRET is not set (or still the default). "
         "The Void vault cannot start without a strong unique internal secret. "

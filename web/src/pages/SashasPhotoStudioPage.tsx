@@ -3,7 +3,7 @@ import { Palette, RefreshCw, Image, Clock } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/photo-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface Job {
   id: number

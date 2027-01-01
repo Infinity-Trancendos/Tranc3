@@ -3,8 +3,8 @@ import { Box, RefreshCw, Plus, Gamepad2 } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/tranceflow-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 const GAME_ENGINES = ['godot', 'unity', 'unreal', 'custom']
 const ASSET_TYPES = ['mesh', 'texture', 'material', 'scene', 'animation', 'audio', 'script', 'prefab']

@@ -3,8 +3,8 @@ import { Music, RefreshCw, Play, Radio } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/warp-radio-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface Playlist {
   id: number

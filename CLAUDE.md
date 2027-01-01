@@ -214,8 +214,22 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
 - `docs/governance/SWOT-FORENSIC-ASSESSMENT.md` — the current SWOT and forensic assessment,
   measured rather than carried forward, with the eight findings and the repository state. The
   five prior phase assessments stay in `wiki-content/Historical-*` and are indexed from it
+- `docs/governance/OWNER-DECISIONS-2026-12-27.md` — the owner's decisions on Locations,
+  Seats, titles and tiers, and the order of work, with what is and is not yet applied
+- `docs/governance/ESTATE-FORENSIC-2026-12-27.md` — dated snapshot of branches, PRs and
+  repositories, the vacant Seat files in `locations/` (`scripts/generate_seats.py`) and the
+  per-Location bundle exporter (`scripts/export_location_bundles.py`)
+- `docs/architecture/schematics/README.md` — one schematic per Location and one joining them,
+  generated from the code by `scripts/build_location_schematics.py` (`make schematics`). Dashed
+  means designed but not found; it does not show that anything runs
 - `docs/governance/ACTION-BACKLOG.md` — generated sweep of every outstanding item across 44
   registers, routed to Locations and linked to their solution packs
+- `docs/governance/TOWN-HALL-WORK-FLOW.md` — how work is imported onto the CranBania board
+  and what `workers/townhall-enforcer` refuses (done without evidence, unowned or overdue work)
+- `docs/security/CRYPTEX-CAPABILITY-PLAN.md` — what Cryptex does in web, local and offline
+  modes, the tool choices (licences in `config/cryptex/tool_register.yaml`) and the order of work
+- `docs/observatory/FLEET-STATUS.md` — which services start and answer `/health`, measured by
+  `scripts/fleet_check.py` (`make fleet-check`); not evidence that anything is deployed
 - `docs/governance/DVMS-COMPETITIVE-ANALYSIS.md` — DVMS measured against comparable platforms
 - `docs/governance/CONTAINER-JURISDICTION.md` — why a container Configuration
   Item and its SBOM are separate records, and who owns each. Every SBOM here is
@@ -411,6 +425,7 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
 | tranquility | 8077 | P3 | `workers/tranquility/` | Tranquility — wellbeing hub |
 | backup-service | 8078 | P3 | `workers/backup-service/` | Backup — automated data backup |
 | chaos-party | 8079 | P3 | `workers/chaos-party/` | The Chaos Party — central testing platform |
+| townhall-enforcer | 8112 | P3 | `workers/townhall-enforcer/` | Town Hall work rules on the CranBania board (internal) |
 | infinity-void | 8002 | P3 | `workers/infinity-void/` | The Void — self-hosted AES-GCM vault |
 
 > **Port source of truth:** the port column above is aligned to each worker's **mapped port in

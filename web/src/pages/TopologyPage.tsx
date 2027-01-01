@@ -3,7 +3,7 @@ import { Network, RefreshCw, CheckCircle, XCircle, AlertCircle } from 'lucide-re
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const TOPO_API = '/topo'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Stats {
   current_mode: string

@@ -15,7 +15,7 @@
 | Product ID | `PID-LUM` | `_assign_ids()` |
 | Lead AI | Cornelius MacIntyre (`AID-LUM-01`) | `src/entities/platform.py` |
 | Base model tier | Trance-One | `get_orchestration_tier()` |
-| Job Description | Chief Technology Officer | `docs/governance/LOCATION-FUNCTIONS.md` |
+| Job Description | Chief Executive Officer | `docs/governance/LOCATION-FUNCTIONS.md` |
 | Pillar | Architectural | `Pillar` enum |
 | Reports to Prime(s) | Cornelius MacIntyre | `primes` |
 | Status | 🔧 Partial | `CLAUDE.md` service table |

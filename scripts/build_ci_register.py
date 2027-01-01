@@ -147,8 +147,12 @@ def main(argv: list[str] | None = None) -> int:
         print("CI register is current")
         return 0
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(payload, encoding="utf-8")
+    try:
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(payload, encoding="utf-8")
+    except OSError as exc:
+        print(f"cannot write {OUTPUT}: {exc}", file=sys.stderr)
+        return 1
     counts = register["counts"]
     print(f"wrote {OUTPUT.relative_to(REPO)}")
     print(

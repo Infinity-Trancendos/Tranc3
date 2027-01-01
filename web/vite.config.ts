@@ -3,9 +3,54 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 import path from 'node:path';
+import { withInternalSecret } from './src/dev/internalSecret';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+
+// Proxy paths whose services require X-Internal-Secret.
+const SECRET_PREFIXES = [
+  '/analytics',
+  '/backup-svc',
+  '/cache-svc',
+  '/cdn-svc',
+  '/config-svc',
+  '/cron-svc',
+  '/devocity-svc',
+  '/email-svc',
+  '/gbrain-svc',
+  '/geo-svc',
+  '/hive-svc',
+  '/imind-svc',
+  '/ice-box-svc',
+  '/infinity-admin-svc',
+  '/infinity-bridge-svc',
+  '/infinity-one-svc',
+  '/iportal-svc',
+  '/infinity-shards-svc',
+  '/lchain',
+  '/ledger',
+  '/mrouter',
+  '/rlimit',
+  '/resonate-svc',
+  '/photo-svc',
+  '/sentinel-svc',
+  '/sms-svc',
+  '/swarm-svc',
+  '/taimra-svc',
+  '/tateking-svc',
+  '/academy-svc',
+  '/dutchy',
+  '/lab',
+  '/studio-svc',
+  '/topo',
+  '/tranceflow-svc',
+  '/tranquility-svc',
+  '/users-svc',
+  '/vrar3d-svc',
+  '/vault',
+  '/warp-radio-svc',
+];
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
@@ -16,7 +61,7 @@ export default defineConfig({
     }
   },
   server: {
-    proxy: {
+    proxy: withInternalSecret({
       '/api/ecosystem': {
         target: 'http://localhost:8001',
         changeOrigin: true
@@ -313,10 +358,13 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api/, '')
       }
-    }
+    }, SECRET_PREFIXES, process.env.INTERNAL_SECRET)
   },
   test: {
     projects: [{
+      extends: true,
+      test: { name: 'unit', environment: 'node', include: ['src/dev/**/*.test.ts'] }
+    }, {
       extends: true,
       plugins: [
       // The plugin will run tests for the stories defined in your Storybook config

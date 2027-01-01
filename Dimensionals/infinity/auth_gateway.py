@@ -116,7 +116,7 @@ def _validate_jwt_token(
     The payload includes tier, role, and pillar claims for RBAC/ABAC.
     """
     try:
-        from jose import JWTError, jwt  # noqa: F401
+        import jwt  # noqa: PLC0415
 
         payload = jwt.decode(token, secret, algorithms=[algorithm])
 
@@ -143,9 +143,9 @@ def _validate_jwt_token(
         return payload
 
     except ImportError:
-        logger.error("python-jose not installed — JWT validation unavailable")
+        logger.error("PyJWT not installed — JWT validation unavailable")
         return None
-    except JWTError as e:
+    except jwt.PyJWTError as e:
         logger.warning("JWT validation failed: %s", str(e)[:200])
         return None
     except Exception as e:

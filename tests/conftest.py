@@ -15,5 +15,7 @@ for _var, _default in (
     ("REDIS_URL", "redis://localhost:6379/0"),
     ("MASTER_KEY_SEED", "test-master-key-seed-for-unit-tests-0001"),
     ("INTERNAL_SECRET", "test-internal-secret-for-unit-tests-001"),
+    ("MINIO_ROOT_USER", "test-minio-user"),
+    ("MINIO_ROOT_PASSWORD", "test-minio-password-for-unit-tests-01"),
 ):
     os.environ[_var] = os.environ.get(_var) or _default

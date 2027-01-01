@@ -24,7 +24,7 @@ GEORGE_PORTER = "George Porter"
 
 class TestJobDescriptionForAi:
     def test_resolves_job_description_for_a_lead_ai(self):
-        assert job_description_for_ai(DR) == "Chief Engineering Officer"
+        assert job_description_for_ai(DR) == "Chief Technology Officer"
 
     def test_resolves_job_description_for_a_multi_ai_location_member(self):
         # George Porter is one of Arcadian Exchange's lead_ais, not the
@@ -83,7 +83,7 @@ class TestPublishAdvancementArticle:
         assert ADVANCEMENT_TAG in art.tags
         assert "Coder" in art.tags
         assert "T2ance" in art.tags
-        assert "Chief Engineering Officer" in art.tags
+        assert "Chief Technology Officer" in art.tags
         assert art.author == DR
 
     def test_does_not_publish_when_rejected(self, governance):

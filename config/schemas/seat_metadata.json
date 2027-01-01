@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrancendosSeatMetadata",
+  "type": "object",
+  "required": ["schema_version", "seat_id", "harness_id", "location_ref", "jd_ref", "assignment", "profile_ref", "model_ref"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "seat_id": {"type": "string", "pattern": "^SEAT-[A-Z0-9]{3,6}-\\d{3}$"},
+    "harness_id": {"type": "string", "pattern": "^HRN-[A-Z0-9]{3,6}-\\d{3}-[A-Z0-9]+$"},
+    "location_ref": {
+      "type": "object",
+      "required": ["location_id", "name", "pid", "pillar"],
+      "properties": {
+        "location_id": {"type": ["string", "null"], "pattern": "^LOC-\\d{3}$"},
+        "pid": {"type": "string", "pattern": "^PID-[A-Z0-9]{3,6}$"},
+        "pillar": {"type": "string"}
+      }
+    },
+    "jd_ref": {
+      "type": "object",
+      "required": ["jd_id", "title", "hitl_gate_level", "max_financial_spend"],
+      "properties": {
+        "jd_id": {"type": "string", "pattern": "^JD-[A-Z0-9]{3,6}-\\d{3}$"},
+        "hitl_gate_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
+        "max_financial_spend": {"const": 0}
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "required": ["status", "confirmed_by_admin"],
+      "properties": {
+        "status": {"enum": ["vacant", "occupied", "suspended", "archived"]},
+        "confirmed_by_admin": {"type": "boolean"}
+      }
+    },
+    "profile_ref": {"type": "object", "properties": {"profile_id": {"type": ["string", "null"]}}},
+    "model_ref": {
+      "type": "object",
+      "required": ["model_id", "zero_cost_enforced"],
+      "properties": {"model_id": {"type": "string"}, "zero_cost_enforced": {"const": true}}
+    }
+  }
+}

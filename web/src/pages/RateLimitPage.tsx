@@ -3,7 +3,7 @@ import { Shield, RefreshCw } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const RL_API = '/rlimit'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Policy {
   name: string

@@ -3,7 +3,7 @@ import { Heart, RefreshCw, Send, Moon, BookOpen, Smile } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/tranquility-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 const USER_ID = 'demo'
 
 interface Summary {
@@ -46,7 +46,7 @@ export default function TranquilityPage() {
     try {
       const [healthRes, sumRes] = await Promise.all([
         fetch(`${API}/health`),
-        fetch(`${API}/summary/${USER_ID}`, { headers: { 'X-Internal-Secret': 'dev-secret' } }),
+        fetch(`${API}/summary/${USER_ID}`, { headers: {} }),
       ])
       if (!healthRes.ok) throw new Error('Tranquility unavailable')
       const h = await healthRes.json()

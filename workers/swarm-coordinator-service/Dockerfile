@@ -11,6 +11,7 @@ WORKDIR /app
 COPY --chown=worker:worker workers/swarm-coordinator-service/requirements-worker.txt workers/swarm-coordinator-service/requirements-worker.txt
 RUN pip install --no-cache-dir -r workers/swarm-coordinator-service/requirements-worker.txt
 COPY --chown=worker:worker workers/swarm-coordinator-service/worker.py workers/swarm-coordinator-service/worker.py
+COPY --chown=worker:worker Dimensionals/ Dimensionals/
 COPY --chown=worker:worker src/__init__.py src/__init__.py
 COPY --chown=worker:worker src/entities/ src/entities/
 COPY --chown=worker:worker src/errors/ src/errors/

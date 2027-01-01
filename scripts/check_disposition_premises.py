@@ -149,22 +149,10 @@ _SEC_020_ADVISORY_IDS = frozenset(
     }
 )
 
-#: Every manifest pinning python-jose. The census runs `--scope core`, which
-#: does not cover the worker manifests, so the entry's "any version other than
-#: 3.5.0" trigger went unenforced for seven of the eight places it is pinned.
-#: Read directly rather than inferred. Raised by codex on #1376.
-_SEC_020_MANIFESTS = (
-    "requirements.txt",
-    "workers/gateway-service/requirements-worker.txt",
-    "workers/infinity-one-service/requirements-worker.txt",
-    "workers/infinity-admin-service/requirements-worker.txt",
-    "workers/sentinel-station-service/requirements-worker.txt",
-    "workers/infinity-auth/requirements-worker.txt",
-    "workers/infinity-portal-service/requirements-worker.txt",
-    "workers/gbrain-bridge/requirements-worker.txt",
-)
+#: SEC-020 closed on 2027-01-01 when PyJWT replaced python-jose. These must not come
+#: back: ecdsa was only installed because python-jose required it.
+_SEC_020_BANNED = re.compile(r"^\s*(python-jose|ecdsa)\b", re.IGNORECASE | re.MULTILINE)
 
-_JOSE_PIN = re.compile(r"^python-jose(?:\[[^\]]*\])?\s*==\s*([0-9][^\s#;]*)", re.MULTILINE)
 
 #: SEC-021 is the register's first `Blocked-by` entry, and it inverts SEC-006's
 #: and SEC-020's version premise rather than repeating it.
@@ -1163,104 +1151,17 @@ def _jwt_decode_sites(tree: ast.AST, source: Path | None = None) -> list[tuple[i
     return sites
 
 
-def _census_jose_premises() -> list[str]:
-    """What the census resolved for python-jose, against what SEC-020 claims.
-
-    Same two premises as SEC-006, for the same reason: a SUPPRESS is only
-    honest while the version is the one assessed and no fix exists.
-    """
-    import json  # noqa: PLC0415 - only needed on this path
-
-    output = ROOT / _CENSUS_OUTPUT
-    if not output.is_file():
-        return [
-            f"SEC-020: {_CENSUS_OUTPUT} is absent, so the {_SEC_020_PACKAGE} version "
-            "and fix-availability premises cannot be confirmed. Run "
-            "`python3 scripts/vulnerability_census.py --check --scope core` first."
-        ]
-    try:
-        data = json.loads(output.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError) as exc:
-        return [f"SEC-020: {_CENSUS_OUTPUT} could not be read ({exc}); premises unconfirmed."]
-
+def _banned_jose_pins(root: Path = ROOT) -> list[str]:
+    """Requirement files that bring python-jose or ecdsa back."""
     failures: list[str] = []
-    seen = False
-    for surface in data.get("surfaces") or []:
-        for finding in (surface or {}).get("findings") or []:
-            if (finding or {}).get("package") != _SEC_020_PACKAGE:
-                continue
-            identifiers = {
-                str((finding or {}).get("id") or "").upper(),
-                *(str(a).upper() for a in ((finding or {}).get("aliases") or [])),
-            }
-            if not (_SEC_020_ADVISORY_IDS & identifiers):
-                continue  # a different python-jose advisory, not this premise
-            seen = True
-            version = finding.get("version")
-            if version != _SEC_020_MEASURED_JOSE:
-                failures.append(
-                    f"SEC-020: the census resolved {_SEC_020_PACKAGE} {version}, but the "
-                    f"entry in {REGISTER} is written against {_SEC_020_MEASURED_JOSE}. "
-                    "Re-assess before the suppression is relied on."
-                )
-            fixes = finding.get("fix_versions") or []
-            if fixes:
-                failures.append(
-                    f"SEC-020: the advisory now names fixed version(s) {fixes}. The "
-                    f"suppression in {REGISTER} rests on 'no patched release exists'. "
-                    "One does, so this is a fix waiting to be taken, not a suppression."
-                )
-    if not seen:
-        failures.append(
-            f"SEC-020: the census no longer reports {_SEC_020_PACKAGE} at all. Close the "
-            f"entry in {REGISTER} rather than leaving a live suppression for a risk that "
-            "has gone."
-        )
-    return failures
-
-
-def _declared_jose_versions() -> list[str]:
-    """Every manifest pin of python-jose, read from the manifests themselves.
-
-    The census runs `--scope core`, which does not cover the worker manifests,
-    so SEC-020's "any version other than 3.5.0" trigger was unenforced for
-    seven of the eight files that pin this package. A worker could have been
-    moved to a different version while the checker went on reading the root
-    finding and passing. Raised by `chatgpt-codex-connector` on #1376.
-    """
-    failures: list[str] = []
-    seen = 0
-    for relative in _SEC_020_MANIFESTS:
-        path = ROOT / relative
-        if not path.is_file():
-            failures.append(
-                f"SEC-020: {relative} is named in this check's manifest list but is not "
-                "in the tree. Either it moved, in which case the list is stale, or the "
-                "pin it carried is gone -- re-assess rather than skipping it."
-            )
+    for path in _walk(root, {".txt"}):
+        if not path.name.startswith("requirements"):
             continue
-        pins = _JOSE_PIN.findall(path.read_text(encoding="utf-8"))
-        if not pins:
+        for match in _SEC_020_BANNED.finditer(path.read_text(encoding="utf-8")):
             failures.append(
-                f"SEC-020: {relative} no longer pins python-jose. The entry in {REGISTER} "
-                "lists it as one of the places the assessed version is pinned; drop it "
-                "from the list deliberately rather than leaving the claim unverified."
+                f"SEC-020: {path.relative_to(root)} declares {match.group(1)} again. It was "
+                f"removed for an unfixed flaw (see {REGISTER}); use PyJWT."
             )
-            continue
-        for pin in pins:
-            seen += 1
-            if pin != _SEC_020_MEASURED_JOSE:
-                failures.append(
-                    f"SEC-020: {relative} pins python-jose {pin}, but the entry in "
-                    f"{REGISTER} is assessed against {_SEC_020_MEASURED_JOSE}. A "
-                    "different version ships different code and a different advisory "
-                    "range. Re-assess before the suppression is relied on."
-                )
-    if not failures and seen == 0:
-        failures.append(
-            "SEC-020: no python-jose pin was found in any listed manifest, so the "
-            "version premise rests on nothing. Re-assess."
-        )
     return failures
 
 
@@ -1272,8 +1173,8 @@ _SEC_020_PINNED: list[int] = []
 
 
 def check_sec_020() -> list[str]:
-    """python-jose algorithm confusion: no fix exists, and no site can reach it."""
-    failures = _census_jose_premises() + _declared_jose_versions()
+    """python-jose stays removed, and every JWT decode site names exactly one algorithm."""
+    failures = _banned_jose_pins()
 
     pinned = 0
     for path in _walk(ROOT, {".py"}):
@@ -1473,7 +1374,7 @@ def main() -> int:
         "Disposition premises: PASSED — SEC-006 (nltk 3.10.3 with no fix available, "
         "undeclared in runtime manifests, reached lazily, wordnet only, no path call), "
         f"SEC-007 (web/ resolves fflate {fflate}, outside every affected range of "
-        "GHSA-px8p-9vwx-vf98), SEC-020 (python-jose 3.5.0 with no fix available, "
+        "GHSA-px8p-9vwx-vf98), SEC-020 (python-jose removed; "
         f"{_pinned_decode_sites()} JWT decode sites all naming exactly one algorithm), "
         f"and SEC-021 (mcp {_SEC_021_MEASURED_MCP} with a published fix still behind "
         "semgrep's exact pin, undeclared in runtime manifests, imported nowhere) "

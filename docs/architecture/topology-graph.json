@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generated_at": "2026-09-10T15:29:45.963457+00:00",
-    "total_nodes": 233,
+    "generated_at": "2026-12-31T22:27:51.132417+00:00",
+    "total_nodes": 234,
     "total_edges": 113,
     "locations": 43,
     "lead_ais": 47,
-    "deployed_services": 88,
+    "deployed_services": 89,
     "mounted_routers": 40,
     "matrix_suites": 8,
     "needs_modularization": 2,
@@ -352,6 +352,13 @@
       "type": "service",
       "label": "infinity-bridge",
       "port": "8070",
+      "deployed": true
+    },
+    {
+      "id": "worker:townhall-enforcer",
+      "type": "service",
+      "label": "townhall-enforcer",
+      "port": "8112",
       "deployed": true
     },
     {

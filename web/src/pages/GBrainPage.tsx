@@ -3,7 +3,7 @@ import { Brain, RefreshCw, Search, GitBranch, Zap } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const GBRAIN_API = '/gbrain-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface GraphStats {
   node_count: number

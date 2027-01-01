@@ -5,11 +5,11 @@
  * documents (RAG), and agent tools from the langchain-integration-service.
  */
 import React, { useEffect, useState, useCallback } from 'react'
-import { Layers, RefreshCw, FileText, Link2, Play, Database, Wrench, GitBranch } from 'lucide-react'
+import { Layers, RefreshCw, FileText, Link2, Play, Database, Wrench } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const LC_API = '/lchain'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface LCStats {
   templates: number

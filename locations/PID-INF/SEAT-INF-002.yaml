@@ -1,0 +1,24 @@
+schema_version: 1.0.0
+seat_id: SEAT-INF-002
+harness_id: HRN-INF-002-ALPHA
+location_ref:
+  location_id: null
+  name: Infinity
+  pid: PID-INF
+  pillar: Security
+jd_ref:
+  jd_id: JD-INF-002
+  title: Head of Architectural Foresight
+  hitl_gate_level: L3
+  max_financial_spend: 0
+assignment:
+  status: vacant
+  confirmed_by_admin: false
+  assigned_at: null
+  candidate_proposed: null
+profile_ref:
+  profile_id: null
+model_ref:
+  model_id: MODEL-UNASSIGNED
+  runtime_provider: ollama_local
+  zero_cost_enforced: true

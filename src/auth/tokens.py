@@ -55,11 +55,11 @@ def create_access_token(
     }
 
     try:
-        from jose import jwt  # type: ignore
+        import jwt  # type: ignore
 
         return jwt.encode(claims, jwt_secret, algorithm=algorithm)
     except ImportError as e:
-        raise RuntimeError("python-jose must be installed for secure JWT encoding.") from e
+        raise RuntimeError("PyJWT must be installed for secure JWT encoding.") from e
 
 
 def decode_access_token(
@@ -67,14 +67,14 @@ def decode_access_token(
 ) -> dict[str, Any] | None:
     """Decode and validate a JWT access token. Returns None if invalid/expired."""
     try:
-        from jose import JWTError, jwt  # type: ignore
+        import jwt  # type: ignore
 
         try:
             return jwt.decode(token, jwt_secret, algorithms=[algorithm])
-        except JWTError:
+        except jwt.PyJWTError:
             return None
     except ImportError as e:
-        raise RuntimeError("python-jose must be installed for secure JWT decoding.") from e
+        raise RuntimeError("PyJWT must be installed for secure JWT decoding.") from e
 
 
 def create_refresh_token() -> str:

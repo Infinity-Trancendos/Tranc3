@@ -13,3 +13,10 @@ Legacy entry-point files moved here as part of TR3-003 API canonicalization.
 All routes from both archived files are registered in `api.py` via their respective routers.
 
 Do not add new files here. Do not extend archived files.
+
+## Removed lines kept for review (2027-01-01)
+
+- [`2027-01-01-python-jose-removal.md`](2027-01-01-python-jose-removal.md)
+- [`2027-01-01-unused-web-lines.md`](2027-01-01-unused-web-lines.md)
+- [`2027-01-01-written-in-secrets.md`](2027-01-01-written-in-secrets.md)
+- [`2027-01-01-nsa-broker-original.md`](2027-01-01-nsa-broker-original.md)

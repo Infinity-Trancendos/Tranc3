@@ -576,6 +576,7 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - MASTER_KEY_SEED=${MASTER_KEY_SEED}
       - ENVIRONMENT=production
+      - CORS_ORIGINS=${CORS_ORIGINS:-${ALLOWED_ORIGINS:-http://localhost:3000}}
     ports:
       - "8005:8005"
     volumes:
@@ -1456,6 +1457,23 @@ services:
   # Governance hub: PRINCE2, ITIL, Agile/Kanban, ITSM, visual boards, workshops
   # MCP server (40+ tools) auto-registered with The Spark on startup
   # Magna Carta alignment: change cards enforce governance gate (MC-RULE-007)
+  # Town Hall enforcer: applies the work rules to the CranBania board on a timer.
+  # Internal only, so there is deliberately no Traefik route.
+  townhall-enforcer:
+    <<: *worker-common
+    build:
+      context: .
+      dockerfile: workers/townhall-enforcer/Dockerfile
+    container_name: tranc3-townhall-enforcer
+    environment:
+      PORT: "8112"
+      CRANBANIA_URL: http://cranbania:8071
+      CRANBANIA_API_KEY: ${CRANBANIA_API_KEY:?required}
+    expose:
+      - "8112"
+    volumes:
+      - townhall-enforcer-data:/data
+
   cranbania:
     <<: *worker-common
     build:
@@ -4440,6 +4458,7 @@ volumes:
     driver: local
   void-data:
     driver: local
+  townhall-enforcer-data:
   vault-service-data:
     driver: local
   vault-service-rs-data:

@@ -3,7 +3,7 @@ import { Boxes, RefreshCw, CheckCircle, XCircle, Clock, AlertCircle } from 'luci
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const DEV_API = '/devocity-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Project {
   id: number

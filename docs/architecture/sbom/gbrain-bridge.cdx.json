@@ -83,24 +83,10 @@
     },
     {
       "type": "library",
-      "name": "python-jose",
-      "bom-ref": "pkg:pypi/python-jose@3.5.0",
-      "purl": "pkg:pypi/python-jose@3.5.0",
-      "version": "3.5.0"
-    },
-    {
-      "type": "library",
-      "name": "ecdsa",
-      "bom-ref": "pkg:pypi/ecdsa@0.19.2",
-      "purl": "pkg:pypi/ecdsa@0.19.2",
-      "version": "0.19.2"
-    },
-    {
-      "type": "library",
-      "name": "pyasn1",
-      "bom-ref": "pkg:pypi/pyasn1@0.6.4",
-      "purl": "pkg:pypi/pyasn1@0.6.4",
-      "version": "0.6.4"
+      "name": "PyJWT",
+      "bom-ref": "pkg:pypi/PyJWT@2.15.1",
+      "purl": "pkg:pypi/PyJWT@2.15.1",
+      "version": "2.15.1"
     }
   ]
 }

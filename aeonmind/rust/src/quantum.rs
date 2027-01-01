@@ -612,11 +612,11 @@ fn apply_cz(state: &mut QuantumState, control: usize, target: usize) {
     let dim = state.amplitudes.len();
     let n = state.n_qubits;
 
-    for i in 0..dim {
+    for (i, amplitude) in state.amplitudes.iter_mut().enumerate().take(dim) {
         let control_bit = (i >> (n - 1 - control)) & 1;
         let target_bit = (i >> (n - 1 - target)) & 1;
         if control_bit == 1 && target_bit == 1 {
-            state.amplitudes[i] = -state.amplitudes[i];
+            *amplitude = -*amplitude;
         }
     }
 }

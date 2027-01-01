@@ -11,6 +11,7 @@ COPY --chown=worker:worker workers/infinity-shards-service/worker.py .
 COPY --chown=worker:worker src/__init__.py src/__init__.py
 COPY --chown=worker:worker src/database/ src/database/
 COPY --chown=worker:worker src/errors/ src/errors/
+COPY --chown=worker:worker Dimensionals/ ./Dimensionals/
 
 RUN mkdir -p data && chown -R worker:worker data
 

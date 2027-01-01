@@ -117,3 +117,21 @@ def test_migration_adds_column_to_pre_existing_database(tmp_path):
     db2 = AuthDatabase(db_path=db_path)
     columns2 = {row[1] for row in db2.execute("PRAGMA table_info(sessions)").fetchall()}
     assert "mfa_verified" in columns2
+
+
+def test_bootstrap_admin_promotes_only_an_existing_account(tmp_path):
+    from bootstrap_admin import promote
+
+    from database import AuthDatabase
+
+    db = AuthDatabase(str(tmp_path / "auth.db"))
+    db.execute(
+        "INSERT INTO users (user_id, username, email, password_hash, created_at) "
+        "VALUES ('u1', 'owner', 'owner@example.com', 'x', '2026-01-01')"
+    )
+    db.commit()
+
+    assert promote(db, "nobody") is False
+    assert promote(db, "owner") is True
+    row = db.execute("SELECT role FROM users WHERE user_id = 'u1'").fetchone()
+    assert row["role"] == "admin"

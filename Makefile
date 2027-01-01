@@ -307,3 +307,22 @@ perf-gate:
 
 perf-gate-update:
 	python -m src.benchmark.perf_gate --update
+
+.PHONY: container-sboms
+container-sboms: ## Regenerate container SBOMs and the CI register (needs submodules)
+	git submodule update --init --recursive
+	python3 scripts/build_container_sboms.py
+	python3 scripts/build_ci_register.py
+
+.PHONY: readmes
+readmes: ## Regenerate folder READMEs from the code and registers
+	python3 scripts/build_folder_readmes.py
+
+schematics:  ## Redraw the Location schematics from the code
+	python scripts/build_location_schematics.py
+
+fleet-check:  ## Start every service and record which answer /health
+	python scripts/fleet_check.py
+
+preflight:  ## Run CI's repository checks locally before pushing
+	python3 scripts/preflight.py

@@ -220,21 +220,20 @@ def test_the_runner_image_does_not_ship_safety():
     )
 
 
-def test_the_contradiction_this_exclusion_works_around_still_exists():
-    """If Safety ever leaves requirements-security.txt, delete the workaround.
+def test_safety_stays_out_of_the_shared_requirements():
+    """Safety was removed on licensing grounds; no requirements file may pin it.
 
-    The exclusion above is only warranted while the shared requirements file pins
-    a tool the security workflow removed. That contradiction is the owner's to
-    settle; this test fails when it is settled, so the workaround cannot outlive
-    its reason.
+    Replaces the tripwire that fired when the pin left (archived in
+    archive/2026-12-27-safety-removal.md). The runner image still uninstalls
+    safety, so a transitive re-introduction cannot ship there either.
     """
-    requirements = (Path(__file__).resolve().parent.parent / "requirements-security.txt").read_text(
-        encoding="utf-8"
-    )
-    assert "\nsafety==" in requirements, (
-        "requirements-security.txt no longer pins safety, so the runner image's "
-        "uninstall-and-assert workaround is dead code — remove it and this test"
-    )
+    root = Path(__file__).resolve().parent.parent
+    pinned = [
+        path.name
+        for path in root.glob("requirements*.txt")
+        if any(line.startswith("safety==") for line in path.read_text("utf-8").splitlines())
+    ]
+    assert pinned == []
 
 
 def test_the_runner_image_header_does_not_advertise_safety():

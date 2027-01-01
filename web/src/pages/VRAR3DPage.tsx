@@ -3,8 +3,8 @@ import { Layers, RefreshCw, Plus, Eye } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/vrar3d-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 const SCENE_TYPES = ['vr', 'ar', '3d', '360_video', 'interactive']
 

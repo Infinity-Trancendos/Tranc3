@@ -564,6 +564,16 @@
                       "source": "web/src/contexts/ThemeContext.tsx"
                     },
                     {
+                      "name": "internalSecret.test",
+                      "kind": "module",
+                      "source": "web/src/dev/internalSecret.test.ts"
+                    },
+                    {
+                      "name": "internalSecret",
+                      "kind": "module",
+                      "source": "web/src/dev/internalSecret.ts"
+                    },
+                    {
                       "name": "useAnalytics",
                       "kind": "module",
                       "source": "web/src/hooks/useAnalytics.ts"
@@ -1024,6 +1034,63 @@
                   "name": "tailwind.config",
                   "kind": "component",
                   "source": "web/tailwind.config.js"
+                },
+                {
+                  "name": "uicore",
+                  "kind": "component",
+                  "source": "web/uicore",
+                  "children": [
+                    {
+                      "name": "carousel.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/carousel.machine.js"
+                    },
+                    {
+                      "name": "combobox.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/combobox.machine.js"
+                    },
+                    {
+                      "name": "dialog.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/dialog.machine.js"
+                    },
+                    {
+                      "name": "disclosure.machine",
+                      "kind": "module",
+                      "source": "web/uicore/packages/02-aria-machines/disclosure.machine.js"
+                    },
+                    {
+                      "name": "trn-badge",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-badge.js"
+                    },
+                    {
+                      "name": "trn-button",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-button.js"
+                    },
+                    {
+                      "name": "trn-media",
+                      "kind": "module",
+                      "source": "web/uicore/packages/03-atoms/trn-media.js"
+                    },
+                    {
+                      "name": "trn-card",
+                      "kind": "module",
+                      "source": "web/uicore/packages/04-shells/trn-card.js"
+                    },
+                    {
+                      "name": "compose",
+                      "kind": "module",
+                      "source": "web/uicore/packages/06-blueprints/compose.js"
+                    },
+                    {
+                      "name": "safe-url",
+                      "kind": "module",
+                      "source": "web/uicore/packages/06-blueprints/safe-url.js"
+                    }
+                  ]
                 },
                 {
                   "name": "vite.config",
@@ -2210,6 +2277,11 @@
               "kind": "branch",
               "children": [
                 {
+                  "name": "bootstrap_admin",
+                  "kind": "component",
+                  "source": "workers/infinity-auth/bootstrap_admin.py"
+                },
+                {
                   "name": "config",
                   "kind": "component",
                   "source": "workers/infinity-auth/config.py"
@@ -2488,7 +2560,7 @@
               "kind": "branch",
               "children": [
                 {
-                  "name": "Chief Technology Officer",
+                  "name": "Chief Executive Officer",
                   "kind": "job_description",
                   "source": "src/entities/platform.py::JOB_DESCRIPTIONS",
                   "detail": "designed for Cornelius MacIntyre",
@@ -4427,7 +4499,7 @@
               "kind": "branch",
               "children": [
                 {
-                  "name": "Chief Engineering Officer",
+                  "name": "Chief Technology Officer",
                   "kind": "job_description",
                   "source": "src/entities/platform.py::JOB_DESCRIPTIONS",
                   "detail": "designed for The Dr. (Nikolai O'denhime)",

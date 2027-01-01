@@ -1551,9 +1551,11 @@ becomes unavoidable and should be planned and announced, not slipped in.
 
 ### SEC-020 — python-jose algorithm-confusion guard bypassed, no patched release
 
+**Resolved 2027-01-01:** `python-jose` was removed and `PyJWT` replaced it, which also removed `ecdsa`. The text below records the earlier decision.
+
 | Field | Value |
 |---|---|
-| **Disposition** | **SUPPRESS** |
+| **Disposition** | **RESOLVED** |
 | **ID** | CVE-2026-85394 (GHSA-3qf3-8w2g-rqmx; aliases CVE-2024-33663, GHSA-6c5p-j8vq-pqhj, PYSEC-2024-232) |
 | **Scanner** | pip-audit, via `scripts/vulnerability_census.py` |
 | **Component** | `python-jose[cryptography]==3.5.0` — declared runtime dependency. Pinned at that version in `requirements.txt` and in **7** worker manifests (`workers/{gateway-service,infinity-one-service,infinity-admin-service,sentinel-station-service,infinity-auth,infinity-portal-service,gbrain-bridge}/requirements-worker.txt`); all eight are read by the premise checker, because the census runs `--scope core` and does not cover the worker manifests. No line number is cited on purpose: this entry's own comment block moved the root pin from line 88 to 95, so a line reference is stale the moment anything above it changes |

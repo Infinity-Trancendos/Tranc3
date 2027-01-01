@@ -1,0 +1,37 @@
+# Which repositories may be copied into Location bundles, and where each part goes.
+# A source is copied only when it is public AND first_party. Both are recorded
+# by a human here; neither is inferred from a repository not being a fork
+# (ManagementCenter is not flagged as a fork and is another author's code).
+# `paths` maps a path prefix ("" = whole repository) to one or more Locations,
+# so reusable code can land in several. Unlisted paths are not copied.
+sources:
+  The-Spark:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [The Spark]}}
+  TheArcadianExchange:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [Arcadian Exchange]}}
+  TranQuility-:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [Tranquility]}}
+  CranBania:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [The Town Hall]}}
+  Magna-Carta:
+    {public: true, first_party: true, licence: all-rights-reserved-owner, paths: {"": [The Town Hall]}}
+  InfinityStyles:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [Fabulousa]}}
+  zero-cost-2d-to-3d-pipeline:
+    {public: true, first_party: true, licence: none-declared, paths: {"": [TranceFlow]}}
+  the-agora:
+    {public: true, first_party: true, licence: MIT, paths: {"": [Arcadia]}}        # proposed: forum
+  the-forge:
+    {public: true, first_party: true, licence: MIT, paths: {"": [Turing's Hub]}}   # proposed: model training
+  infinity-adminOS:
+    public: true
+    first_party: true
+    licence: MIT
+    paths:
+      wave6-studios/tateking: [TateKing]
+      wave6-studios/fabulousa: [Fabulousa]
+      wave6-studios/section7: [Section 7]
+      wave6-studios/tranceflow: [TranceFlow]
+      wave6-studios/the-digitalgrid: [The Digital Grid]
+  ManagementCenter:
+    {public: true, first_party: false, licence: "Copyright 0x0funky", paths: {"": []}}

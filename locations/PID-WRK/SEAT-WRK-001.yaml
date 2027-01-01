@@ -1,0 +1,24 @@
+schema_version: 1.0.0
+seat_id: SEAT-WRK-001
+harness_id: HRN-WRK-001-ALPHA
+location_ref:
+  location_id: null
+  name: The Workshop
+  pid: PID-WRK
+  pillar: Development (Code)
+jd_ref:
+  jd_id: JD-WRK-001
+  title: Head of Source Control & CI/CD
+  hitl_gate_level: L3
+  max_financial_spend: 0
+assignment:
+  status: vacant
+  confirmed_by_admin: false
+  assigned_at: null
+  candidate_proposed: null
+profile_ref:
+  profile_id: null
+model_ref:
+  model_id: MODEL-UNASSIGNED
+  runtime_provider: ollama_local
+  zero_cost_enforced: true

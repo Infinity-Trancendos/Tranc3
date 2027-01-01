@@ -3,7 +3,7 @@ import { Mail, RefreshCw, RotateCcw, CheckCircle, XCircle, Clock } from 'lucide-
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const EMAIL_API = '/email-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Email {
   id: number

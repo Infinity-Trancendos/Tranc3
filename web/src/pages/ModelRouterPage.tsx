@@ -3,7 +3,7 @@ import { Cpu, RefreshCw, Zap, CheckCircle, XCircle, Activity } from 'lucide-reac
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const MR_API = '/mrouter'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Model {
   id: string

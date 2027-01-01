@@ -3,8 +3,8 @@ import { Sparkles, RefreshCw, Plus, Puzzle } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/infinity-shards-svc'
-const HEADERS = { 'X-Internal-Secret': 'dev-secret' }
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const HEADERS = {}
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface ShardSummary {
   total_shards: number

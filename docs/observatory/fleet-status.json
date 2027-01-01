@@ -1,0 +1,784 @@
+{
+  "measured": "2026-12-31 22:12 UTC",
+  "services": {
+    "traefik": {
+      "status": "not checked",
+      "detail": "ready-made image traefik:v3.0@sha256:a208c74fd80a566d4ea376053bff73d31616d7af3f1465a7747b8b89ee34d97e"
+    },
+    "vault": {
+      "status": "not checked",
+      "detail": "ready-made image hashicorp/vault:2.0@sha256:5be49781ecf78bfe775c5309c6a4d9f4e9e040b6c885c99eb2b12fb69855e1a2"
+    },
+    "prometheus": {
+      "status": "not checked",
+      "detail": "ready-made image prom/prometheus:v3.13.3@sha256:6976aa8a60fec930796ce5772b8d12da7a318a5daa8d40d69c5c7819a05eeed7"
+    },
+    "alertmanager": {
+      "status": "not checked",
+      "detail": "ready-made image prom/alertmanager:v0.27.0@sha256:e13b6ed5cb929eeaee733479dce55e10eb3bc2e9c4586c705a4e8da41e5eacf5"
+    },
+    "otel-collector": {
+      "status": "not checked",
+      "detail": "ready-made image otel/opentelemetry-collector-contrib:0.96.0@sha256:7ef2a2ff46b9e432321fdd63df104bfeedaf7b4e276950f42c634d0f23521fc4"
+    },
+    "grafana": {
+      "status": "not checked",
+      "detail": "ready-made image grafana/grafana:13.1.6@sha256:d8276d620291d3aaae3e31dde6d63e6807afee49825f04e8aa7392bbe024216f"
+    },
+    "loki": {
+      "status": "not checked",
+      "detail": "ready-made image grafana/loki:3.7.8@sha256:1107dd5274e0ada47e42472b7a7e71f3b2a2fe878878108f3e2f9e51528f0193"
+    },
+    "promtail": {
+      "status": "not checked",
+      "detail": "ready-made image grafana/promtail:3.6.11@sha256:a761cb834cfaeee29745440d4884d6748f0a08d8f68928db1d707018c1dcfbe9"
+    },
+    "victoriametrics": {
+      "status": "not checked",
+      "detail": "ready-made image victoriametrics/victoria-metrics:latest@sha256:5eff7af5341e401471002f58d106d399e614a62f3d240f2dbc21901e49eed5dd"
+    },
+    "valkey": {
+      "status": "not checked",
+      "detail": "ready-made image valkey/valkey:9-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11"
+    },
+    "zot": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/project-zot/zot-linux-amd64:latest@sha256:95a837a0afacf5b7edc0c92493f04beee6891989b8d2fd50a00cf65a1e6d4fd5"
+    },
+    "ipfs": {
+      "status": "not checked",
+      "detail": "ready-made image ipfs/kubo:v0.28.0@sha256:1f6e4f870bc3d5b90563a9d29fc399c53a16ef9cf6580e1491b7914a6c8e510e"
+    },
+    "watchtower": {
+      "status": "not checked",
+      "detail": "ready-made image containrrr/watchtower:1.7.1@sha256:6dd50763bbd632a83cb154d5451700530d1e44200b268a4e9488fefdfcf2b038"
+    },
+    "nats": {
+      "status": "not checked",
+      "detail": "ready-made image nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927"
+    },
+    "tempo": {
+      "status": "not checked",
+      "detail": "ready-made image grafana/tempo:3.0.3@sha256:0296560ac66f8a3600d7fb3014a52c189d4d9c3549ad6ff441bf2409855d68d5"
+    },
+    "tranc3-backend": {
+      "status": "healthy",
+      "port": 8000,
+      "endpoints": 318
+    },
+    "tranc3-ai": {
+      "status": "healthy",
+      "port": 8001,
+      "endpoints": 9
+    },
+    "infinity-void": {
+      "status": "healthy",
+      "port": 8002,
+      "endpoints": 6
+    },
+    "api-gateway": {
+      "status": "healthy",
+      "port": 8003,
+      "endpoints": 3
+    },
+    "infinity-ws": {
+      "status": "healthy",
+      "port": 8004,
+      "endpoints": 4
+    },
+    "infinity-auth": {
+      "status": "healthy",
+      "port": 8005,
+      "endpoints": 20
+    },
+    "users-service": {
+      "status": "healthy",
+      "port": 8006,
+      "endpoints": 11
+    },
+    "monitoring": {
+      "status": "healthy",
+      "port": 8007,
+      "endpoints": 14
+    },
+    "notifications": {
+      "status": "healthy",
+      "port": 8008,
+      "endpoints": 9
+    },
+    "infinity-ai": {
+      "status": "healthy",
+      "port": 8009,
+      "endpoints": 9
+    },
+    "the-grid": {
+      "status": "healthy",
+      "port": 8010,
+      "endpoints": 7
+    },
+    "products-service": {
+      "status": "healthy",
+      "port": 8011,
+      "endpoints": 10
+    },
+    "orders-service": {
+      "status": "healthy",
+      "port": 8012,
+      "endpoints": 7
+    },
+    "payments-service": {
+      "status": "healthy",
+      "port": 8013,
+      "endpoints": 7
+    },
+    "files-service": {
+      "status": "healthy",
+      "port": 8014,
+      "endpoints": 12
+    },
+    "identity-service": {
+      "status": "healthy",
+      "port": 8015,
+      "endpoints": 9
+    },
+    "analytics-service": {
+      "status": "healthy",
+      "port": 8016,
+      "endpoints": 9
+    },
+    "search-service": {
+      "status": "healthy",
+      "port": 8017,
+      "endpoints": 6
+    },
+    "email-service": {
+      "status": "healthy",
+      "port": 8018,
+      "endpoints": 7
+    },
+    "sms-service": {
+      "status": "healthy",
+      "port": 8019,
+      "endpoints": 6
+    },
+    "storage-service": {
+      "status": "healthy",
+      "port": 8020,
+      "endpoints": 16
+    },
+    "cron-service": {
+      "status": "healthy",
+      "port": 8021,
+      "endpoints": 6
+    },
+    "queue-service": {
+      "status": "healthy",
+      "port": 8022,
+      "endpoints": 7
+    },
+    "cache-service": {
+      "status": "healthy",
+      "port": 8023,
+      "endpoints": 6
+    },
+    "config-service": {
+      "status": "healthy",
+      "port": 8024,
+      "endpoints": 7
+    },
+    "audit-service": {
+      "status": "healthy",
+      "port": 8025,
+      "endpoints": 10
+    },
+    "rate-limit-service": {
+      "status": "healthy",
+      "port": 8026,
+      "endpoints": 7
+    },
+    "geo-service": {
+      "status": "healthy",
+      "port": 8027,
+      "endpoints": 6
+    },
+    "cdn-service": {
+      "status": "healthy",
+      "port": 8028,
+      "endpoints": 6
+    },
+    "health-aggregator": {
+      "status": "healthy",
+      "port": 8029,
+      "endpoints": 10
+    },
+    "gbrain-bridge": {
+      "status": "healthy",
+      "port": 8030,
+      "endpoints": 9
+    },
+    "topology-service": {
+      "status": "healthy",
+      "port": 8031,
+      "endpoints": 12
+    },
+    "ledger-service": {
+      "status": "healthy",
+      "port": 8032,
+      "endpoints": 8
+    },
+    "model-router-service": {
+      "status": "healthy",
+      "port": 8033,
+      "endpoints": 8
+    },
+    "workflow-engine-service": {
+      "status": "healthy",
+      "port": 8034,
+      "endpoints": 12
+    },
+    "skills-benchmark-service": {
+      "status": "healthy",
+      "port": 8035,
+      "endpoints": 10
+    },
+    "vault-service": {
+      "status": "healthy",
+      "port": 8038,
+      "endpoints": 12
+    },
+    "lab-service": {
+      "status": "healthy",
+      "port": 8066,
+      "endpoints": 5
+    },
+    "tranceflow": {
+      "status": "healthy",
+      "port": 8059,
+      "endpoints": 4
+    },
+    "vrar3d": {
+      "status": "healthy",
+      "port": 8060,
+      "endpoints": 5
+    },
+    "openbao": {
+      "status": "not checked",
+      "detail": "ready-made image openbao/openbao:latest@sha256:6d2b93856e3fcf7b18ad855a0b51eaba474dc8b79cf554379ea32034797d2acf"
+    },
+    "krakend": {
+      "status": "not checked",
+      "detail": "ready-made image devopsfaith/krakend:latest@sha256:f8bdaa8a1a43e157cdebadc8050f4bc8bf1432c29572968e0421c800ba590116"
+    },
+    "blender-worker": {
+      "status": "healthy",
+      "port": 8050,
+      "endpoints": 3
+    },
+    "triposr-worker": {
+      "status": "healthy",
+      "port": 8111,
+      "endpoints": 2
+    },
+    "ffmpeg-worker": {
+      "status": "healthy",
+      "port": 8052,
+      "endpoints": 5
+    },
+    "langfuse": {
+      "status": "not checked",
+      "detail": "ready-made image langfuse/langfuse:latest@sha256:3d2ae888a0e6edb41fdba6e7d5baca5e4baede3a870dac7970dadd9d925b018e"
+    },
+    "langfuse-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+    },
+    "infinity-portal": {
+      "status": "healthy",
+      "port": 8042,
+      "endpoints": 19
+    },
+    "infinity-one": {
+      "status": "healthy",
+      "port": 8043,
+      "endpoints": 14
+    },
+    "infinity-admin": {
+      "status": "healthy",
+      "port": 8044,
+      "endpoints": 34
+    },
+    "infinity-shards": {
+      "status": "healthy",
+      "port": 8045,
+      "endpoints": 9
+    },
+    "infinity-bridge": {
+      "status": "healthy",
+      "port": 8070
+    },
+    "townhall-enforcer": {
+      "status": "healthy",
+      "port": 8112
+    },
+    "cranbania": {
+      "status": "not checked",
+      "detail": "git submodule is not checked out here"
+    },
+    "qdrant": {
+      "status": "not checked",
+      "detail": "ready-made image qdrant/qdrant:latest@sha256:12364fe851b9f17356fc88189fc06d1b521262e04659ec7345975b00c9246a10"
+    },
+    "penpot-frontend": {
+      "status": "not checked",
+      "detail": "ready-made image penpotapp/frontend:latest@sha256:e1eb4756ec175eb71390f9bf0ddee819468d72f67f12cf3b1532bee8d591217e"
+    },
+    "penpot-backend": {
+      "status": "not checked",
+      "detail": "ready-made image penpotapp/backend:latest@sha256:3b7df71db88d7c478b6a10103acb4108fa86a17a47277de81437de3899959e9e"
+    },
+    "penpot-exporter": {
+      "status": "not checked",
+      "detail": "ready-made image penpotapp/exporter:latest@sha256:3b6f9d808c777908e4f4e290e91458ec747678a7994e39125e4f3af4ef70ba9f"
+    },
+    "penpot-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "dependency-track-apiserver": {
+      "status": "not checked",
+      "detail": "ready-made image dependencytrack/apiserver:latest@sha256:f1da63ed610a076eebb3e324e6d4669be9e13302a887f4884b5f8b3c8767cf46"
+    },
+    "dependency-track-frontend": {
+      "status": "not checked",
+      "detail": "ready-made image dependencytrack/frontend:latest@sha256:8854a8320475b9992cd5b30c42b937b48f19c9b914ec6b9a22ffd079c4247279"
+    },
+    "falco": {
+      "status": "not checked",
+      "detail": "ready-made image falcosecurity/falco-no-driver:latest@sha256:ba05dfb209cc1c2e912ce116d230b5f59c4542e7286f05b663c499066d5d6a42"
+    },
+    "woodpecker-server": {
+      "status": "not checked",
+      "detail": "ready-made image woodpeckerci/woodpecker-server:latest@sha256:ed8cdc14dad4488d595786373ffbf5c7eea2de9ae183e97fd40308e486cb94a9"
+    },
+    "woodpecker-agent": {
+      "status": "not checked",
+      "detail": "ready-made image woodpeckerci/woodpecker-agent:latest@sha256:d95ac8a778881709c05d2ec931577e278447cc4097fd31122955c169d264b7e4"
+    },
+    "calcom-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "calcom": {
+      "status": "not checked",
+      "detail": "ready-made image calcom/cal.com:latest@sha256:ace3bb1219fb7306585ab9f4d94d41af7ee064c343db0498173436bbe857bd49"
+    },
+    "outline-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "outline-redis": {
+      "status": "not checked",
+      "detail": "ready-made image valkey/valkey:9-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11"
+    },
+    "outline": {
+      "status": "not checked",
+      "detail": "ready-made image outlinewiki/outline:latest@sha256:832051f039b446c87aa23929cf92c00980c66aaa2d744d118c48c016ec816ad8"
+    },
+    "bookstack-db": {
+      "status": "not checked",
+      "detail": "ready-made image mariadb:12@sha256:2bdff1534a7e569fecaf4b10b66ad0d410806e382d9db29ba305448addda97c4"
+    },
+    "bookstack": {
+      "status": "not checked",
+      "detail": "ready-made image lscr.io/linuxserver/bookstack:latest@sha256:99cd1f5707c1911afad213adec5c9739763b76f843d1477142231834ecdcb6f7"
+    },
+    "library-service": {
+      "status": "healthy",
+      "port": 8067,
+      "endpoints": 5
+    },
+    "signoz-clickhouse": {
+      "status": "not checked",
+      "detail": "ready-made image clickhouse/clickhouse-server:26.5.7-alpine@sha256:35b419db86eed71ab1c41c03b4fd1f39be26f41eb38b0866268e2ca162445105"
+    },
+    "signoz-query-service": {
+      "status": "not checked",
+      "detail": "ready-made image signoz/query-service:latest@sha256:f65e3eb821a5ce0f30d766de792e83d9ac90cfd953dd5c3742056d2acc444b5c"
+    },
+    "signoz-frontend": {
+      "status": "not checked",
+      "detail": "ready-made image signoz/frontend:latest@sha256:1c1bbb669cec1db31398aafdb8263c848107f78ef838d09659f01aa815362279"
+    },
+    "signoz-otel-collector": {
+      "status": "not checked",
+      "detail": "ready-made image signoz/signoz-otel-collector:latest@sha256:deb566a7a3c0ba544ee58ccc92ee1f0e6da827bc40383e52f3c824705e100a3d"
+    },
+    "litellm": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/berriai/litellm:main-latest@sha256:846795f2a2b5787ce2155170fd33b9ae886fd925f26635424ee613d53ece2fa4"
+    },
+    "ollama": {
+      "status": "not checked",
+      "detail": "ready-made image ollama/ollama:latest@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c"
+    },
+    "vllm": {
+      "status": "not checked",
+      "detail": "ready-made image vllm/vllm-openai:latest@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+    },
+    "llama-cpp-server": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/ggerganov/llama.cpp:server"
+    },
+    "meilisearch": {
+      "status": "not checked",
+      "detail": "ready-made image getmeili/meilisearch:latest@sha256:8d6643d86d71fad6ad3cba92cde7ccfce9e4d6c384bda67598eb553571c32431"
+    },
+    "weaviate": {
+      "status": "not checked",
+      "detail": "ready-made image cr.weaviate.io/semitechnologies/weaviate:1.25.4"
+    },
+    "minio": {
+      "status": "not checked",
+      "detail": "ready-made image minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e"
+    },
+    "authentik-server": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/goauthentik/server:latest@sha256:36233579415aa2e2e52a6b0c45736cb871fe71460bfe0cf95d83f67528fb1182"
+    },
+    "authentik-worker": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/goauthentik/server:latest@sha256:36233579415aa2e2e52a6b0c45736cb871fe71460bfe0cf95d83f67528fb1182"
+    },
+    "authentik-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "authentik-redis": {
+      "status": "not checked",
+      "detail": "ready-made image redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
+    },
+    "dozzle": {
+      "status": "not checked",
+      "detail": "ready-made image amir20/dozzle:latest@sha256:db7e19fd36189823c66239894e821561cb201248af35362ec6d39a08e23ff88b"
+    },
+    "excalidraw": {
+      "status": "not checked",
+      "detail": "ready-made image excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
+    },
+    "n8n": {
+      "status": "not checked",
+      "detail": "ready-made image n8nio/n8n:latest@sha256:87e0bab2c93192e8dd885ff7b0697c22a1bd97489568a8c67cc140fd7dbb342d"
+    },
+    "prefect-server": {
+      "status": "not checked",
+      "detail": "ready-made image prefecthq/prefect:3-python3.12@sha256:f15a7bda40608ee890ff97e963ec3403dc25d633810a4ef1fff93ff303f4ef5f"
+    },
+    "temporalite": {
+      "status": "not checked",
+      "detail": "ready-made image temporalio/temporalite:latest"
+    },
+    "airflow": {
+      "status": "not checked",
+      "detail": "ready-made image apache/airflow:3.3.2@sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+    },
+    "dagster-webserver": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/dagster-io/dagster:latest"
+    },
+    "kestra": {
+      "status": "not checked",
+      "detail": "ready-made image kestra/kestra:latest-full@sha256:a105633a94ea55c068476d96223adf1fac17a8116179fd3b7c498253cd399eee"
+    },
+    "wazuh-manager": {
+      "status": "not checked",
+      "detail": "ready-made image wazuh/wazuh-manager:4.8.2@sha256:ae4bef121658fe2868914fe20a8ebd25ee6a4378df56b3e59e6e40ec5976e0a0"
+    },
+    "wazuh-dashboard": {
+      "status": "not checked",
+      "detail": "ready-made image wazuh/wazuh-dashboard:4.8.2@sha256:38891174e822a459e3b21c16ddd633dea68dedcd892241410b5f6bd7a9cecf8a"
+    },
+    "wazuh-indexer": {
+      "status": "not checked",
+      "detail": "ready-made image wazuh/wazuh-indexer:4.8.2@sha256:9e9ae4157d71e3f0b6120a93eb6c21aac247a0e962c24732e4f37652276af23b"
+    },
+    "paperless": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/paperless-ngx/paperless-ngx:latest@sha256:73a1d0bcc5b50cb501f084da795722aa5e2988c6bc9b26ca1ae493a57a490c06"
+    },
+    "paperless-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "paperless-redis": {
+      "status": "not checked",
+      "detail": "ready-made image redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
+    },
+    "stirling-pdf": {
+      "status": "not checked",
+      "detail": "ready-made image stirlingtools/stirling-pdf:latest@sha256:c195925341aa35ee5932d9c225edef48a92e46a1280963180d79619cb5f29e6e"
+    },
+    "gotenberg": {
+      "status": "not checked",
+      "detail": "ready-made image gotenberg/gotenberg:8@sha256:87c16b9f364279d321bc9772d31fa58aa6abe036423c270698bd636c3a8e9466"
+    },
+    "tika": {
+      "status": "not checked",
+      "detail": "ready-made image apache/tika:latest-full@sha256:80072bb73dd320a9de9709beb0b16d14dd6d2680376f8d31e498f55b633ba593"
+    },
+    "openbas": {
+      "status": "not checked",
+      "detail": "ready-made image filigran/openbas-platform:latest"
+    },
+    "openbas-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+    },
+    "cryptex": {
+      "status": "healthy",
+      "port": 8053,
+      "endpoints": 8
+    },
+    "observatory": {
+      "status": "healthy",
+      "port": 8065,
+      "endpoints": 7
+    },
+    "misp": {
+      "status": "not checked",
+      "detail": "ready-made image ghcr.io/misp/misp-docker/misp-core:latest@sha256:0eaa4e423d5cd965b7b76aa5665e81d5c05a35bc46a4ffec2ca52e0cfe627e86"
+    },
+    "misp-db": {
+      "status": "not checked",
+      "detail": "ready-made image mysql:26.7@sha256:66aec17cd21a956029b83f083b813073859e8355dc1a00e55df6ba02f0e32345"
+    },
+    "misp-redis": {
+      "status": "not checked",
+      "detail": "ready-made image redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
+    },
+    "openvas": {
+      "status": "not checked",
+      "detail": "ready-made image greenbone/community-edition:latest"
+    },
+    "cuckoo": {
+      "status": "not checked",
+      "detail": "ready-made image cuckoosandbox/cuckoo:latest"
+    },
+    "jaeger": {
+      "status": "not checked",
+      "detail": "ready-made image jaegertracing/all-in-one:1.55@sha256:f6b5d09073f14f76873d300f565a6691d815e81bea8e07e1dc3ff67e0596dd4e"
+    },
+    "netdata": {
+      "status": "not checked",
+      "detail": "ready-made image netdata/netdata:latest@sha256:69f2e706d9b8e2c4f72e65b106cbcf60277ff070883e45149eebe8241d6f0196"
+    },
+    "blackbox-exporter": {
+      "status": "not checked",
+      "detail": "ready-made image prom/blackbox-exporter:v0.25.0@sha256:b04a9fef4fa086a02fc7fcd8dcdbc4b7b35cc30cdee860fdc6a19dd8b208d63e"
+    },
+    "cadvisor": {
+      "status": "not checked",
+      "detail": "ready-made image gcr.io/cadvisor/cadvisor:v0.49.2@sha256:aea169b3b211216d9d61c33455ec3a85d2b6f63d8889b1ebf41b97163cffbbc5"
+    },
+    "node-exporter": {
+      "status": "not checked",
+      "detail": "ready-made image prom/node-exporter:v1.7.0@sha256:4cb2b9019f1757be8482419002cb7afe028fdba35d47958829e4cfeaf6246d80"
+    },
+    "ipmi-exporter": {
+      "status": "not checked",
+      "detail": "ready-made image prometheuscommunity/ipmi-exporter:v1.9.0@sha256:3e9f80832dee163d77e872934915ddb58b81bbafb4875c25663cfdf8a846e737"
+    },
+    "imaginarium": {
+      "status": "healthy",
+      "port": 8064,
+      "endpoints": 7
+    },
+    "tateking": {
+      "status": "healthy",
+      "port": 8061,
+      "endpoints": 10
+    },
+    "remotion-render-service": {
+      "status": "not checked",
+      "detail": "not a Python image (node:24-bookworm-slim)"
+    },
+    "bullmq-queue-service": {
+      "status": "not checked",
+      "detail": "not a Python image (node:24-slim)"
+    },
+    "vault-service-rs": {
+      "status": "not checked",
+      "detail": "not a Python image (debian:bookworm-slim)"
+    },
+    "rate-limit-service-rs": {
+      "status": "not checked",
+      "detail": "not a Python image (debian:bookworm-slim)"
+    },
+    "nexus-ws-rs": {
+      "status": "not checked",
+      "detail": "not a Python image (debian:bookworm-slim)"
+    },
+    "sashas-photo-studio": {
+      "status": "healthy",
+      "port": 8062,
+      "endpoints": 9
+    },
+    "the-lab": {
+      "status": "healthy",
+      "port": 8055,
+      "endpoints": 12
+    },
+    "deepagents-orchestrator-service": {
+      "status": "healthy",
+      "port": 8037,
+      "endpoints": 14
+    },
+    "taimra": {
+      "status": "healthy",
+      "port": 8074,
+      "endpoints": 8
+    },
+    "imind": {
+      "status": "healthy",
+      "port": 8075,
+      "endpoints": 9
+    },
+    "resonate": {
+      "status": "healthy",
+      "port": 8076,
+      "endpoints": 9
+    },
+    "tranquility": {
+      "status": "healthy",
+      "port": 8077,
+      "endpoints": 10
+    },
+    "the-studio": {
+      "status": "healthy",
+      "port": 8069,
+      "endpoints": 10
+    },
+    "the-academy": {
+      "status": "healthy",
+      "port": 8056,
+      "endpoints": 13
+    },
+    "turings-hub-service": {
+      "status": "healthy",
+      "port": 8058,
+      "endpoints": 7
+    },
+    "warp-tunnel": {
+      "status": "healthy",
+      "port": 8072,
+      "endpoints": 4
+    },
+    "warp-radio": {
+      "status": "healthy",
+      "port": 8073,
+      "endpoints": 4
+    },
+    "the-dutchy": {
+      "status": "healthy",
+      "port": 8057,
+      "endpoints": 9
+    },
+    "devocity": {
+      "status": "healthy",
+      "port": 8110,
+      "endpoints": 8
+    },
+    "chaos-party": {
+      "status": "healthy",
+      "port": 8079,
+      "endpoints": 10
+    },
+    "basement": {
+      "status": "healthy",
+      "port": 8068,
+      "endpoints": 7
+    },
+    "backup-service": {
+      "status": "healthy",
+      "port": 8078
+    },
+    "langchain-integration-service": {
+      "status": "healthy",
+      "port": 8036,
+      "endpoints": 13
+    },
+    "mlflow-service": {
+      "status": "healthy",
+      "port": 8039,
+      "endpoints": 19
+    },
+    "litellm-service": {
+      "status": "healthy",
+      "port": 8049,
+      "endpoints": 6
+    },
+    "artifactory-service": {
+      "status": "healthy",
+      "port": 8047,
+      "endpoints": 6
+    },
+    "sentinel-station-service": {
+      "status": "healthy",
+      "port": 8041,
+      "endpoints": 15
+    },
+    "swarm-coordinator-service": {
+      "status": "healthy",
+      "port": 8109,
+      "endpoints": 3
+    },
+    "hive-service": {
+      "status": "healthy",
+      "port": 8051
+    },
+    "ice-box-service": {
+      "status": "healthy",
+      "port": 8046,
+      "endpoints": 6
+    },
+    "fabulousa-service": {
+      "status": "healthy",
+      "port": 8048,
+      "endpoints": 5
+    },
+    "llamaindex-service": {
+      "status": "healthy",
+      "port": 8096,
+      "endpoints": 6
+    },
+    "haystack-service": {
+      "status": "healthy",
+      "port": 8097,
+      "endpoints": 6
+    },
+    "dspy-service": {
+      "status": "healthy",
+      "port": 8098,
+      "endpoints": 8
+    },
+    "forgejo": {
+      "status": "not checked",
+      "detail": "ready-made image codeberg.org/forgejo/forgejo:7@sha256:d1044fe10757f7cd7725fa470d9e27814d2c5426a114098c24da425d3f25eb49"
+    },
+    "forgejo-runner": {
+      "status": "not checked",
+      "detail": "ready-made image ${RUNNER_IMAGE:-code.forgejo.org/forgejo/runner:3}"
+    },
+    "renovate-bot": {
+      "status": "not checked",
+      "detail": "ready-made image renovate/renovate:latest@sha256:2c801b47ce82c349453e554188abe4fa0b51bde333cfea54e67ad8a88d525087"
+    },
+    "mattermost": {
+      "status": "not checked",
+      "detail": "ready-made image mattermost/mattermost-team-edition:9"
+    },
+    "mattermost-db": {
+      "status": "not checked",
+      "detail": "ready-made image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+    }
+  }
+}

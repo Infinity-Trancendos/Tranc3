@@ -3,7 +3,7 @@ import { Radio, RefreshCw, Send, List } from 'lucide-react'
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const API = '/sentinel-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface ChannelInfo {
   name: string

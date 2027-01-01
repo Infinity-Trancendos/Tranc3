@@ -3,7 +3,7 @@ import { Clock, RefreshCw, Play, CheckCircle, XCircle, AlertCircle } from 'lucid
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const CRON_API = '/cron-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret' }
+const INTERNAL = {}
 
 interface Job {
   id: string

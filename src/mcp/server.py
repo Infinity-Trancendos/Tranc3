@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from Dimensionals.sanitize import sanitize_for_log  # noqa: F401  # intentional top-level import
 from src.auth.dependencies import get_current_user  # codeql[py/cyclic-import]
+from src.mcp.tools import caller_is_admin
 from src.shared.client_ip import resolve_client_ip
 
 from .payload_scanner import scan_rpc_payload
@@ -368,6 +369,7 @@ async def rpc_endpoint(
     """
     JSON-RPC 2.0 entry-point.  Accepts a single request object or a batch array.
     """
+    caller_is_admin.set(str(current_user.get("role") or "").lower() == "admin")
     try:
         body = await request.json()
     except Exception:

@@ -3,7 +3,7 @@ import { Archive, RefreshCw, CheckCircle, XCircle, AlertTriangle, Play } from 'l
 import { useAnalytics } from '../hooks/useAnalytics'
 
 const BACKUP_API = '/backup-svc'
-const INTERNAL = { 'X-Internal-Secret': 'dev-secret', 'Content-Type': 'application/json' }
+const INTERNAL = { 'Content-Type': 'application/json' }
 
 interface WorkerStatus {
   worker: string
